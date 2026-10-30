@@ -140,9 +140,9 @@ export function SiteFooter() {
           Robię strony www, serwisy i aplikacje web. Chcesz podobną dla swojej firmy? Napisz w formularzu wyżej.
           <div style={{ marginTop: 8 }}>
             Prowadzisz firmę:{' '}
-            <a href="https://doginvoice.pl" target="_blank" rel="noopener noreferrer">DogInvoice</a>{' '}
+            <a href="https://doginvoice.com" target="_blank" rel="noopener noreferrer">DogInvoice</a>{' '}
             (kontrola finansów firmy) i{' '}
-            <a href="https://doganswer.pl" target="_blank" rel="noopener noreferrer">DogAnswer</a>{' '}
+            <a href="https://doganswer.com" target="_blank" rel="noopener noreferrer">DogAnswer</a>{' '}
             (asystent AI odbierający telefony), tworzone w Dogtronic Labs.
           </div>
         </div>
