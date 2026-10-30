@@ -126,6 +126,27 @@ export function SiteFooter() {
           <NewsletterSignup />
         </div>
 
+        {/* Zrobione przez Kamila Sobkowicza + DogInvoice/DogAnswer */}
+        <div style={{
+          padding: '20px 24px',
+          border: '1px solid rgba(34,160,107,0.15)',
+          borderRadius: 12,
+          marginBottom: 24,
+          maxWidth: 640,
+          fontSize: 14,
+          lineHeight: 1.65,
+        }}>
+          <strong>Zrobione przez Kamila Sobkowicza.</strong>{' '}
+          Robię strony www, serwisy i aplikacje web. Chcesz podobną dla swojej firmy? Napisz w formularzu wyżej.
+          <div style={{ marginTop: 8 }}>
+            Prowadzisz firmę:{' '}
+            <a href="https://doginvoice.pl" target="_blank" rel="noopener noreferrer">DogInvoice</a>{' '}
+            (kontrola finansów firmy) i{' '}
+            <a href="https://doganswer.pl" target="_blank" rel="noopener noreferrer">DogAnswer</a>{' '}
+            (asystent AI odbierający telefony), tworzone w Dogtronic Labs.
+          </div>
+        </div>
+
         {/* Divider + bottom bar */}
         <div className="divider" style={{ margin: '40px 0 24px' }} />
         <div style={{
