@@ -1,174 +1,133 @@
-# WezmeZadarmo: Open Benefits Eligibility Engine for Polish Citizens
+```text
+ _       __                       _____             __
+| |     / /__  ____  ____ ___  __/__  /  ____ _____/ /___ __________ ___  ____
+| | /| / / _ \/_  / / __ `__ \/ _ \/ /  / __ `/ __  / __ `/ ___/ __ `__ \/ __ \
+| |/ |/ /  __/ / /_/ / / / / /  __/ /__/ /_/ / /_/ / /_/ / /  / / / / / / /_/ /
+|__/|__/\___/ /___/_/ /_/ /_/\___/____/\__,_/\__,_/\__,_/_/  /_/ /_/ /_/\____/
 
-![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)
-![Status: Live](https://img.shields.io/badge/status-live-brightgreen.svg)
-![Privacy: stateless, privacy-first](https://img.shields.io/badge/privacy-stateless%2C%20privacy--first-success.svg)
+```
 
-**Live:** https://www.wezmezadarmo.com
+<p align="center"><b>Find out which Polish state benefits you qualify for. Free, anonymous, no account.</b></p>
 
-Poland has 118+ government benefits, subsidies, and social programs. Most citizens never claim what they are entitled to - because the information is scattered across dozens of portals, written in bureaucratic language, and requires navigating complex eligibility rules.
+<p align="center">
+  <a href="https://www.wezmezadarmo.com">wezmezadarmo.com</a>
+</p>
 
-WezmeZadarmo ("I'll take it for free") solves this. Answer a short set of anonymous questions. Get a personalised list of benefits you qualify for, with step-by-step application instructions and links to official sources. Ask the AI assistant follow-up questions.
-
-**Everything works without an account and without giving personal data.** E-mail and phone are asked only by the company check by NIP (`/dla-firm/narzedzia/dofinansowania`); the "Napisz do nas" form asks only for an e-mail. There are no accounts, logins or newsletter (old panel URLs redirect 308 to public pages).
-
-**Free public good.** WezmeZadarmo is free and open source for citizens across Poland
-and, through the planned open engine, the EU. A personal AI assistant for the citizen of
-a digitised Europe: it knows the law, the bureaucracy and the rules, and helps people
-actually use the digital state. This is civic infrastructure, not a business.
-
----
+<p align="center">
+  <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg">
+  <img alt="Status: Live" src="https://img.shields.io/badge/status-live-brightgreen.svg">
+  <img alt="Privacy: stateless, privacy-first" src="https://img.shields.io/badge/privacy-stateless%2C%20privacy--first-success.svg">
+</p>
 
 ## What it does
 
-- Matches your demographic profile against a hand-verified database of 133 Polish government benefits
-- Covers: ZUS (social insurance), NFZ (healthcare), PFRON (disability), KRUS (farmers), MOPS (social welfare), local government programs
-- AI assistant (Google Gemini via OpenRouter) answers follow-up questions with citation-enforced answers
-- Free dotacje panel (`/dotacje/panel`): company-specific grant monitoring, AI matching, RSS feeds per firm (free, no payments, fair-use limits)
-- ZUS forms wizard (`/wnioski`): AI-assisted form filling with PDF export
-- Automations info page (`/automatyzacje`): educational and informational only. It illustrates that the EU is already digitised and that this digital infrastructure can be put to further use with AI and code over structured, human-verified data. Nothing is sold here.
-- B2B API for companies integrating benefit eligibility into HR portals, fintech apps, NGO case management
+You answer a short anonymous questionnaire (age, sex, household, situation). A deterministic rule engine matches you against 133 hand-verified Polish benefits and subsidies. You get a list of what you qualify for, with amounts, required documents, application steps and links to the official source. An AI assistant answers follow-up questions, limited to the verified dataset.
 
-## Privacy by design
+Covered: ZUS, NFZ, PFRON, KRUS, social welfare (MOPS), labour office, housing, energy, education, taxes, local programs.
 
-- Anonymous mode (calculator on `/`): no account, no PESEL required. A short questionnaire (age, sex, household/situation; NIP optional, only to check business status in CEIDG) is matched and then discarded after computation
-- Form-filling identifiers (e.g. PESEL) are collected only when the user chooses to file an official wniosek, stored securely on EU servers (Supabase, EU region), used solely to fill that form, and never sold or used for marketing or AI training
-- Authenticated agent panel: Supabase auth, profile data encrypted at rest, deleteable on demand
-- Chat history stored only in browser localStorage, auto-expires after 7 days
-- IP address held in RAM for 24h for rate limiting only (not logged, not stored)
-- AI queries contain only anonymised demographic data - no identifying information
+## Why it exists
 
-## AI transparency
+Most people never claim what they are entitled to. The rules sit on dozens of portals, in bureaucratic language. WezmeZadarmo ("take it for free") puts them in one place and checks them against your situation in a minute.
 
-- The user is always aware they are interacting with AI
-- Reducing hallucination: the assistant is constrained to answer only from the verified benefits dataset, cites its sources, and declines (pointing to the right office) when it does not know, which lowers the risk of invented amounts, dates or forms
-- Further hardening is planned (stricter citation enforcement, prompt-injection resistance against ingested RSS)
+It is a free public good, not a business. The engine and dataset are open so others can reuse and fork them.
 
-## Tech stack
+## Live
 
-- **Frontend:** Next.js 16 (App Router), TypeScript, Tailwind CSS v4
-- **AI:** Google Gemini 2.0 Flash via OpenRouter (chat), Gemini 2.0 Flash Lite (verification)
-- **Eligibility engine:** deterministic rule-based matcher in TypeScript
-- **Benefits database:** hand-verified YAML/TypeScript, sourced from gov.pl, zus.pl, nfz.gov.pl, pfron.org.pl, krus.gov.pl, praca.gov.pl
-- **Auth + DB:** Supabase (SSR, agent profiles, RSS cache, company accounts)
-- **RSS monitoring:** GitHub Actions cron (2x/dzień) for IP-blocked sources (NBP, Sejm, UOKiK, Fundusze EU, e-Zdrowie, ARiMR), Cloudflare Worker proxy for real-time
-- **Deployment:** Vercel (serverless, edge) + GitHub Actions cron + Cloudflare Worker
+**https://www.wezmezadarmo.com**
 
-Everything is free to use (fair-use limits only). No payments, no accounts required for the public tools.
+## How it works
 
-## Roadmap (NLnet NGI Zero Commons Fund)
+- **Matcher:** deterministic TypeScript rules in `src/engine/matcher.ts`. No AI decides eligibility.
+- **Dataset:** one `Benefit` object per program in `src/engine/benefits/`, each with an official source URL and a verification date.
+- **Assistant:** Google Gemini via OpenRouter. Answers come only from the verified dataset, cite sources, and point to the right office when the answer is unknown. Eight topic agents (`src/agents/`) are picked by keyword routing.
+- **Privacy:** the calculator needs no account and no PESEL. Answers are matched and discarded. Chat history stays in your browser (`localStorage`, expires after 7 days). IPs are held in RAM for 24 hours for rate limiting only.
+- **Feeds:** a GitHub Actions cron (`.github/workflows/rss-fetch.yml`) caches RSS from sources that block Vercel IPs. A Cloudflare Worker in `cf-worker/` serves as optional real-time proxy.
 
-WezmeZadarmo is being generalised from a Polish app into reusable, privacy-first
-commons infrastructure any EU country or NGO can fork:
+## Quick start
 
-1. **Benefits-as-code schema** - an open, machine-readable standard for eligibility
-   rules, amounts, sources and documents (see [docs/benefits-schema.md](docs/benefits-schema.md)).
-2. **Open dataset** - the verified Polish benefits republished as open data.
-3. **Engine as a library** - the deterministic matcher extracted into a standalone,
-   tested open-source package, independent of the web app.
-4. **Privacy-preserving evaluation** - stateless matching from the smallest necessary
-   question set (no PESEL required), with secure, purpose-limited handling of any
-   identifier a form needs, and a published security review.
-5. **i18n + replicability** - internationalisation, reference instances for the Netherlands and Germany,
-   and fork-and-deploy docs for EU NGOs.
-6. **Accessibility (WCAG 2.2 AA) + governance** - inclusive design and a contributor
-   workflow for keeping benefits data verified and current.
-
-Comparable to OpenFisca / Rules-as-Code, but citizen-facing, privacy-first, and built
-on a live verified dataset.
-
-## License
-
-AGPL-3.0. See [LICENSE](LICENSE) for details including attribution requirements.
-
-The benefits dataset (`src/engine/benefits/`) is released as open data under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/): free to reuse, including commercially, with attribution. The schema and dataset are intended as reusable commons (see the NLnet NGI Zero roadmap above).
-
-## Running locally
+Requires Node.js and npm.
 
 ```bash
+git clone https://github.com/exhuman777/wezmezadarmo.git
+cd wezmezadarmo
 npm install
 cp .env.example .env.local
-# Add: OPENROUTER_API_KEY, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
 npm run dev
 ```
 
-Open http://localhost:3000
+Open http://localhost:3000. The calculator works with no API keys. The AI chat needs `OPENROUTER_API_KEY`. Supabase keys are needed for the database-backed features.
 
-## Project map
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` | Production build |
+| `npm test` | Unit tests (Vitest) |
+| `npm run lint` | ESLint |
+| `npm run e2e` | Playwright end-to-end tests |
+| `npx tsc --noEmit` | Type check |
 
-Public pages:
-- `/` - benefits calculator (anonymous, short questionnaire)
-- `/swiadczenia` - browse all 118+ benefits with embedded AI chat
-- `/wnioski` - AI-assisted ZUS form wizard with PDF export
-- `/aktualnosci` - RSS news monitoring (public preview + B2B panel for firms)
-- `/statystyki` - GUS/SDG statistics dashboard (live indicators + charts)
-- `/automatyzacje` - educational/informational page only: how AI plus code over structured, human-verified data can further use an already-digitised EU (nothing is sold)
-- `/dotacje` - public grant program search, no account and no e-mail (`#wyszukiwarka`)
-- `/dla-firm/narzedzia` - KPiR and JPK_V7 checks open directly (static apps under `/narzedzia/*`, no cookie, no form); grants by NIP ask for an e-mail and a Polish phone number, confirmed by a link (no plus aliases, no disposable domains)
-- `/blog` - guides; grant articles for firms in `src/data/blog-dotacje-2026.ts` (official sources only, check date on each fact), Markdown versions at `/blog/<slug>.md`
-- `/dla-firm` - B2B landing for firms and sole proprietors
-- `/agent` - AI assistant chat on the page, no account (3 questions/day via `/api/chat`)
-- `/o-projekcie`, `/polityka-prywatnosci`, `/regulamin` - info pages
+## Project structure
 
-Account panels (`/panel/*`, `/agent/panel/*`, `/dotacje/panel/*`) and login pages are disabled since 6.11.2026: 308 redirects to public pages (`next.config.ts`), account APIs answer 410 (`src/middleware.ts`). The code stays in the repo but is unreachable.
+```text
+src/
+  engine/       matcher, types, benefits dataset (src/engine/benefits/)
+  agents/       8 topic agents, router, per-agent knowledge
+  app/          Next.js App Router: pages and /api routes
+  components/   UI
+  data/         static content, blog sources
+cf-worker/      Cloudflare Worker proxy for RSS
+scripts/        RSS cache, source checks
+supabase/       SQL migrations
+docs/           benefits schema, audits
+e2e/            Playwright tests
+```
 
-AI agent system (`src/agents/`):
-- 8 specialized agents: konsjerz, swiadczenia, wnioski, nfz-zdrowie, finanse-jdg, dotacje, prawo-terminy, rolnik
-- Auto-routing via keyword matching (`router.ts`)
-- Per-agent knowledge in `.md` files, selective live API prefetch
-- `X-Agent-Id` response header - frontend shows which agent responded
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Supabase, Vercel.
 
-B2B dotacje panel (`/dotacje/panel/*`):
-- Dashboard, AI agent config, active monitoring, RSS per firma (free, no payments)
-
-API:
-- `/api/chat` - public AI chat (rate limit 3/day)
-- `/api/agent/*` - authenticated agent endpoints (chat, profile, verify)
-- `/api/aktualnosci` - merged RSS (live + Supabase cache)
-- `/api/dotacje/*` - company endpoints (auth, company, monitoring, cron)
-- `/api/ceidg` - Polish business registry integration
-- `/api/digest` - disabled (410), account digests are no longer sent
-- `/api/contact` - contact form
-
-## RSS monitoring architecture
-
-Some Polish government sites (NBP, Sejm, UOKiK) block Vercel IPs via Incapsula/Imperva. Solution: 2-tier fetch.
-
-1. **Live fetch** (ZUS, GUS): direct from `/api/aktualnosci` with corrected feed URLs
-2. **Cached** (NBP, Sejm, UOKiK, Fundusze EU, e-Zdrowie, ARiMR): GitHub Actions cron runs `scripts/fetch-rss-cache.mjs` 2x/day from Azure IPs, upserts to Supabase `rss_cache` table
-3. **Real-time proxy** (optional): Cloudflare Worker in `cf-worker/` with browser-like headers + HTML scrapers
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add benefits to the database.
-
-Benefits must:
-- Have a verified source URL (gov.pl, zus.pl, nfz.gov.pl, etc.)
-- Include eligibility criteria, amount, application channel, required documents
-- Be currently active (not expired programs)
+Account panels and logins are switched off. Their URLs redirect to public pages.
 
 ## Data sources
 
-All benefits are sourced exclusively from official Polish government sources:
+Benefits come only from official Polish government sources:
 
-- https://www.gov.pl
-- https://www.zus.pl
-- https://www.nfz.gov.pl
-- https://www.pfron.org.pl
-- https://www.krus.gov.pl
-- https://www.praca.gov.pl
-- https://www.podatki.gov.pl
+[gov.pl](https://www.gov.pl) · [zus.pl](https://www.zus.pl) · [nfz.gov.pl](https://www.nfz.gov.pl) · [pfron.org.pl](https://www.pfron.org.pl) · [krus.gov.pl](https://www.krus.gov.pl) · [praca.gov.pl](https://www.praca.gov.pl) · [podatki.gov.pl](https://www.podatki.gov.pl)
 
-No third-party data, no scraped content, no AI-generated benefit descriptions.
+No third-party data, no scraped content, no AI-written benefit descriptions. The dataset is open data under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Schema: [docs/benefits-schema.md](docs/benefits-schema.md).
 
 ## B2B API
 
-Companies can integrate the eligibility engine via REST API. See https://www.wezmezadarmo.com/dla-firm for details.
+Companies can integrate the eligibility engine over REST (HR portals, fintech apps, NGO case management). An API key is required. Details: https://www.wezmezadarmo.com/dla-firm. To get a key, use the "Napisz do nas" form in the site footer.
 
-API key required. Contact: the „Napisz do nas” form in the footer of https://www.wezmezadarmo.com
+## Roadmap
+
+Planned under the NLnet NGI Zero Commons Fund. The goal is reusable, privacy-first commons infrastructure that any EU country or NGO can fork:
+
+1. Benefits-as-code schema for eligibility rules, amounts, sources and documents.
+2. Open dataset of the verified Polish benefits.
+3. Engine extracted into a standalone, tested library.
+4. Stateless matching from the smallest necessary question set, plus a published security review.
+5. Internationalisation, reference instances for the Netherlands and Germany, fork-and-deploy docs.
+6. WCAG 2.2 AA accessibility and a contributor workflow for keeping data current.
+
+## Contributing
+
+The most useful contribution is adding or fixing a benefit. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+A benefit needs:
+- An official source URL (gov.pl, zus.pl, nfz.gov.pl and similar).
+- Eligibility criteria, amount, application channel, required documents.
+- A currently active program and a fresh `dataWeryfikacji`.
+
+Before a PR, run `npx tsc --noEmit` and `npm test`.
+
+Security issues: use GitHub private vulnerability reporting, see [SECURITY.md](SECURITY.md). Do not open a public issue.
+
+## License
+
+Code: AGPL-3.0, see [LICENSE](LICENSE). Benefits dataset (`src/engine/benefits/`): CC-BY-4.0.
 
 ## Author
 
-Kamil Sobkowicz, [github.com/exhuman777](https://github.com/exhuman777)
+[github.com/exhuman777](https://github.com/exhuman777)
 
-This project is developed pro bono as a civic tech contribution to Polish society.
+Developed pro bono as a civic tech contribution.
