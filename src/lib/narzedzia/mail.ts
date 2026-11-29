@@ -40,8 +40,6 @@ export async function wyslijLink(email: string, link: string, imie: string | nul
   if (error) throw new Error('wysyłka maila nie powiodła się');
 }
 
-/** Adres Kamila: tu przychodzi każdy nowy lead z narzędzi dla firm (ten sam co raporty audytu i formularz kontaktowy). */
-export const WLASCICIEL_EMAIL = 'sobkowicz.kamil@gmail.com';
 
 const esc = (v: string) => v.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c] as string));
 

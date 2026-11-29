@@ -5,8 +5,7 @@
 If you discover a security or privacy issue in WezmeZadarmo, please report it
 privately. Do not open a public issue for security problems.
 
-- Email: sobkowicz.kamil@gmail.com
-- Subject line: `SECURITY: <short description>`
+- GitHub: Security tab of this repository → "Report a vulnerability" (private advisory)
 
 Please include steps to reproduce, affected URLs or files, and any proof-of-concept.
 We aim to acknowledge reports within 5 working days and to agree a disclosure

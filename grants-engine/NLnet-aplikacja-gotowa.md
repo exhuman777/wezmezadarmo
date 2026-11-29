@@ -156,7 +156,7 @@ This application was drafted with assistance from Claude (Anthropic) for structu
 ## DANE KONTAKTOWE (wypelnij w formularzu)
 
 Name: Kamil Sobkowicz
-Email: sobkowicz.kamil@gmail.com
+Email: (w formularzu NLnet, poza repozytorium)
 Phone: [Twoj numer]
 Organisation: (zostaw puste lub wpisz "individual developer")
 Country: Poland

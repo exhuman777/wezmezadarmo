@@ -1,19 +1,32 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { powiadomKamila, trescPowiadomienia, tematPowiadomienia, odbiorcaPowiadomien, PRZEKAZNIK } from '../powiadomienia';
 
 const p = { strona: 'wezmezadarmo.com', formularz: 'test', pola: { Imię: '<script>alert(1)</script>', 'E-mail': 'a@b.pl' }, odpowiedzDo: 'a@b.pl' };
 
+beforeEach(() => { vi.stubEnv('POWIADOMIENIA_EMAIL', 'wlasciciel@example.com'); });
 afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
+
+describe('brak adresu właściciela', () => {
+  it('bez POWIADOMIENIA_EMAIL nie woła sieci i nie rzuca', async () => {
+    vi.stubEnv('RESEND_API_KEY', 'test');
+    vi.stubEnv('POWIADOMIENIA_EMAIL', '');
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const f = vi.fn();
+    const { powiadomLokalnie } = await import('../powiadomienia');
+    expect(await powiadomLokalnie(p, f as unknown as typeof fetch)).toEqual({ wyslane: false, blad: 'brak POWIADOMIENIA_EMAIL' });
+    expect(f).not.toHaveBeenCalled();
+  });
+});
 
 describe('powiadomKamila', () => {
   it('wysyła na adres Kamila z escapowaną treścią', async () => {
     vi.stubEnv('RESEND_API_KEY', 'test');
-    vi.stubEnv('POWIADOMIENIA_EMAIL', '');
+    vi.stubEnv('POWIADOMIENIA_EMAIL', 'wlasciciel@example.com');
     const f = vi.fn(async () => new Response(JSON.stringify({ id: 'abc' }), { status: 200 }));
     const w = await powiadomKamila(p, f as unknown as typeof fetch);
     expect(w).toEqual({ wyslane: true, id: 'abc' });
     const body = JSON.parse((f.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
-    expect(body.to).toEqual(['sobkowicz.kamil@gmail.com']);
+    expect(body.to).toEqual(['wlasciciel@example.com']);
     expect(body.subject).toBe('[wezmezadarmo.com] Nowe zgłoszenie: test');
     expect(body.html).not.toContain('<script>');
     expect(body.html).toContain('&lt;script&gt;');

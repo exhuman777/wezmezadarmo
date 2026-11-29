@@ -165,10 +165,10 @@ No third-party data, no scraped content, no AI-generated benefit descriptions.
 
 Companies can integrate the eligibility engine via REST API. See https://www.wezmezadarmo.com/dla-firm for details.
 
-API key required. Contact: sobkowicz.kamil@gmail.com
+API key required. Contact: the „Napisz do nas” form in the footer of https://www.wezmezadarmo.com
 
 ## Author
 
-Kamil Sobkowicz - sobkowicz.kamil@gmail.com
+Kamil Sobkowicz, [github.com/exhuman777](https://github.com/exhuman777)
 
 This project is developed pro bono as a civic tech contribution to Polish society.

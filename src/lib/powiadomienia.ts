@@ -5,7 +5,6 @@
  * Adres odbiorcy tylko po stronie serwera (POWIADOMIENIA_EMAIL), nigdy w kodzie klienta ani w odpowiedziach API.
  */
 
-const DOMYSLNY_ODBIORCA = 'sobkowicz.kamil@gmail.com';
 const NADAWCA = process.env.RESEND_FROM_EMAIL || 'WezmeZaDarmo <hello@wezmezadarmo.com>';
 
 export type Powiadomienie = {
@@ -19,7 +18,7 @@ export type Powiadomienie = {
 export type WynikPowiadomienia = { wyslane: boolean; id?: string; blad?: string };
 
 export function odbiorcaPowiadomien(): string {
-  return (process.env.POWIADOMIENIA_EMAIL || DOMYSLNY_ODBIORCA).trim();
+  return (process.env.POWIADOMIENIA_EMAIL || '').trim();
 }
 
 export function esc(v: unknown): string {
@@ -111,10 +110,15 @@ export async function powiadomLokalnie(p: Powiadomienie, f: Fetch = fetch): Prom
     console.error(`${etykieta}: brak RESEND_API_KEY, mail nie wyszedł`);
     return { wyslane: false, blad: 'brak RESEND_API_KEY' };
   }
+  const odbiorca = odbiorcaPowiadomien();
+  if (!odbiorca) {
+    console.error(`${etykieta}: brak POWIADOMIENIA_EMAIL, mail nie wyszedł`);
+    return { wyslane: false, blad: 'brak POWIADOMIENIA_EMAIL' };
+  }
   const { html, text } = trescPowiadomienia(p);
   const body = JSON.stringify({
     from: NADAWCA,
-    to: [odbiorcaPowiadomien()],
+    to: [odbiorca],
     subject: tematPowiadomienia(p),
     html,
     text,

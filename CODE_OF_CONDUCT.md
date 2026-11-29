@@ -27,7 +27,7 @@ discussions) and when an individual represents the project in public spaces.
 
 ## Enforcement
 
-Report unacceptable behaviour to sobkowicz.kamil@gmail.com. Reports are reviewed
+Report unacceptable behaviour through the „Napisz do nas” form at https://www.wezmezadarmo.com. Reports are reviewed
 promptly and confidentially. Maintainers may remove, edit or reject contributions
 that violate this Code, and may temporarily or permanently ban any contributor for
 behaviours they deem inappropriate.

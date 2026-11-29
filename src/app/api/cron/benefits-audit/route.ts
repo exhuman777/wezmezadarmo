@@ -3,8 +3,8 @@ import { createClient } from '@supabase/supabase-js';
 import { getAllBenefits } from '@/engine/benefits';
 import { auditAll, suggestedSearchUrl, type PreviousAudit, type AuditResult } from '@/lib/benefits-audit';
 import { getResend } from '@/lib/newsletter';
+import { odbiorcaPowiadomien } from '@/lib/powiadomienia';
 
-const ALERT_EMAIL = 'sobkowicz.kamil@gmail.com';
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'WezmeZaDarmo <hello@wezmezadarmo.com>';
 
 /**
@@ -218,7 +218,7 @@ async function sendAlertEmail(alerts: AuditResult[], stats: Record<string, numbe
 
   await resend.emails.send({
     from: FROM_EMAIL,
-    to: ALERT_EMAIL,
+    to: odbiorcaPowiadomien(),
     subject: `[audyt] Świadczenia do sprawdzenia: ${alerts.length} (${date})`,
     html,
   });
