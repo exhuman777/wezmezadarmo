@@ -100,7 +100,7 @@ Companies can integrate the eligibility engine over REST (HR portals, fintech ap
 
 ## Roadmap
 
-Planned under the NLnet NGI Zero Commons Fund. The goal is reusable, privacy-first commons infrastructure that any EU country or NGO can fork:
+We applied to the NLnet NGI Zero Commons Fund with this plan. NLnet did not fund it, but thanked us for the work and said they valued the project a lot. The plan stays the roadmap: reusable, privacy-first commons infrastructure that any EU country or NGO can fork:
 
 1. Benefits-as-code schema for eligibility rules, amounts, sources and documents.
 2. Open dataset of the verified Polish benefits.
