@@ -3,7 +3,7 @@ import { FooterContactForm } from './FooterContactForm';
 import { SiecTuKamil } from './SiecTuKamil';
 import { PixelMark } from './SiteNav';
 
-// Stopka w stylu strony głównej: jedna wąska kolumna, linki w jednym ciągu,
+// Stopka w stylu pro (od 3.12.2026, .tkp-stopka z public/pro/pro.css): znak i opis, linki w jednym ciągu,
 // formularz „Napisz do nas” schowany pod krótkim nagłówkiem, pod nim
 // (newslettera nie ma od 7.11.2026: nic go nie wysyłało, wypisanie /newsletter/unsubscribe działa dalej),
 // stopka „Sieć tuKamil” (wariant tekstowy, katalog w src/lib/siec.ts).
@@ -14,6 +14,7 @@ const LINKI = [
   { href: '/nfz', label: 'Wyszukiwarka NFZ' },
   { href: '/aktualnosci', label: 'Aktualności' },
   { href: '/statystyki', label: 'Polska w liczbach' },
+  { href: '/za-darmo-dla-biznesu', label: 'Narzędzia dla firm' },
   { href: '/blog', label: 'Blog' },
   { href: '/o-projekcie', label: 'O projekcie' },
   { href: '/press', label: 'Press kit' },
@@ -23,17 +24,17 @@ const LINKI = [
 
 export function SiteFooter() {
   return (
-    <footer className="stopka">
-      <div className="stopka-in">
-        <div className="row-8">
-          <PixelMark size={32} />
-          <span className="stopka-marka">
-            wezmezadarmo<span className="dim">.com</span>
-          </span>
+    <footer className="tkp tkp-stopka stopka">
+      <div className="tkp-wrap">
+        <div className="stopka-gora">
+          <Link href="/" className="tkp-logo" aria-label="wezmezadarmo.com, strona główna">
+            <PixelMark size={28} />
+            wezmezadarmo<span>.com</span>
+          </Link>
+          <p className="stopka-opis">
+            Świadczenia, dotacje i ulgi w jednym miejscu. Za darmo.
+          </p>
         </div>
-        <p className="stopka-opis">
-          Świadczenia, dotacje i ulgi w jednym miejscu. Za darmo.
-        </p>
 
         <nav aria-label="Stopka" className="stopka-linki">
           {LINKI.map(link => (
@@ -51,7 +52,7 @@ export function SiteFooter() {
 
         <SiecTuKamil />
 
-        <p className="stopka-dol">
+        <p className="stopka-dol tkp-autor">
           &copy; 2026 wezmezadarmo &middot; projekt obywatelski &middot; aktualizacja bazy 1.11.2026
         </p>
       </div>

@@ -1,6 +1,5 @@
 'use client';
 
-import { PixelIcon } from '@/components/PixelIcon';
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { IntakeForm } from '@/components/IntakeForm';
@@ -9,10 +8,25 @@ import { MatchResult, UserProfile } from '@/engine/types';
 import { getAllBenefits } from '@/engine/benefits';
 import { matchBenefits } from '@/engine/matcher';
 import { Licznik, Rotator } from '@/components/Ruch';
+import { ScenaPikselowa } from '@/components/ScenaPikselowa';
 import { CeidgBusinessData } from '@/lib/ceidg';
 import { track } from '@/lib/analytics';
 
 type Phase = 'landing' | 'questions' | 'loading' | 'chat';
+
+/** Kolory dioramy w hero: papier, tusz, rdza i zieleń strony; niebo jak --tkp-noc w globals.css. */
+const PALETA_SCENY = { tlo: '#f6f0e4', papier: '#fffdf8', tusz: '#2b2420', szary: '#6f655b', linia: '#d9cbb2', akcent: '#c4483a', akcent2: '#34507a', ok: '#2f7d5a', zle: '#b3261e', noc: '#141a30' };
+
+/** „Więcej na stronie”: adres, nazwa, jedno zdanie. */
+const LINKI_GLOWNEJ: [string, string, string][] = [
+  ['/swiadczenia', 'Baza świadczeń', 'Kwoty, warunki i źródła.'],
+  ['/wnioski', 'Wnioski ZUS z pomocą AI', 'Wypełnisz i pobierzesz PDF.'],
+  ['/dla-firm', 'Dla firm i JDG', 'Dotacje, ulgi i automatyzacje.'],
+  ['/dotacje', 'Dotacje dla firm', 'Wyszukiwarka programów bez konta.'],
+  ['/blog/najwieksze-dotacje-dla-firm-2026', '10 największych dotacji dla firm', 'Nabory z listopada 2026 według budżetu.'],
+  ['/centrum-obywatela', 'Centrum Obywatela', 'NFZ, NBP, GIOŚ, GUS i inne, bez logowania.'],
+  ['/aktualnosci', 'Aktualności', 'Zmiany w prawie i nowe nabory.'],
+];
 
 const CATEGORY_LABELS: Record<string, string> = {
   PRACA: 'Praca', ZUS: 'ZUS', ZDROWIE: 'Zdrowie', RODZINA: 'Rodzina',
@@ -166,44 +180,9 @@ const QUESTIONS: QualifyingQuestion[] = [
   },
 ];
 
-/* ---- Chip ---- */
-function Chip({ children, tone = 'default', mono = false }: { children: React.ReactNode; tone?: string; mono?: boolean }) {
-  const tones: Record<string, { bg: string; color: string; border: string }> = {
-    default: { bg: 'var(--color-surface-2)', color: 'var(--color-text-2)', border: 'var(--color-border)' },
-    primary: { bg: 'var(--color-accent-soft)', color: 'var(--color-accent)', border: 'transparent' },
-    success: { bg: 'var(--color-green-bg)', color: 'var(--color-green)', border: 'transparent' },
-    ghost: { bg: 'transparent', color: 'var(--color-text-3)', border: 'var(--color-border)' },
-  };
-  const t = tones[tone] || tones.default;
-  return (
-    <span className={mono ? 'mono' : ''} style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: 6,
-      padding: '4px 9px',
-      background: t.bg,
-      color: t.color,
-      border: `1px solid ${t.border}`,
-      borderRadius: 2,
-      fontSize: 11,
-      fontWeight: 500,
-      letterSpacing: mono ? '0.04em' : '-0.005em',
-      lineHeight: 1,
-      whiteSpace: 'nowrap',
-    }}>
-      {children}
-    </span>
-  );
-}
-
 /* ---- TopBar removed: SiteNav is in root layout ---- */
 
 /* ---- Icons ---- */
-const IconArrowRight = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M5 12h14M13 6l6 6-6 6"/>
-  </svg>
-);
 const IconArrowLeft = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M19 12H5M11 6l-6 6 6 6"/>
@@ -560,158 +539,180 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
   }
 
   // ===================== LANDING =====================
+  // Styl pro (od 3.12.2026): hero nocą z kalkulatorem i żywą dioramą „wezmezadarmo”, pod nim sekcje 01-05
+  // z cienkimi liniami. Na telefonie pole „Wiek” jest w pierwszym ekranie, diorama pod formularzem.
   if (phase === 'landing') {
     const shareText = 'Sprawdź, co Ci się należy od państwa. wezmezadarmo.com: świadczenia, ulgi i dotacje w jednym miejscu. Bez logowania, za darmo.';
     return (
-      <div className="prosta">
+      <main className="tkp wzd-glowna">
 
         {/* Start: co się należy i od razu formularz */}
-        <section id="kalkulator" className="prosta-blok" style={{ padding: 0, scrollMarginTop: 80 }}>
+        <section id="kalkulator" className="tkp-hero tkp-noc tkp-hero-pierwszy wzd-hero">
           <span id="formularz" />
-          <h1 style={{ fontSize: 'clamp(28px, 5.5vw, 40px)' }}><PixelIcon nazwa="gwiazdka" />Należy Ci się więcej, niż myślisz.</h1>
-          <Rotator etykieta="Należy Ci się:" pozycje={rotator} />
-          <ol className="kroki" aria-label="Jak to działa">
-            <li><span className="kroki-nr">1</span>Podaj wiek i odpowiedz na kilka pytań.</li>
-            <li><span className="kroki-nr">2</span>Zobacz, co Ci się należy i ile.</li>
-            <li><span className="kroki-nr">3</span>Wyślij wynik bliskim.</li>
-          </ol>
-          <a
-            href="#kalk-wiek"
-            className="btn btn-primary btn-lg kroki-start"
-            onClick={(e) => {
-              const pole = document.getElementById('kalk-wiek');
-              if (!pole) return;
-              e.preventDefault();
-              pole.scrollIntoView({ block: 'center' });
-              pole.focus({ preventScroll: true });
-            }}
-          >Zacznij: wpisz wiek</a>
-          <div style={{ marginTop: 16, padding: 20, background: 'var(--surface)', border: '2px solid var(--tusz)' }}>
-            <IntakeForm onSubmit={handleIntakeSubmit} isLoading={isLoading} />
-          </div>
-          <p className="mala" style={{ marginTop: 12 }}>
-            Bez konta, odpowiedzi nie są zapisywane. Informacja orientacyjna, nie decyzja urzędowa. Projekt prywatny, nie rządowy.
-          </p>
-          <ul className="liczniki" aria-label="Co jest w bazie">
-            <li><Licznik wartosc={liczbaSwiadczen} /><span className="licznik-opis">świadczeń, ulg i dotacji</span></li>
-            <li><Licznik wartosc={liczbaProgramow} /><span className="licznik-opis">programów dla firm</span></li>
-          </ul>
-        </section>
-
-        {/* Gra jako dodatek */}
-        <section className="prosta-blok" aria-labelledby="gra-tytul" style={{ padding: '32px 0 0' }}>
-          <h2 id="gra-tytul">Zagraj: dopasuj świadczenia do osób</h2>
-          {graWlaczona ? (
-            <div className="gra-pelna" style={{ marginTop: 16 }}>
-              <div className="gra-ramka">
-                <iframe
-                  src="/gra/index.html"
-                  title="Gra Należy Ci się więcej, niż myślisz: dopasuj świadczenia do osób"
-                  allow="autoplay"
-                />
+          <div className="tkp-wrap">
+            <div className="tkp-hero-w">
+              <div className="wzd-hero-tekst">
+                <p className="tkp-tablica"><span className="tkp-kropka" />Kalkulator świadczeń · bez konta</p>
+                <h1>Należy Ci się więcej, niż myślisz.</h1>
+                <Rotator etykieta="Należy Ci się:" pozycje={rotator} />
+                <div className="wzd-karta">
+                  <IntakeForm onSubmit={handleIntakeSubmit} isLoading={isLoading} />
+                </div>
+                <p className="tkp-podlead wzd-hero-uwaga">
+                  Bez konta, odpowiedzi nie są zapisywane. Informacja orientacyjna, nie decyzja urzędowa. Projekt prywatny, nie rządowy.
+                </p>
               </div>
+              <figure className="tkp-scena wzd-scena">
+                <ScenaPikselowa
+                  typ="wezmezadarmo"
+                  etykieta="Scena (przykład): osoba wpisuje wiek, a na tablicy „Należy Ci się” pojawiają się świadczenia z kwotami z bazy: 800+, Dobry Start, ulga prorodzinna, Moje Zdrowie."
+                  paleta={PALETA_SCENY}
+                />
+              </figure>
             </div>
-          ) : (
-            <div className="gra-zapowiedz">
-              <p className="pod">Krótka gra w przeglądarce: dopasuj świadczenia do osób, zanim skończy się czas.</p>
-              <button type="button" className="btn" onClick={() => setGraWlaczona(true)}>
-                Zagraj
-              </button>
-            </div>
-          )}
-        </section>
-
-        {/* Pytanie do asystenta */}
-        <section className="prosta-blok" style={{ padding: '32px 0 0' }}>
-          <h2><PixelIcon nazwa="czat" />Zapytaj asystenta AI</h2>
-          <p className="pod">Napisz pytanie własnymi słowami.</p>
-          <form
-            className="pytaj"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const trimmed = heroQuery.trim();
-              router.push(trimmed ? `/agent?q=${encodeURIComponent(trimmed)}` : '/agent');
-            }}
-          >
-            <label htmlFor="pytanie-ai" className="sr-only">Twoje pytanie</label>
-            <input
-              id="pytanie-ai"
-              type="text"
-              value={heroQuery}
-              onChange={(e) => setHeroQuery(e.target.value)}
-              placeholder="Jakie świadczenia mi przysługują?"
-            />
-            <button type="submit" className="btn btn-primary">Zapytaj</button>
-          </form>
-        </section>
-
-        {/* Linki jak w bio */}
-        <section className="prosta-blok" style={{ padding: '32px 0 0' }}>
-          <h2>Więcej na stronie</h2>
-          <ul className="linki">
-            <li><a href="/swiadczenia"><span>Baza świadczeń<small>Kwoty, warunki i źródła.</small></span><IconArrowRight /></a></li>
-            <li><a href="/wnioski"><span>Wnioski ZUS z pomocą AI<small>Wypełnisz i pobierzesz PDF.</small></span><IconArrowRight /></a></li>
-            <li><a href="/dla-firm"><span>Dla firm i JDG<small>Dotacje, ulgi i automatyzacje.</small></span><IconArrowRight /></a></li>
-            <li><a href="/dotacje"><span>Dotacje dla firm<small>Wyszukiwarka programów bez konta.</small></span><IconArrowRight /></a></li>
-            <li><a href="/blog/najwieksze-dotacje-dla-firm-2026"><span>10 największych dotacji dla firm<small>Nabory z listopada 2026 według budżetu.</small></span><IconArrowRight /></a></li>
-            <li><a href="/centrum-obywatela"><span>Centrum Obywatela<small>NFZ, NBP, GIOŚ, GUS i inne, bez logowania.</small></span><IconArrowRight /></a></li>
-            <li><a href="/aktualnosci"><span>Aktualności<small>Zmiany w prawie i nowe nabory.</small></span><IconArrowRight /></a></li>
-          </ul>
-        </section>
-
-        {/* Udostępnij */}
-        <section className="prosta-blok" style={{ padding: '32px 0 0' }}>
-          <h2>Podeślij komuś</h2>
-          <p className="pod">Ktoś z bliskich może nie wiedzieć, co mu przysługuje.</p>
-          <div className="przyciski">
-            <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <a className="btn" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.wezmezadarmo.com')}`} target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a className="btn" href={`https://x.com/intent/tweet?text=${encodeURIComponent('Sprawdź, co Ci się należy od państwa.')}&url=${encodeURIComponent('https://www.wezmezadarmo.com')}`} target="_blank" rel="noopener noreferrer">X</a>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                navigator.clipboard.writeText('https://www.wezmezadarmo.com').then(() => {
-                  setCopyDone(true);
-                  setTimeout(() => setCopyDone(false), 2500);
-                });
-              }}
-              aria-live="polite"
-            >
-              {copyDone ? 'Skopiowano' : 'Kopiuj link'}
-            </button>
+            <dl className="tkp-parametry liczniki" aria-label="Co jest w bazie">
+              <div><dt>Baza</dt><dd><Licznik wartosc={liczbaSwiadczen} /> świadczeń, ulg i dotacji</dd></div>
+              <div><dt>Firmy</dt><dd><Licznik wartosc={liczbaProgramow} /> programów</dd></div>
+              <div><dt>Konto</dt><dd>bez konta</dd></div>
+              <div><dt>Odpowiedzi</dt><dd>nie są zapisywane</dd></div>
+              <div><dt>Cena</dt><dd>za darmo</dd></div>
+            </dl>
           </div>
         </section>
 
-      </div>
+        {/* 01 Jak to działa */}
+        <section className="tkp-sekcja" id="jak">
+          <div className="tkp-wrap">
+            <h2 className="tkp-wjazd">Jak to działa</h2>
+            <ol className="tkp-kroki tkp-wjazd" aria-label="Jak to działa">
+              <li><b>Podaj wiek i odpowiedz na kilka pytań.</b><span>Bez konta, odpowiedzi nie są zapisywane.</span></li>
+              <li><b>Zobacz, co Ci się należy i ile.</b><span>Informacja orientacyjna, nie decyzja urzędowa.</span></li>
+              <li><b>Wyślij wynik bliskim.</b><span>Ktoś z bliskich może nie wiedzieć, co mu przysługuje.</span></li>
+            </ol>
+            <div className="tkp-akcje tkp-wjazd">
+              <a
+                href="#kalk-wiek"
+                className="tkp-przycisk kroki-start"
+                onClick={(e) => {
+                  const pole = document.getElementById('kalk-wiek');
+                  if (!pole) return;
+                  e.preventDefault();
+                  pole.scrollIntoView({ block: 'center' });
+                  pole.focus({ preventScroll: true });
+                }}
+              >Zacznij: wpisz wiek</a>
+              <a className="tkp-link" href="/swiadczenia">Baza świadczeń</a>
+            </div>
+          </div>
+        </section>
+
+        {/* 02 Gra jako dodatek */}
+        <section className="tkp-sekcja" aria-labelledby="gra-tytul">
+          <div className="tkp-wrap">
+            <h2 id="gra-tytul" className="tkp-wjazd">Zagraj: dopasuj świadczenia do osób</h2>
+            {graWlaczona ? (
+              <div className="gra-pelna">
+                <div className="gra-ramka">
+                  <iframe
+                    src="/gra/index.html"
+                    title="Gra Należy Ci się więcej, niż myślisz: dopasuj świadczenia do osób"
+                    allow="autoplay"
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="wzd-wiersz tkp-wjazd">
+                <p className="tkp-wlead">Krótka gra w przeglądarce: dopasuj świadczenia do osób, zanim skończy się czas.</p>
+                <button type="button" className="tkp-przycisk tkp-przycisk-jasny" onClick={() => setGraWlaczona(true)}>
+                  Zagraj
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* 03 Pytanie do asystenta */}
+        <section className="tkp-sekcja">
+          <div className="tkp-wrap">
+            <h2 className="tkp-wjazd">Zapytaj asystenta AI</h2>
+            <p className="tkp-wlead tkp-wjazd">Napisz pytanie własnymi słowami.</p>
+            <form
+              className="pytaj tkp-wjazd"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const trimmed = heroQuery.trim();
+                router.push(trimmed ? `/agent?q=${encodeURIComponent(trimmed)}` : '/agent');
+              }}
+            >
+              <label htmlFor="pytanie-ai" className="sr-only">Twoje pytanie</label>
+              <input
+                id="pytanie-ai"
+                type="text"
+                value={heroQuery}
+                onChange={(e) => setHeroQuery(e.target.value)}
+                placeholder="Jakie świadczenia mi przysługują?"
+              />
+              <button type="submit" className="tkp-przycisk">Zapytaj</button>
+            </form>
+          </div>
+        </section>
+
+        {/* 04 Więcej na stronie: lista z linią */}
+        <section className="tkp-sekcja">
+          <div className="tkp-wrap">
+            <h2 className="tkp-wjazd">Więcej na stronie</h2>
+            <ul className="tkp-lista wzd-linki">
+              {LINKI_GLOWNEJ.map(([href, nazwa, opis]) => (
+                <li key={href} className="tkp-wjazd"><a className="tkp-lista-a" href={href}><b>{nazwa}</b><span>{opis}</span></a></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 05 Udostępnij */}
+        <section className="tkp-sekcja">
+          <div className="tkp-wrap">
+            <h2 className="tkp-wjazd">Podeślij komuś</h2>
+            <p className="tkp-wlead tkp-wjazd">Ktoś z bliskich może nie wiedzieć, co mu przysługuje.</p>
+            <ul className="tkp-skroty tkp-wjazd">
+              <li><a className="tkp-link" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              <li><a className="tkp-link" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://www.wezmezadarmo.com')}`} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+              <li><a className="tkp-link" href={`https://x.com/intent/tweet?text=${encodeURIComponent('Sprawdź, co Ci się należy od państwa.')}&url=${encodeURIComponent('https://www.wezmezadarmo.com')}`} target="_blank" rel="noopener noreferrer">X</a></li>
+              <li>
+                <button
+                  type="button"
+                  className="tkp-link wzd-link-przycisk"
+                  onClick={() => {
+                    navigator.clipboard.writeText('https://www.wezmezadarmo.com').then(() => {
+                      setCopyDone(true);
+                      setTimeout(() => setCopyDone(false), 2500);
+                    });
+                  }}
+                  aria-live="polite"
+                >
+                  {copyDone ? 'Skopiowano' : 'Kopiuj link'}
+                </button>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
     );
   }
 
   // ===================== QUESTIONS =====================
   if (phase === 'questions') {
     const q = QUESTIONS[questionIndex];
-    const progress = ((questionIndex + 1) / QUESTIONS.length) * 100;
+    const progress = (questionIndex + 1) / QUESTIONS.length;
     return (
-      <div style={{ minHeight: '100vh' }}>
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '12px 0' }}>
-          <Chip mono>{questionIndex + 1}/{QUESTIONS.length}</Chip>
-        </div>
+      <main className="tkp wzd-pytania">
+        <section className="tkp-sekcja tkp-bez-numeru">
+          <div className="tkp-wrap wzd-waska">
+            {/* postęp pytań: pasek skalowany (transform), bez przesunięcia układu */}
+            <div className="wzd-postep" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>
 
-        <section style={{ position: 'relative', minHeight: 'calc(100vh - 105px)', display: 'flex', alignItems: 'center' }}>
-          <div className="wrap" style={{ position: 'relative', maxWidth: 640, margin: '0 auto' }}>
-            {/* Progress bar */}
-            <div style={{ height: 2, background: 'var(--color-border)', borderRadius: 1, overflow: 'hidden', marginBottom: 48 }}>
-              <div style={{
-                width: `${progress}%`,
-                height: '100%',
-                background: 'var(--color-text-1)',
-                transition: 'width 300ms var(--ease-out)',
-              }} />
-            </div>
-
-            <div className="label-eyebrow" style={{ marginBottom: 16 }}>
-              Pytanie {questionIndex + 1} z {QUESTIONS.length}
-            </div>
+            <p className="tkp-tablica"><span className="tkp-kropka" />Pytanie {questionIndex + 1} z {QUESTIONS.length}</p>
             {pasujeTeraz !== null && (
               <p className="pasuje-teraz" data-testid="pasuje-teraz" aria-live="polite">
                 {odmiana(pasujeTeraz).czasownik} już <strong className="licznik-liczba">{pasujeTeraz}</strong> {odmiana(pasujeTeraz).rzeczownik}
@@ -719,99 +720,33 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
             )}
 
             {questionIndex === 0 && profile.statusVat && (
-              <div style={{
-                margin: '0 0 24px',
-                padding: '12px 18px',
-                background: profile.statusVat === 'Czynny' ? 'var(--green-50)'
-                  : profile.statusVat === 'Zwolniony' ? 'rgba(196, 132, 26, 0.08)'
-                  : 'rgba(150, 150, 150, 0.08)',
-                border: `1px solid ${profile.statusVat === 'Czynny' ? 'var(--green-200)'
-                  : profile.statusVat === 'Zwolniony' ? 'rgba(196, 132, 26, 0.25)'
-                  : 'rgba(150, 150, 150, 0.25)'}`,
-                borderRadius: 2,
-                display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
-              }}>
-                <span style={{
-                  padding: '4px 10px', borderRadius: 2,
-                  background: profile.statusVat === 'Czynny' ? '#2b7353' : profile.statusVat === 'Zwolniony' ? '#c4841a' : '#888',
-                  color: '#fff', fontSize: 11, fontWeight: 600, fontFamily: 'var(--font-mono)', letterSpacing: '0.04em', textTransform: 'uppercase',
-                }}>
-                  VAT: {profile.statusVat}
-                </span>
-                <span style={{ fontSize: 13, color: 'var(--color-text-2)' }}>
-                  {profile.nazwaFirmy ? `Wykryto firmę: ${profile.nazwaFirmy}` : 'Status z Białej Listy MF'}
-                </span>
-                <a href="/centrum-obywatela/biala-lista" style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--color-accent)', textDecoration: 'none' }}>
-                  Pełne dane →
-                </a>
+              <div className="wzd-vat">
+                <span className="tkp-mono">VAT: {profile.statusVat}</span>
+                <span>{profile.nazwaFirmy ? `Wykryto firmę: ${profile.nazwaFirmy}` : 'Status z Białej Listy MF'}</span>
+                <a href="/centrum-obywatela/biala-lista" className="tkp-link">Pełne dane</a>
               </div>
             )}
 
-            <h2 className="display" style={{ fontSize: 'clamp(28px, 4vw, 44px)', marginBottom: 36 }}>
-              {q.question}
-            </h2>
+            <h2 className="wzd-pytanie">{q.question}</h2>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <ul className="wzd-odpowiedzi">
               {q.options.map((opt, i) => (
-                <button
-                  key={opt.value}
-                  onClick={() => handleQuestionAnswer(opt.value)}
-                  disabled={isLoading}
-                  style={{
-                    width: '100%',
-                    textAlign: 'left',
-                    padding: '16px 20px',
-                    borderRadius: 2,
-                    border: '1px solid var(--color-border)',
-                    background: 'var(--color-surface)',
-                    color: 'var(--color-text-1)',
-                    fontSize: 15,
-                    fontWeight: 500,
-                    letterSpacing: '-0.01em',
-                    cursor: 'pointer',
-                    transition: 'all 200ms var(--ease-out)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 12,
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = 'var(--color-text-1)';
-                    e.currentTarget.style.background = 'var(--color-surface-2)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = 'var(--color-border)';
-                    e.currentTarget.style.background = 'var(--color-surface)';
-                  }}
-                >
-                  <span className="mono" style={{ fontSize: 11, color: 'var(--color-text-3)', letterSpacing: '0.04em' }}>
-                    {String.fromCharCode(65 + i)}
-                  </span>
-                  {opt.label}
-                </button>
+                <li key={opt.value}>
+                  <button type="button" onClick={() => handleQuestionAnswer(opt.value)} disabled={isLoading}>
+                    <span className="tkp-mono">{String.fromCharCode(65 + i)}</span>
+                    {opt.label}
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <button
-              onClick={handleQuestionBack}
-              className="link-u"
-              style={{
-                marginTop: 32,
-                background: 'none',
-                border: 'none',
-                fontSize: 13,
-                color: 'var(--color-text-3)',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-              }}
-            >
+            <button type="button" onClick={handleQuestionBack} className="tkp-link wzd-link-przycisk wzd-wstecz">
               <IconArrowLeft />
               {questionIndex === 0 ? 'Wróć do formularza' : 'Poprzednie pytanie'}
             </button>
           </div>
         </section>
-      </div>
+      </main>
     );
   }
 
@@ -819,28 +754,22 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
   if (phase === 'loading') {
     const pct = Math.round(loadingProgress * 100);
     return (
-      <div className="prosta" style={{ minHeight: '70vh' }}>
-        <section className="prosta-blok" aria-live="polite">
-          <p className="etykieta">Sprawdzam</p>
-          <h1>Dopasowuję świadczenia do Twoich odpowiedzi</h1>
-          <p className="pod">Teraz: {CATEGORIES[loadingCatIdx].label}. Odpowiedzi nie są zapisywane.</p>
-          <div style={{ marginTop: 24, height: 8, border: '2px solid var(--tusz)', background: 'var(--surface)' }}>
-            <div style={{ width: `${pct}%`, height: '100%', background: 'var(--tusz)' }} />
+      <main className="tkp wzd-pytania">
+        <section className="tkp-sekcja tkp-bez-numeru" aria-live="polite">
+          <div className="tkp-wrap wzd-waska">
+            <p className="tkp-tablica"><span className="tkp-kropka" />Sprawdzam</p>
+            <h1 className="wzd-pytanie">Dopasowuję świadczenia do Twoich odpowiedzi</h1>
+            <p className="tkp-wlead">Teraz: {CATEGORIES[loadingCatIdx].label}. Odpowiedzi nie są zapisywane.</p>
+            <div className="wzd-postep wzd-postep-gruby" aria-hidden="true"><span style={{ transform: `scaleX(${pct / 100})` }} /></div>
           </div>
         </section>
-      </div>
+      </main>
     );
   }
 
   // ===================== CHAT =====================
   return (
-    <div style={{
-      position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-      display: 'flex', flexDirection: 'column',
-      background: 'var(--color-bg-0)',
-      paddingTop: 64,
-      zIndex: 10,
-    }}>
+    <div className="wzd-czat">
       <ChatWindow
         messages={messages}
         results={results}
