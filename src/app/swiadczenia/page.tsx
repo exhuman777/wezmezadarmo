@@ -155,12 +155,14 @@ export default function SwiadczeniaPage() {
 
   return (
     <main className="sw-prosta">
-      {/* Nagłówek */}
-      <p className="etykieta">Baza wiedzy</p>
-      <h1>Baza świadczeń i programów rządowych</h1>
-      <p className="sw-pod">
-        {allBenefits.length} świadczeń, ulg i programów w {CATEGORY_ORDER.length} kategoriach. Przy każdym: kwota, dokumenty, kroki i link do źródła.
-      </p>
+      {/* Nagłówek nocą (styl pro, globals.css .wzd-glowa-noc) */}
+      <div className="wzd-glowa-noc">
+        <p className="etykieta">Baza wiedzy</p>
+        <h1>Baza świadczeń i programów rządowych</h1>
+        <p className="sw-pod">
+          {allBenefits.length} świadczeń, ulg i programów w {CATEGORY_ORDER.length} kategoriach. Przy każdym: kwota, dokumenty, kroki i link do źródła.
+        </p>
+      </div>
 
       {/* Wyszukiwarka */}
       <div className="sw-szukaj">

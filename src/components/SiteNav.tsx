@@ -2,21 +2,18 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { ThemeToggle } from './ThemeToggle';
-import { useTheme } from '@/hooks/useTheme';
 import { ZNAK, ZNAK_KOLORY } from '@/lib/znak';
 
+// Nagłówek w stylu pro sieci tuKamil (od 3.12.2026, wzór tukamil.com/wdrozenie-ai/, zestaw public/pro/):
+// przyklejony pasek z cienką linią, menu krojem o stałej szerokości, przełącznik jasny/ciemny i pasek postępu
+// czytania (.tkp-postep, rusza go public/pro/pro.js). Na telefonie menu jest drugim wierszem przewijanym w bok.
+// Pozostałe strony (Statystyki, Narzędzia dla firm, O projekcie) są w stopce.
 const NAV_ITEMS = [
-  { href: '/', label: 'Start', exact: true },
   { href: '/swiadczenia', label: 'Świadczenia', prefixes: ['/swiadczenia'] },
-  { href: '/centrum-obywatela', label: 'Centrum Obywatela', prefixes: ['/centrum-obywatela', '/nfz'] },
-  { href: '/dla-firm', label: 'Dla firm', prefixes: ['/dla-firm', '/dotacje'] },
-  { href: '/za-darmo-dla-biznesu', label: 'Narzędzia dla firm', prefixes: ['/za-darmo-dla-biznesu'] },
   { href: '/wnioski', label: 'Wnioski', prefixes: ['/wnioski'] },
   { href: '/agent', label: 'Asystent AI', prefixes: ['/agent'] },
-  { href: '/statystyki', label: 'Statystyki', prefixes: ['/statystyki'] },
-  { href: '/o-projekcie', label: 'O projekcie', prefixes: ['/o-projekcie'] },
+  { href: '/centrum-obywatela', label: 'Centrum Obywatela', prefixes: ['/centrum-obywatela', '/nfz', '/statystyki', '/aktualnosci'] },
+  { href: '/dla-firm', label: 'Dla firm', prefixes: ['/dla-firm', '/dotacje', '/za-darmo-dla-biznesu', '/automatyzacje'] },
 ];
 
 export function PixelMark({ size = 32 }: { size?: number }) {
@@ -31,92 +28,47 @@ export function PixelMark({ size = 32 }: { size?: number }) {
   );
 }
 
+/** Ikony przełącznika motywu z zestawu pro (księżyc i słońce 16 x 16, piksele). */
+function IkonyMotywu() {
+  return (
+    <>
+      <svg className="tkp-ks" width="20" height="20" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M6 2h1v1h-1zM4 3h2v1h-2zM3 4h3v1h-3zM3 5h3v1h-3zM2 6h4v1h-4zM2 7h4v1h-4zM2 8h5v1h-5zM2 9h6v1h-6zM3 10h10v1h-10zM3 11h10v1h-10zM4 12h8v1h-8zM6 13h4v1h-4z" /></svg>
+      <svg className="tkp-sl" width="20" height="20" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v1h-2zM3 2h1v1h-1zM7 2h2v1h-2zM12 2h1v1h-1zM2 3h3v1h-3zM11 3h3v1h-3zM3 4h1v1h-1zM7 4h2v1h-2zM12 4h1v1h-1zM5 5h6v1h-6zM5 6h6v1h-6zM1 7h2v1h-2zM4 7h8v1h-8zM13 7h2v1h-2zM1 8h2v1h-2zM4 8h8v1h-8zM13 8h2v1h-2zM5 9h6v1h-6zM5 10h6v1h-6zM3 11h1v1h-1zM7 11h2v1h-2zM12 11h1v1h-1zM2 12h3v1h-3zM11 12h3v1h-3zM3 13h1v1h-1zM7 13h2v1h-2zM12 13h1v1h-1zM7 14h2v1h-2z" /></svg>
+    </>
+  );
+}
+
 export function SiteNav() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, toggle } = useTheme();
-
 
   function isActive(item: typeof NAV_ITEMS[number]) {
-    if (item.exact) return pathname === item.href;
-    if (item.prefixes) return item.prefixes.some(p => pathname === p || pathname.startsWith(p + '/'));
-    return pathname === item.href || pathname.startsWith(item.href + '/');
+    return item.prefixes.some(p => pathname === p || pathname.startsWith(p + '/'));
   }
 
   return (
-    <header className="topnav">
-      <div className="topnav-inner">
-        {/* Logo */}
-        <Link href="/" className="logo" aria-label="wezmezadarmo.com, strona główna">
-          <PixelMark />
-          <span>wezmezadarmo<span className="dim">.com</span></span>
+    <header className="tkp tkp-glowka">
+      <div className="tkp-wrap tkp-glowka-w">
+        <Link href="/" className="tkp-logo" aria-label="wezmezadarmo.com, strona główna">
+          <PixelMark size={28} />
+          wezmezadarmo<span>.com</span>
         </Link>
-
-        {/* Center nav -- hidden on mobile via CSS */}
-        <nav className="navlinks">
-          {NAV_ITEMS.map(item => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`navlink${isActive(item) ? ' active' : ''}`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Główne" className="wzd-menu">
+          <ul className="tkp-menu">
+            {NAV_ITEMS.map(item => (
+              <li key={item.href}>
+                <Link href={item.href} aria-current={isActive(item) ? 'page' : undefined}>{item.label}</Link>
+              </li>
+            ))}
+            {/* Bez kont i logowania (od 6.11.2026): jedno wejście do kalkulatora. */}
+            <li><Link href="/#kalkulator" className="wzd-menu-start">Sprawdź za darmo</Link></li>
+          </ul>
         </nav>
-
-        {/* Right actions */}
-        <div className="row-8">
-          {/* Mobile hamburger */}
-          <button
-            className="mobile-menu-btn"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Menu"
-            aria-expanded={mobileOpen}
-          >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" aria-hidden="true">
-              {mobileOpen ? (
-                <>
-                  <line x1="4" y1="4" x2="16" y2="16" />
-                  <line x1="16" y1="4" x2="4" y2="16" />
-                </>
-              ) : (
-                <>
-                  <line x1="3" y1="6" x2="17" y2="6" />
-                  <line x1="3" y1="10" x2="17" y2="10" />
-                  <line x1="3" y1="14" x2="17" y2="14" />
-                </>
-              )}
-            </svg>
-          </button>
-          {/* Bez kont i logowania (od 6.11.2026): jedno wejście do kalkulatora. */}
-          <Link href="/#kalkulator" className="btn btn-primary btn-sm hide-on-mobile">
-            Sprawdź za darmo
-          </Link>
-          <ThemeToggle theme={theme} onToggle={toggle} />
-        </div>
+        {/* aria-pressed i etykietę ustawia public/pro/pro.js po kliknięciu (motyw w localStorage) */}
+        <button className="tkp-motyw" type="button" aria-pressed="false" aria-label="Tryb ciemny" suppressHydrationWarning>
+          <IkonyMotywu />
+        </button>
       </div>
-
-      {/* Mobile dropdown */}
-      {mobileOpen && (
-        <div className="mobile-nav-dropdown">
-          {NAV_ITEMS.map(item => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`mobile-navlink${isActive(item) ? ' active' : ''}`}
-              onClick={() => setMobileOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="mobile-nav-actions">
-            <Link href="/#kalkulator" className="btn btn-primary btn-sm" onClick={() => setMobileOpen(false)}>
-              Sprawdź za darmo
-            </Link>
-          </div>
-        </div>
-      )}
+      <div className="tkp-postep" aria-hidden="true"><span /></div>
     </header>
   );
 }

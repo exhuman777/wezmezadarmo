@@ -50,8 +50,9 @@ export function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="ciastka" role="region" aria-label="Pliki cookie">
-      <div className="ciastka-in">
+    // Płaski pasek u dołu w stylu pro (od 3.12.2026): cienka linia, tekst z lewej, przyciski z prawej.
+    <div className="tkp ciastka" role="region" aria-label="Pliki cookie">
+      <div className="tkp-wrap ciastka-in">
         {!showDetails ? (
           <>
             <p className="ciastka-tekst">
@@ -61,15 +62,15 @@ export function CookieConsent() {
               <a href="/polityka-prywatnosci" className="ciastka-link">Polityka prywatności</a>
             </p>
             <div className="ciastka-przyciski">
-              <button type="button" className="btn btn-ghost btn-sm" onClick={reject}>Odrzuć</button>
-              <button type="button" className="btn btn-primary btn-sm" onClick={accept}>Akceptuję</button>
+              <button type="button" className="tkp-przycisk tkp-przycisk-jasny" onClick={reject}>Odrzuć</button>
+              <button type="button" className="tkp-przycisk" onClick={accept}>Akceptuję</button>
             </div>
           </>
         ) : (
-          <div>
+          <div className="ciastka-szczegoly">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-              <p className="pole-etykieta" style={{ margin: 0 }}>Ustawienia cookies</p>
-              <button type="button" className="przycisk-ikona" aria-label="Zamknij szczegóły" onClick={() => setShowDetails(false)}>
+              <p className="tkp-etykieta" style={{ margin: 0 }}>Ustawienia cookies</p>
+              <button type="button" className="ciastka-zamknij" aria-label="Zamknij szczegóły" onClick={() => setShowDetails(false)}>
                 <span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1 }}>&times;</span>
               </button>
             </div>
@@ -92,8 +93,8 @@ export function CookieConsent() {
             </p>
 
             <div className="ciastka-przyciski">
-              <button type="button" className="btn btn-ghost btn-sm" onClick={reject}>Tylko niezbędne</button>
-              <button type="button" className="btn btn-primary btn-sm" onClick={accept}>Akceptuję wszystkie</button>
+              <button type="button" className="tkp-przycisk tkp-przycisk-jasny" onClick={reject}>Tylko niezbędne</button>
+              <button type="button" className="tkp-przycisk" onClick={accept}>Akceptuję wszystkie</button>
             </div>
           </div>
         )}

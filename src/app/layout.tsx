@@ -7,6 +7,7 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { SiteNav } from '@/components/SiteNav';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SerwisJsonLd } from '@/components/JsonLd';
+import { ProRuch } from '@/components/ProRuch';
 import { AUTOR, OG_IMAGES, OBRAZ_OG, OBRAZ_OG_ALT, SITE_URL } from '@/lib/seo';
 import './globals.css';
 
@@ -56,10 +57,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    // Styl pro sieci tuKamil (od 3.12.2026): zestaw w public/pro/ (kopia pixelkamil dist-pro, nie poprawiamy kopii).
+    // pro-motyw.js ustawia data-theme przed pierwszym malowaniem (dlatego bez defer i suppressHydrationWarning na <html>),
+    // pro.js rusza pasek postępu, przełącznik motywu i wjazd treści; ProRuch dokłada wjazd treści po nawigacji w aplikacji.
+    <html lang="pl" data-tkp-klucz="wezmezadarmo-motyw" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Force light mode -- whitelabel v2 is light-only; clear any stale dark preference */}
-        <script dangerouslySetInnerHTML={{ __html: `try{document.documentElement.classList.remove('dark');localStorage.removeItem('theme')}catch(e){}` }} />
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/pro/pro-motyw.js" />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/pro/pro.css" />
         {GA_ID && (
           <>
             <Script id="ga-consent-default" strategy="beforeInteractive">
@@ -81,6 +87,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <SiteFooter />
         <CookieConsent />
+        <ProRuch />
+        <Script src="/pro/pro.js" strategy="afterInteractive" />
         <Analytics />
         <SpeedInsights />
       </body>
