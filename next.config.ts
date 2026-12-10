@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
       // Dokumenty starej usługi dotacji z kontami: jeden regulamin i jedna polityka dla całej strony
       naStrone('/dotacje/regulamin', '/regulamin'),
       naStrone('/dotacje/polityka-ai', '/polityka-prywatnosci'),
+      // Kombajn JPK zdjęty 10.12.2026 (wersja płatna poza wezmezadarmo): stare adresy na listę narzędzi, tymczasowo
+      { source: '/dla-firm/narzedzia/jpk-kr-pd', destination: '/dla-firm/narzedzia', permanent: false },
+      { source: '/narzedzia/jpk-kr-pd/:path*', destination: '/dla-firm/narzedzia', permanent: false },
       // Panel obywatela
       naStrone('/panel/swiadczenia/:path*', '/swiadczenia'),
       naStrone('/panel/dotacje/:path*', '/dotacje'),
