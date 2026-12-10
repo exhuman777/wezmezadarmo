@@ -9,8 +9,8 @@ export function metadaneNarzedzia(slug: Narzedzie['slug']): Metadata {
   return metadaneStrony(narzedzie(slug).adres);
 }
 
-/** Strona statycznego narzędzia (KPiR, JPK): krótki opis i jeden przycisk prosto do narzędzia. Bez formularza i konta. */
-export function StronaNarzedzia({ slug }: { slug: 'kpir' | 'jpk' }) {
+/** Strona statycznego narzędzia (KPiR, JPK_V7, JPK_KR_PD): krótki opis i jeden przycisk prosto do narzędzia. Bez formularza i konta. */
+export function StronaNarzedzia({ slug }: { slug: 'kpir' | 'jpk' | 'jpk-kr-pd' }) {
   const n = narzedzie(slug);
   return (
     <div className="prosta">

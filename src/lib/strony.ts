@@ -37,7 +37,7 @@ export interface Strona {
   lastmod?: 'swiadczenia' | 'teraz';
 }
 
-function zNarzedzia(slug: 'kpir' | 'jpk' | 'dofinansowania', slowa: string[], aplikacja: string): Strona {
+function zNarzedzia(slug: 'kpir' | 'jpk' | 'jpk-kr-pd' | 'dofinansowania', slowa: string[], aplikacja: string): Strona {
   const n = narzedzie(slug);
   return {
     sciezka: n.adres, nazwa: n.nazwa, tytul: n.title, opis: n.description, slowa,
@@ -245,6 +245,7 @@ export const STRONY: Strona[] = [
   },
   zNarzedzia('kpir', ['przegląd KPiR', 'sprawdzenie KPiR', 'księga przychodów i rozchodów', 'KPiR Optima', 'JPK_PKPIR', 'zaliczki PIT', 'składka zdrowotna JDG', 'forma opodatkowania 2027', 'ryczałt czy liniowy'], 'FinanceApplication'),
   zNarzedzia('jpk', ['JPK_V7', 'sprawdzenie JPK_V7', 'JPK_V7M', 'JPK_V7K', 'JPK przed 2027', 'KSeF FA(3)', 'błędy w JPK', 'zmiany w JPK 2028', 'kontrola pliku JPK'], 'FinanceApplication'),
+  zNarzedzia('jpk-kr-pd', ['JPK_KR_PD', 'sprawdzenie JPK_KR_PD', 'walidacja JPK_KR_PD', 'znaczniki kont JPK_KR_PD', 'księgi rachunkowe JPK', 'e-Sprawozdanie XML', 'zamknięcie roku', 'kontrola ksiąg rachunkowych'], 'FinanceApplication'),
   zNarzedzia('dofinansowania', ['dofinansowania dla firm', 'dotacje po NIP', 'dofinansowanie dla JDG', 'CEIDG NIP', 'dotacje 2026 dla firm', 'programy wsparcia dla firm', 'dotacje PKD', 'dofinansowanie dla przedsiębiorcy'], 'BusinessApplication'),
   {
     sciezka: '/dotacje', nazwa: 'Dotacje dla firm', grupa: 'firmy', md: true, aplikacja: 'BusinessApplication',
