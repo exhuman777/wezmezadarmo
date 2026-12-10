@@ -82,7 +82,7 @@ Pełny spis serwisu dla modeli: ${SITE_URL}/llms.txt`;
 const UWAGA = 'Projekt prywatny, nie rządowy i niekomercyjny. Informacja orientacyjna, nie decyzja urzędowa: ważne sprawy potwierdź w urzędzie.';
 
 /** Co działa bez konta i gdzie pada jedyny e-mail (llms.txt, /index.md, llm.md i agents.md mówią to samo). */
-export const BEZ_KONTA = `Wszystko działa bez logowania i bez podawania danych: kalkulator świadczeń, baza świadczeń, asystent AI (3 pytania dziennie), wnioski ZUS z PDF, przegląd KPiR i JPK_V7, kontrola JPK_KR_PD, wyszukiwarka programów dotacji, artykuły na blogu, aktualności, statystyki i Centrum Obywatela. E-mail i telefon podaje tylko firma przy sprawdzeniu po NIP (${SITE_URL}/dla-firm/narzedzia/dofinansowania): polski numer telefonu, e-mail bez aliasu z plusem i bez domeny jednorazowej, potwierdzony linkiem z maila. Formularz „Napisz do nas” w stopce prosi tylko o e-mail do odpowiedzi. Każda zgoda na kontakt (e-mail w sprawie zgłoszenia, oferty e-mailem, telefon, kontakt przez asystenta AI) to osobne pole, domyślnie odznaczone: ${SITE_URL}/polityka-prywatnosci#zgody. Nie ma kont, logowania ani newslettera; strona nie zapisuje profilu.`;
+export const BEZ_KONTA = `Wszystko działa bez logowania i bez podawania danych: kalkulator świadczeń, baza świadczeń, asystent AI (3 pytania dziennie), wnioski ZUS z PDF, przegląd KPiR i JPK_V7, wyszukiwarka programów dotacji, artykuły na blogu, aktualności, statystyki i Centrum Obywatela. E-mail i telefon podaje tylko firma przy sprawdzeniu po NIP (${SITE_URL}/dla-firm/narzedzia/dofinansowania): polski numer telefonu, e-mail bez aliasu z plusem i bez domeny jednorazowej, potwierdzony linkiem z maila. Formularz „Napisz do nas” w stopce prosi tylko o e-mail do odpowiedzi. Każda zgoda na kontakt (e-mail w sprawie zgłoszenia, oferty e-mailem, telefon, kontakt przez asystenta AI) to osobne pole, domyślnie odznaczone: ${SITE_URL}/polityka-prywatnosci#zgody. Nie ma kont, logowania ani newslettera; strona nie zapisuje profilu.`;
 
 /** Publiczne API bez klucza (GET, dane urzędów na żywo). */
 export const API_PUBLICZNE: Link[] = [
@@ -288,7 +288,7 @@ ${STOPKA_MD}`,
 
 ## Narzędzia dla firm za darmo
 
-Wgrywasz plik, a przeglądarka pokazuje, co sprawdzić przed wysyłką. Pliki zostają u Ciebie. KPiR, JPK_V7 i JPK_KR_PD działają od razu, bez konta i formularza. E-mail pada tylko przy sprawdzeniu firmy po NIP.
+Wgrywasz plik, a przeglądarka pokazuje, co sprawdzić przed wysyłką. Pliki zostają u Ciebie. KPiR i JPK_V7 działają od razu, bez konta i formularza. E-mail pada tylko przy sprawdzeniu firmy po NIP.
 
 ${NARZEDZIA.map(n => `- [${n.nazwa}](${adres(n.email ? n.adres : n.cel)}): ${n.opis}`).join('\n')}
 
@@ -324,7 +324,7 @@ ${NARZEDZIA.map(n => `### ${n.nazwa}\n\n${n.opis}\n\nOpis: ${adres(n.adres)}\nNa
 
 ## Jak otworzyć
 
-- Przegląd KPiR, przegląd JPK_V7 i kontrola JPK_KR_PD: otwierasz od razu, bez konta, formularza i ciasteczka.
+- Przegląd KPiR i przegląd JPK_V7: otwierasz od razu, bez konta, formularza i ciasteczka.
 - Dofinansowania po NIP: podajesz e-mail i polski numer telefonu (imię opcjonalnie) i zaznaczasz zgodę. Przychodzi mail z linkiem, wynik otwiera się po jego kliknięciu (na 30 dni). Adresy z plusem i domeny jednorazowe są odrzucane.
 
 ${STOPKA_MD}`,

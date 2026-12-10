@@ -111,11 +111,10 @@ describe('parametr next (bez open redirect)', () => {
 
 describe('lista narzędzi', () => {
   it('stałe adresy do linkowania; e-mail tylko przy dofinansowaniach po NIP', () => {
-    expect(NARZEDZIA.map((n) => n.adres)).toEqual(['/dla-firm/narzedzia/kpir', '/dla-firm/narzedzia/jpk', '/dla-firm/narzedzia/jpk-kr-pd', '/dla-firm/narzedzia/dofinansowania']);
+    expect(NARZEDZIA.map((n) => n.adres)).toEqual(['/dla-firm/narzedzia/kpir', '/dla-firm/narzedzia/jpk', '/dla-firm/narzedzia/dofinansowania']);
     expect(NARZEDZIA.filter((n) => n.email).map((n) => n.slug)).toEqual(['dofinansowania']);
     expect(NARZEDZIA.find((n) => n.slug === 'kpir')?.cel).toBe('/narzedzia/kpir/kpir/');
     expect(NARZEDZIA.find((n) => n.slug === 'jpk')?.cel).toBe('/narzedzia/jpk/');
-    expect(NARZEDZIA.find((n) => n.slug === 'jpk-kr-pd')?.cel).toBe('/narzedzia/jpk-kr-pd/');
     for (const n of NARZEDZIA) expect(bezpiecznyNext(n.cel)).toBe(n.cel);
   });
 });
@@ -192,8 +191,6 @@ describe('middleware /narzedzia', () => {
     const jpk = await middleware(new NextRequest('http://localhost/narzedzia/jpk/'));
     expect(jpk.status).toBe(200);
     expect(jpk.headers.get('x-middleware-rewrite')).toContain('/narzedzia/jpk/index.html');
-    const krpd = await middleware(new NextRequest('http://localhost/narzedzia/jpk-kr-pd/'));
-    expect(krpd.headers.get('x-middleware-rewrite')).toContain('/narzedzia/jpk-kr-pd/index.html');
     const plik = await middleware(new NextRequest('http://localhost/narzedzia/jpk/_astro/app.js'));
     expect(plik.headers.get('x-middleware-rewrite')).toBeNull();
     const katalog = await middleware(new NextRequest('http://localhost/narzedzia'));
