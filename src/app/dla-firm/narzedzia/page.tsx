@@ -14,7 +14,7 @@ export default function NarzedziaPage() {
       <StronaJsonLd sciezka="/dla-firm/narzedzia" />
       <section className="prosta-blok">
         <h1><PixelIcon nazwa="dokument" />Narzędzia dla firm za darmo</h1>
-        <p className="pod">Sprawdź księgę KPiR, plik JPK_V7 i JPK_KR_PD od razu, bez konta i bez formularza. Pliki czyta tylko Twoja przeglądarka, nie wysyłamy ich na serwer.</p>
+        <p className="pod">Sprawdź księgę KPiR i plik JPK_V7 od razu, bez konta i bez formularza. Pliki czyta tylko Twoja przeglądarka, nie wysyłamy ich na serwer.</p>
       </section>
 
       <section className="prosta-blok">
