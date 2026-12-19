@@ -35,7 +35,7 @@ export default function PolitykaPage() {
               <li>Kalkulator, baza świadczeń, wnioski ZUS, dotacje, asystent AI, aktualności, statystyki, blog oraz przegląd KPiR i JPK działają bez podawania danych kontaktowych.</li>
               <li>E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP. Sam e-mail podajesz też w formularzu „Napisz do nas”.</li>
               <li>Każda zgoda na kontakt to osobne pole, domyślnie niezaznaczone. Możesz ją wycofać w każdej chwili.</li>
-              <li>Danych nie sprzedajemy i nie przekazujemy sieciom reklamowym.</li>
+              <li>Danych nie sprzedajemy. Po Twojej zgodzie Google Analytics może mierzyć skuteczność reklam Google (punkt 9). Innym sieciom reklamowym danych nie przekazujemy.</li>
             </ul>
           </Section>
 
@@ -112,21 +112,32 @@ export default function PolitykaPage() {
               </thead>
               <tbody>
                 <Tr><Td><code className="text-[12px]">wzd_nip_potwierdzony</code></Td><Td>Pamięta, że potwierdziłeś adres przy sprawdzeniu po NIP</Td><Td>30 dni</Td></Tr>
-                <Tr><Td><code className="text-[12px]">wzd_cookie_consent</code></Td><Td>Twoja decyzja w sprawie statystyk</Td><Td>Do usunięcia w przeglądarce</Td></Tr>
-                <Tr><Td><code className="text-[12px]">_ga</code>, <code className="text-[12px]">_gid</code></Td><Td>Statystyki Google Analytics, tylko po zgodzie</Td><Td>Do 13 miesięcy</Td></Tr>
+                <Tr><Td><code className="text-[12px]">zgoda-cookies-v1</code> (pamięć przeglądarki)</Td><Td>Twoja decyzja w pasku zgody</Td><Td>Do usunięcia w przeglądarce</Td></Tr>
+                <Tr><Td><code className="text-[12px]">_ga</code>, <code className="text-[12px]">_ga_&lt;ID&gt;</code></Td><Td>Statystyki Google Analytics, tylko po zgodzie</Td><Td>Do 2 lat</Td></Tr>
                 <Tr><Td><code className="text-[12px]">theme</code>, <code className="text-[12px]">wzd_air_city</code>, <code className="text-[12px]">wzd_nfz_recent_*</code></Td><Td>Jasny albo ciemny wygląd, miasto w widżecie powietrza, ostatnie wyszukiwania NFZ</Td><Td>Do usunięcia w przeglądarce</Td></Tr>
                 <Tr><Td><code className="text-[12px]">wnioski_*</code> (pamięć karty)</Td><Td>Szkic wniosku ZUS</Td><Td>Do zamknięcia karty</Td></Tr>
               </tbody>
             </TableWrapper>
-            <P>Statystyki są domyślnie wyłączone i włączają się dopiero po kliknięciu zgody w banerze. Nie używamy pikseli reklamowych ani śledzenia między stronami.</P>
+            <P>Cookies Google Analytics są domyślnie wyłączone i zapisują się dopiero po kliknięciu „Akceptuję” w pasku zgody. Po zgodzie Google Analytics może też mierzyć skuteczność reklam Google. Innych sieci reklamowych, pikseli reklamowych ani śledzenia między stronami nie używamy. Szczegóły w punkcie 9.</P>
           </Section>
 
-          <Section n="9" title="Twoje prawa">
+          <Section n="9" title="Google Analytics" id="google-analytics">
+            <P>Korzystamy z Google Analytics 4. Dostawca: Google Ireland Ltd, Gordon House, Barrow Street, Dublin 4, Irlandia.</P>
+            <ul className="list-disc pl-6 space-y-1">
+              <li>Cel: statystyki odwiedzin i mierzenie skuteczności reklam Google.</li>
+              <li>Podstawą jest Twoja zgoda. Bez zgody tag Google działa w trybie odmowy (Consent Mode v2): nie zapisuje cookies analitycznych ani reklamowych.</li>
+              <li>Dane mogą trafić do USA, do Google LLC. Google LLC ma certyfikat EU-US Data Privacy Framework, a przekazanie opiera się na decyzji Komisji Europejskiej o odpowiednim stopniu ochrony.</li>
+              <li>Google Analytics przechowuje dane do 14 miesięcy. Cookies <code className="text-[12px]">_ga</code> i <code className="text-[12px]">_ga_&lt;ID&gt;</code> żyją do 2 lat.</li>
+              <li>Zgodę wycofasz w każdej chwili linkiem „Ustawienia cookies” w stopce. Wycofanie nie zmienia tego, co działo się wcześniej na podstawie zgody.</li>
+            </ul>
+          </Section>
+
+          <Section n="10" title="Twoje prawa">
             <P>Możesz poprosić o dostęp do swoich danych, ich poprawienie, usunięcie, ograniczenie przetwarzania i przeniesienie. Możesz sprzeciwić się przetwarzaniu i w każdej chwili wycofać zgodę. Napisz przez formularz „Napisz do nas”, odpowiemy w ciągu 30 dni.</P>
             <P>Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych: <a href="https://uodo.gov.pl/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">uodo.gov.pl</a>.</P>
           </Section>
 
-          <Section n="10" title="Zmiany">
+          <Section n="11" title="Zmiany">
             <P>Gdy zmienimy treść zgód, podniesiemy ich wersję i datę na górze tej strony. Zgody zebrane wcześniej zapisujemy z wersją, którą widziałeś.</P>
           </Section>
 

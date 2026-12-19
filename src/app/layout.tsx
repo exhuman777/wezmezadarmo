@@ -3,7 +3,6 @@ import Script from 'next/script';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { CookieConsent } from '@/components/CookieConsent';
 import { SiteNav } from '@/components/SiteNav';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SerwisJsonLd } from '@/components/JsonLd';
@@ -14,8 +13,6 @@ import './globals.css';
 // Kroje z serwera strony (next/font): bez blokującego CSS z Google Fonts przy pierwszym wyświetleniu.
 const inter = Inter({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' });
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '700'], variable: '--font-jbmono', display: 'swap' });
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-57R2TFXNH7';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -66,27 +63,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script src="/pro/pro-motyw.js" />
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/pro/pro.css" />
-        {GA_ID && (
-          <>
-            <Script id="ga-consent-default" strategy="beforeInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{'analytics_storage':'denied'});`}
-            </Script>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="lazyOnload"
-            />
-            <Script id="google-analytics" strategy="lazyOnload">
-              {`gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});if(typeof localStorage!=='undefined'&&localStorage.getItem('wzd_cookie_consent')==='accepted'){gtag('consent','update',{'analytics_storage':'granted'});}`}
-            </Script>
-          </>
-        )}
+        {/* Pasek zgody + Google Analytics 4 w Consent Mode v2 (zgoda.js, kopia z ~/Projekty/Produkty/zgoda-cookies):
+            bez zgody tag działa w trybie odmowy; decyzja w localStorage `zgoda-cookies-v1`, ponowne otwarcie linkiem data-zgoda-zmien w stopce. */}
+        <script src="/zgoda.js" data-ga="G-56JLCGE38M,G-57R2TFXNH7" data-polityka="/polityka-prywatnosci" async />
       </head>
       <body>
         <SerwisJsonLd />
         <SiteNav />
         {children}
         <SiteFooter />
-        <CookieConsent />
         <ProRuch />
         <Script src="/pro/pro.js" strategy="afterInteractive" />
         <Analytics />

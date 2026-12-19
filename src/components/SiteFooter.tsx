@@ -40,6 +40,8 @@ export function SiteFooter() {
           {LINKI.map(link => (
             <Link key={link.href} href={link.href}>{link.label}</Link>
           ))}
+          {/* otwiera pasek zgody z public/zgoda.js */}
+          <a href="#" data-zgoda-zmien>Ustawienia cookies</a>
         </nav>
 
         {/* id: przycisk „Otwórz formularz” na /press rozwija tę sekcję (src/app/press/PressAkcje.tsx) */}
