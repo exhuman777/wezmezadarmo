@@ -1,10 +1,13 @@
-/*! zgoda.js 1.2 · pasek zgody na cookies + tag Google (Consent Mode v2)
+/*! zgoda.js 1.4 · pasek zgody na cookies + tag Google (Consent Mode v2, tryb podstawowy)
  * Użycie (jeden plik, bez skryptów inline, działa z CSP script-src 'self'):
  *   <script src="/zgoda.js" data-ga="G-XXXXXXX" data-polityka="/polityka-prywatnosci/" async></script>
  * Opcje: data-ga (wiele ID po przecinku, np. G-AAA,AW-123), data-polityka, data-jezyk="pl|en".
  * Ponowne otwarcie: dowolny element z atrybutem data-zgoda-zmien albo window.zgodaCookies().
- * CSP: script-src https://www.googletagmanager.com; connect-src https://*.google-analytics.com
- *      https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com
+ * Tryb podstawowy (1.4, 20.12.2026): tag Google ładuje się DOPIERO po „Akceptuję”. Przed zgodą i po odmowie
+ * zero żądań do Google, zdarzenia gtag('event', …) są odrzucane, a odmowa kasuje cookies _ga*, _gid, _gcl*.
+ * Zgoda wygasa po 12 miesiącach (pasek pokazuje się ponownie).
+ * CSP: script-src https://www.googletagmanager.com; connect-src i img-src: https://*.google-analytics.com
+ *      https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.google.com https://*.google.pl
  */
 (function () {
   var s = document.currentScript || document.querySelector('script[src*="zgoda.js"]');
@@ -28,18 +31,30 @@
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = window.gtag || gtag;
+  var zapis = null;
+  // Zdarzenia z formularzy i linków idą tylko po zgodzie (bez zgody nic nie trafia nawet do kolejki).
+  window.gtag = function () {
+    if (arguments[0] === 'event' && zapis !== 'tak') return;
+    window.dataLayer.push(arguments);
+  };
 
   var NIE = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
   var TAK = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' };
-  var zapis = null;
-  try { zapis = localStorage.getItem(KLUCZ); } catch (e) {}
+  var ROK = 365 * 24 * 3600 * 1000;
+  try {
+    zapis = localStorage.getItem(KLUCZ);
+    var kiedy = +localStorage.getItem(KLUCZ + '-czas') || 0;
+    if (zapis && kiedy && Date.now() - kiedy > ROK) zapis = null;
+  } catch (e) {}
 
-  gtag('consent', 'default', Object.assign({ wait_for_update: 500 }, NIE));
+  gtag('consent', 'default', NIE);
   gtag('set', 'ads_data_redaction', true);
-  if (zapis === 'tak') gtag('consent', 'update', TAK);
 
-  if (ids.length) {
+  var zaladowany = false;
+  function zaladujTag() {
+    if (zaladowany || !ids.length) return;
+    zaladowany = true;
+    gtag('consent', 'update', TAK);
     var g = document.createElement('script');
     g.async = true;
     g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ids[0]);
@@ -47,18 +62,31 @@
     gtag('js', new Date());
     ids.forEach(function (id) { gtag('config', id); });
   }
+  function usunCookies() {
+    var h = location.hostname.split('.'), domeny = [''];
+    for (var i = 0; i < h.length - 1; i++) domeny.push(';domain=.' + h.slice(i).join('.'));
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (/^(_ga|_gid|_gat|_gcl)/.test(n)) domeny.forEach(function (d) {
+        document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d;
+      });
+    });
+  }
+  if (zapis === 'tak') zaladujTag();
 
   var pasek = null;
   function zapisz(w) {
-    try { localStorage.setItem(KLUCZ, w); } catch (e) {}
-    gtag('consent', 'update', w === 'tak' ? TAK : NIE);
+    try { localStorage.setItem(KLUCZ, w); localStorage.setItem(KLUCZ + '-czas', String(Date.now())); } catch (e) {}
+    zapis = w;
+    if (w === 'tak') zaladujTag();
+    else { if (zaladowany) gtag('consent', 'update', NIE); usunCookies(); }
     if (pasek) { pasek.remove(); pasek = null; }
   }
   function przycisk(tekst, ciemny, w) {
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = tekst;
-    b.style.cssText = 'flex:1;min-width:0;padding:9px 12px;font-weight:600;font-size:14px;line-height:1.2;font-family:inherit;border-radius:6px;cursor:pointer;border:1px solid #1a1a1a;' +
+    b.style.cssText = 'flex:1;min-width:0;min-height:44px;padding:9px 12px;font-weight:600;font-size:14px;line-height:1.2;font-family:inherit;border-radius:6px;cursor:pointer;border:1px solid #1a1a1a;' +
       (ciemny ? 'background:#1a1a1a;color:#fff;' : 'background:#fff;color:#1a1a1a;');
     b.addEventListener('click', function () { zapisz(w); });
     return b;
@@ -78,7 +106,7 @@
     var a = document.createElement('a');
     a.href = polityka;
     a.textContent = T.pol;
-    a.style.cssText = 'color:inherit;text-decoration:underline;';
+    a.style.cssText = 'color:inherit;text-decoration:underline;display:inline-block;padding:12px 0;margin:-12px 0;';
     p.appendChild(a);
     var rz = document.createElement('div');
     rz.style.cssText = 'display:flex;gap:8px;';

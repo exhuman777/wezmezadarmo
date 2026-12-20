@@ -125,7 +125,7 @@ export default function PolitykaPage() {
             <P>Korzystamy z Google Analytics 4. Dostawca: Google Ireland Ltd, Gordon House, Barrow Street, Dublin 4, Irlandia.</P>
             <ul className="list-disc pl-6 space-y-1">
               <li>Cel: statystyki odwiedzin i mierzenie skuteczności reklam Google.</li>
-              <li>Podstawą jest Twoja zgoda. Bez zgody tag Google działa w trybie odmowy (Consent Mode v2): nie zapisuje cookies analitycznych ani reklamowych.</li>
+              <li>Podstawą jest Twoja zgoda. Bez zgody tag Google w ogóle się nie wczytuje: strona nie zapisuje cookies Google i nie wysyła do Google danych o wizycie (Consent Mode v2, tryb podstawowy).</li>
               <li>Dane mogą trafić do USA, do Google LLC. Google LLC ma certyfikat EU-US Data Privacy Framework, a przekazanie opiera się na decyzji Komisji Europejskiej o odpowiednim stopniu ochrony.</li>
               <li>Google Analytics przechowuje dane do 14 miesięcy. Cookies <code className="text-[12px]">_ga</code> i <code className="text-[12px]">_ga_&lt;ID&gt;</code> żyją do 2 lat.</li>
               <li>Zgodę wycofasz w każdej chwili linkiem „Ustawienia cookies” w stopce. Wycofanie nie zmienia tego, co działo się wcześniej na podstawie zgody.</li>
