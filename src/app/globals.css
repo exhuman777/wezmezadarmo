@@ -1389,18 +1389,9 @@ button.wzd-link-przycisk { background: none; border: 0; border-bottom: 1px solid
 .stopka-sekcja-in { max-width: 640px; padding: 8px 0 4px; }
 .tkp .stopka-dol { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--linia); color: var(--szary); }
 
-/* pasek zgody na cookie: płaski, u dołu, cienka linia, tekst z lewej, przyciski z prawej */
-.ciastka { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--papier); border-top: 1px solid var(--tusz); }
-.ciastka-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; padding-top: 12px; padding-bottom: 14px; }
-.tkp .ciastka-tekst { flex: 1 1 380px; margin: 0; font-size: 13px; line-height: 1.55; color: var(--szary); }
-.ciastka-link { padding: 0; border: 0; background: none; font: inherit; color: var(--tusz); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.ciastka-link:hover { color: var(--rdza); }
-.ciastka-przyciski { display: flex; flex-wrap: wrap; gap: 12px; flex: none; }
-.ciastka .tkp-przycisk { min-height: 44px; padding: 0 18px; font-size: 12px; box-shadow: 3px 3px 0 var(--tkp-akcent); }
-.ciastka .tkp-przycisk-jasny { box-shadow: 3px 3px 0 var(--tkp-tusz); }
-.ciastka-szczegoly { flex: 1 1 100%; max-width: 760px; }
-.ciastka-zamknij { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--tusz); border-radius: 0; background: var(--surface); color: var(--tusz); cursor: pointer; }
-@media (max-width: 560px) { .ciastka-przyciski { width: 100%; } .ciastka-przyciski > * { flex: 1 1 0; } }
+/* pasek zgody z public/zgoda.js (style inline, stąd !important): bez zaokrągleń, przyciski 44 px jak w stylu pro */
+[role="dialog"][aria-label="Zgoda na cookies"] { border-radius: 0 !important; }
+[role="dialog"][aria-label="Zgoda na cookies"] button { min-height: 44px; border-radius: 0 !important; }
 
 /* ---- podstrony: ten sam wygląd przez wspólne klasy ---- */
 /* szersza kolumna jak w pro (treść do lewej, akapity do ok. 40 em), bloki numerowane 01, 02… */
