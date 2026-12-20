@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/pro/pro.css" />
         {/* Pasek zgody + Google Analytics 4 w Consent Mode v2 (zgoda.js, kopia z ~/Projekty/Produkty/zgoda-cookies):
             bez zgody tag działa w trybie odmowy; decyzja w localStorage `zgoda-cookies-v1`, ponowne otwarcie linkiem data-zgoda-zmien w stopce. */}
-        <script src="/zgoda.js" data-ga="G-56JLCGE38M,G-57R2TFXNH7" data-polityka="/polityka-prywatnosci" async />
+        <script src="/zgoda.js" data-ga="G-56JLCGE38M" data-polityka="/polityka-prywatnosci" async />
       </head>
       <body>
         <SerwisJsonLd />
