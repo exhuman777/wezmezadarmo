@@ -73,8 +73,8 @@ export async function middleware(request: NextRequest) {
     return res;
   }
 
-  // /admin/*, /api/admin/* i endpoint diagnostyczny: Basic Auth
-  if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin') || pathname === '/api/aktualnosci/debug') {
+  // /admin/* i /api/admin/*: Basic Auth
+  if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
     if (!checkAdminAuth(request)) {
       return basicAuthChallenge();
     }
@@ -95,7 +95,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/narzedzia', '/narzedzia/:path*', '/admin/:path*', '/api/admin/:path*', '/api/aktualnosci/debug',
+    '/narzedzia', '/narzedzia/:path*', '/admin/:path*', '/api/admin/:path*',
     '/api/auth/:path*', '/api/agent/auth/:path*', '/api/agent/profile', '/api/agent/chat/:path*', '/api/agent/chat',
     '/api/dotacje/auth/:path*', '/api/dotacje/company', '/api/dotacje/monitoring/:path*', '/api/dotacje/monitoring', '/api/dotacje/subscription',
     '/api/dotacje/stripe/:path*', '/api/dotacje/tokens', '/api/dotacje/export', '/api/dotacje/chat', '/api/dotacje/cron/weekly-check',

@@ -53,8 +53,8 @@ Klik **+ Add New Monitor**. Konfiguracja każdego:
 
 #### Monitor 5: RSS cache (sprawdza czy cron działa)
 - **Type**: Keyword
-- **URL**: `https://www.wezmezadarmo.com/api/aktualnosci/debug`
-- **Keyword**: `"count":` (sprawdza że są wpisy w cache)
+- **URL**: `https://www.wezmezadarmo.com/api/health`
+- **Keyword**: `"ok"` (endpoint diagnostyczny `/api/aktualnosci/debug` usunięty 25.12.2026)
 - **Interval**: 1 godzina
 
 ### 3. Alert Contacts

@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 
 // Bezpieczeństwo na działającym serwerze: zamknięte zaplecze i crony, limity na IP.
 test.describe('Bezpieczeństwo', () => {
-  test('panel admina i diagnostyka wymagają hasła (401)', async ({ request }) => {
-    for (const p of ['/admin/narzedzia', '/api/admin/rss-status', '/api/aktualnosci/debug']) {
+  test('panel admina wymaga hasła (401)', async ({ request }) => {
+    for (const p of ['/admin/narzedzia', '/api/admin/rss-status']) {
       const r = await request.get(p, { maxRedirects: 0 });
       expect(r.status(), p).toBe(401);
     }
