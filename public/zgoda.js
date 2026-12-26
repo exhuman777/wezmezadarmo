@@ -1,12 +1,16 @@
-/*! zgoda.js 1.4 · pasek zgody na cookies + tag Google (Consent Mode v2, tryb podstawowy)
+/*! zgoda.js 1.4.1 · pasek zgody na cookies + tag Google (Consent Mode v2, tryb podstawowy)
  * Użycie (jeden plik, bez skryptów inline, działa z CSP script-src 'self'):
  *   <script src="/zgoda.js" data-ga="G-XXXXXXX" data-polityka="/polityka-prywatnosci/" async></script>
  * Opcje: data-ga (wiele ID po przecinku, np. G-AAA,AW-123), data-polityka, data-jezyk="pl|en".
  * Ponowne otwarcie: dowolny element z atrybutem data-zgoda-zmien albo window.zgodaCookies().
  * Tryb podstawowy (1.4, 20.12.2026): tag Google ładuje się DOPIERO po „Akceptuję”. Przed zgodą i po odmowie
  * zero żądań do Google, zdarzenia gtag('event', …) są odrzucane, a odmowa kasuje cookies _ga*, _gid, _gcl*.
+ * Wycofanie zgody na otwartej stronie (1.4.1, 26.12.2026): tag jest już wczytany, więc dostaje „denied” i wyłącznik
+ * ga-disable-<ID>; po przejściu na następną stronę nie wczytuje się wcale. Ponowne „Akceptuję” włącza pomiar bez
+ * przeładowania i bez drugiego wczytania tagu.
  * Zgoda wygasa po 12 miesiącach (pasek pokazuje się ponownie).
- * CSP: script-src https://www.googletagmanager.com; connect-src i img-src: https://*.google-analytics.com
+ * CSP, dopisz do dyrektyw, które już są (nie twórz script-src z samym Google, zablokuje skrypty strony):
+ *      script-src https://www.googletagmanager.com; connect-src i img-src: https://*.google-analytics.com
  *      https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.google.com https://*.google.pl
  */
 (function () {
@@ -50,11 +54,15 @@
   gtag('consent', 'default', NIE);
   gtag('set', 'ads_data_redaction', true);
 
+  // Wyłącznik Google Analytics dla już wczytanego tagu (window['ga-disable-<ID>']).
+  function wylaczPomiar(tak) { ids.forEach(function (id) { window['ga-disable-' + id] = tak; }); }
   var zaladowany = false;
   function zaladujTag() {
-    if (zaladowany || !ids.length) return;
-    zaladowany = true;
+    if (!ids.length) return;
+    wylaczPomiar(false);
     gtag('consent', 'update', TAK);
+    if (zaladowany) return; // ponowna zgoda po wycofaniu: tag już jest, wystarczy wyłącznik i update
+    zaladowany = true;
     var g = document.createElement('script');
     g.async = true;
     g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ids[0]);
@@ -79,7 +87,7 @@
     try { localStorage.setItem(KLUCZ, w); localStorage.setItem(KLUCZ + '-czas', String(Date.now())); } catch (e) {}
     zapis = w;
     if (w === 'tak') zaladujTag();
-    else { if (zaladowany) gtag('consent', 'update', NIE); usunCookies(); }
+    else { wylaczPomiar(true); if (zaladowany) gtag('consent', 'update', NIE); usunCookies(); }
     if (pasek) { pasek.remove(); pasek = null; }
   }
   function przycisk(tekst, ciemny, w) {
