@@ -135,9 +135,9 @@ const ROADMAP: RoadmapItem[] = [
 ];
 
 const STEPS = [
-  { n: '01', text: 'Wybierz formularz. Zalogowanym auto-wypełniamy dane z profilu (PESEL, imię, adres, nr konta).' },
+  { n: '01', text: 'Wybierz formularz i wpisz dane, których wymaga (np. PESEL, imię, adres, nr konta).' },
   { n: '02', text: 'AI generuje treść pól na podstawie kontekstu wniosku - Ty tylko czytasz i potwierdzasz.' },
-  { n: '03', text: 'Dane zostają w Twojej przeglądarce, więc przy kolejnym wniosku pola wypełnią się same.' },
+  { n: '03', text: 'Szkic zostaje w tej karcie przeglądarki i znika po jej zamknięciu.' },
   { n: '04', text: 'Pobierasz gotowy PDF z wypełnionymi danymi, instrukcją złożenia i wskazówkami. Drukujesz, podpisujesz i składasz.' },
 ];
 
@@ -193,7 +193,7 @@ export default function WnioskiPage() {
 
       <section className="prosta-blok">
         <h2>Prywatność</h2>
-        <p className="pod">PESEL, imię i adres zapisujemy w Twojej przeglądarce, a dla zalogowanych opcjonalnie w profilu. Do serwera trafiają tylko na chwilę, żeby wypełnić PDF.</p>
+        <p className="pod">PESEL, imię i adres zostają w tej karcie przeglądarki i znikają po jej zamknięciu. Na serwer trafiają tylko na chwilę, żeby wypełnić PDF. <a href="/polityka-prywatnosci" style={{ textDecoration: 'underline' }}>Polityka prywatności</a>.</p>
       </section>
 
     </main>

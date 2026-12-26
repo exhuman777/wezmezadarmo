@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { MessageContent } from '@/components/MessageContent';
 
@@ -110,7 +111,7 @@ export function CzatPubliczny() {
         />
         <button type="submit" className="btn btn-primary" disabled={pisze}>{pisze ? 'Czekaj...' : 'Zapytaj'}</button>
       </form>
-      <p className="mala" style={{ marginTop: 8 }}>Bez konta: 3 pytania dziennie. Nie podawaj PESEL ani danych kontaktowych.</p>
+      <p className="mala" style={{ marginTop: 8 }}>Bez konta: 3 pytania dziennie. Odpowiada model AI Google. Nie podawaj PESEL ani danych kontaktowych. <Link href="/regulamin" style={{ textDecoration: 'underline' }}>Regulamin</Link>, <Link href="/polityka-prywatnosci#ai-na-stronie" style={{ textDecoration: 'underline' }}>polityka prywatności</Link>.</p>
     </div>
   );
 }

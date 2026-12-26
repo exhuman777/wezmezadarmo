@@ -47,6 +47,8 @@ const CATEGORIES = (() => {
 interface QualifyingQuestion {
   id: string;
   question: string;
+  /** Krótka informacja pod pytaniem, np. przy danych o zdrowiu (opis: /polityka-prywatnosci#ai-na-stronie). */
+  uwaga?: string;
   options: { label: string; value: string }[];
   profileKey: keyof UserProfile;
 }
@@ -100,6 +102,7 @@ const QUESTIONS: QualifyingQuestion[] = [
   {
     id: 'niepelnosprawnosc',
     question: 'Czy posiadasz orzeczenie o niepełnosprawności?',
+    uwaga: 'To dane o zdrowiu. Posłużą do dopasowania świadczeń, czyta je też model AI Google. Podając stopień, zgadzasz się na to. Nie chcesz? Wybierz „Nie”.',
     options: [
       { label: 'Nie', value: 'brak' },
       { label: 'Lekki stopień', value: 'lekki' },
@@ -145,6 +148,7 @@ const QUESTIONS: QualifyingQuestion[] = [
   {
     id: 'ciaza',
     question: 'Czy ktoś w Twoim gospodarstwie domowym jest w ciąży?',
+    uwaga: 'To dane o zdrowiu. Posłużą do dopasowania świadczeń, czyta je też model AI Google. Wybierając „Tak”, zgadzasz się na to. Nie chcesz? Wybierz „Nie”.',
     options: [
       { label: 'Nie', value: 'false' },
       { label: 'Tak', value: 'true' },
@@ -416,10 +420,10 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
         welcomeText = 'Wynik jest na liście świadczeń: oznaczyłem pewne i te do sprawdzenia.\n\n';
         welcomeText += 'Kliknij świadczenie, żeby zobaczyć, jak złożyć wniosek krok po kroku. Każde ma link do oficjalnego źródła.';
         if (!aiVerified) welcomeText += ' Tym razem bez dodatkowego sprawdzenia przez AI.';
-        welcomeText += '\n\nMasz pytanie? Napisz je tutaj. Jestem asystentem AI, nie urzędnikiem.';
+        welcomeText += '\n\nMasz pytanie? Napisz je tutaj. Jestem asystentem AI, nie urzędnikiem. Odpowiadam też na podstawie Twoich odpowiedzi z kalkulatora. Nie podawaj PESEL ani danych kontaktowych.';
       } else {
         welcomeText = 'Nie znalazłem świadczeń pasujących do Twojego profilu.\n\n';
-        welcomeText += `Sprawdziłem ${liczbaSwiadczen} świadczeń, ulg i dotacji. Opisz swoją sytuację, a sprawdzę, czy czegoś nie przeoczyłem.`;
+        welcomeText += `Sprawdziłem ${liczbaSwiadczen} świadczeń, ulg i dotacji. Opisz swoją sytuację, a sprawdzę, czy czegoś nie przeoczyłem. Nie podawaj PESEL ani danych kontaktowych.`;
       }
 
       setMessages([{
@@ -728,6 +732,7 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
             )}
 
             <h2 className="wzd-pytanie">{q.question}</h2>
+            {q.uwaga && <p className="tkp-wlead" data-testid="uwaga-pytania">{q.uwaga}</p>}
 
             <ul className="wzd-odpowiedzi">
               {q.options.map((opt, i) => (
