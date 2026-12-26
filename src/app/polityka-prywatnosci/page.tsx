@@ -60,13 +60,13 @@ export default function PolitykaPage() {
                 <Tr><Td>Wnioski ZUS (/wnioski)</Td><Td>Pola wniosku, w tym PESEL, jeśli wymaga go formularz</Td><Td>Wygenerowanie PDF. Serwer składa plik w pamięci i nic nie zapisuje. Szkic zostaje tylko w tej karcie przeglądarki i znika po jej zamknięciu. Pola wniosku nie trafiają do AI.</Td></Tr>
                 <Tr><Td>Wniosek NLnet (/wnioski/nlnet)</Td><Td>Opis projektu: nazwa, strona, organizacja, kraj, zespół, finansowanie</Td><Td>Model AI pisze szkic pól wniosku. Na serwerze nic nie zapisujemy.</Td></Tr>
                 <Tr><Td>Przegląd KPiR i JPK_V7</Td><Td>Wgrany plik</Td><Td>Plik czyta tylko Twoja przeglądarka. Nie wysyłamy go na serwer. Odhaczone pozycje i kwoty z porównania form opodatkowania zostają w Twojej przeglądarce (punkt 8).</Td></Tr>
-                <Tr><Td id="narzedzia">Sprawdzenie firmy po NIP</Td><Td>E-mail, telefon, opcjonalnie imię, zaznaczone zgody z wersją i datą, skrót adresu IP</Td><Td>Wysłanie linku potwierdzającego adres, otwarcie wyniku i kontakt w sprawie zgłoszenia oraz w zakresie zaznaczonych zgód. Nie kasujemy ich automatycznie: trzymamy je do wycofania zgody albo prośby o usunięcie. Skrót IP chroni przed nadużyciami.</Td></Tr>
+                <Tr><Td id="narzedzia">Sprawdzenie firmy po NIP</Td><Td>E-mail, telefon, opcjonalnie imię, zaznaczone zgody z wersją i datą, skrót adresu IP; po potwierdzeniu adresu NIP firmy</Td><Td>Wysłanie linku potwierdzającego adres, otwarcie wyniku i kontakt w sprawie zgłoszenia oraz w zakresie zaznaczonych zgód. Zgłoszenie trafia do bazy i mailem do administratora. Nie kasujemy go automatycznie: trzymamy je do wycofania zgody albo prośby o usunięcie. Skrót IP chroni przed nadużyciami. NIP idzie tylko do rejestrów CEIDG i Białej Listy VAT. Odpowiedź serwer trzyma w pamięci, żeby przez 24 godziny nie pytać o tę samą firmę drugi raz.</Td></Tr>
                 <Tr><Td>„Napisz do nas”</Td><Td>E-mail, treść wiadomości, opcjonalnie imię i firma, zaznaczone zgody z wersją i datą</Td><Td>Odpowiedź na wiadomość. Wiadomość trafia mailem do administratora. Nie kasujemy jej automatycznie, usuniemy ją na Twoją prośbę. W bazie zostaje e-mail i zapis zgód (punkt 4).</Td></Tr>
                 <Tr><Td>Centrum Obywatela, NFZ, statystyki</Td><Td>Parametry zapytania, np. miasto, nazwa świadczenia, NIP kontrahenta</Td><Td>Zapytanie do publicznego API instytucji. Nie przekazujemy danych o Tobie.</Td></Tr>
               </tbody>
             </TableWrapper>
             <P>Żeby pilnować limitów, serwer przy formularzach, PDF i zapytaniach do rejestrów trzyma adres IP przez krótki czas w pamięci. Do bazy trafia tylko jego skrót: w liczniku pytań do asystenta i w zgłoszeniu po NIP.</P>
-            <P>Dawne konta i newsletter: do 6 listopada 2026 można było założyć konto, a do 7 listopada zapisać się na newsletter. Konta i newsletter wyłączyliśmy, nikt nie może się już zalogować. W bazie zostały dane z tamtego czasu. Mogą to być: e-mail, profil do dopasowania świadczeń, dane wpisane do wniosków (imię, adres, PESEL, numer konta), rozmowy z asystentem, ustawienia powiadomień oraz zapis na newsletter z adresem IP. Nie kasujemy ich automatycznie. Usuniemy je na Twoją prośbę. Wypisanie z newslettera działa z linku w wiadomości.</P>
+            <P>Dawne konta i newsletter: do 6 listopada 2026 można było założyć konto, a do 7 listopada zapisać się na newsletter. Konta i newsletter wyłączyliśmy, nikt nie może się już zalogować. W bazie zostały dane z tamtego czasu. Mogą to być: e-mail, profil do dopasowania świadczeń (w tym stopień niepełnosprawności i ciąża, czyli dane o zdrowiu), NIP i dane firmy, dane wpisane do wniosków (imię, nazwisko, adres, telefon, PESEL, numer konta), rozmowy z asystentem, ustawienia powiadomień oraz zapis na newsletter z adresem IP. Nie kasujemy ich automatycznie. Usuniemy je na Twoją prośbę. Wypisanie z newslettera działa z linku w wiadomości.</P>
           </Section>
 
           <Section n="4" title="Zgody na kontakt" id="zgody">
@@ -93,8 +93,8 @@ export default function PolitykaPage() {
           <Section n="6" title="Sztuczna inteligencja na stronie" id="ai-na-stronie">
             <P>Asystent, sprawdzanie wyników kalkulatora i szkic wniosku NLnet korzystają z modeli Google Gemini 2.5 Flash i Gemini 2.5 Flash Lite przez pośrednika: Vercel AI Gateway albo OpenRouter.</P>
             <ul className="list-disc pl-6 space-y-1">
-              <li>Po ostatnim pytaniu kalkulatora model dostaje Twoje odpowiedzi: wiek, płeć, stan cywilny, liczbę dzieci, dochód, zatrudnienie, stopień niepełnosprawności, sytuację mieszkaniową, województwo, ciążę oraz to, czy i od kiedy masz firmę. Nie dostaje imienia, nazwiska, NIP, adresu, telefonu ani e-maila.</li>
-              <li>W czacie przy wynikach te same odpowiedzi idą do modelu razem z pytaniem, żeby asystent odpowiadał na temat Twojej sytuacji.</li>
+              <li>Po ostatnim pytaniu kalkulatora model dostaje Twoje odpowiedzi: wiek, płeć, stan cywilny, liczbę dzieci, dochód, zatrudnienie, stopień niepełnosprawności, sytuację mieszkaniową, województwo, ciążę oraz to, czy i od kiedy masz firmę. Dostaje też listę dopasowanych świadczeń. Nie dostaje imienia, nazwiska, NIP, adresu, telefonu ani e-maila.</li>
+              <li>W czacie przy wynikach z pytaniem idą do modelu Twoje odpowiedzi z kalkulatora, także o studiach, emeryturze, KRUS i rejestracji w urzędzie pracy, oraz lista dopasowanych świadczeń. Dzięki temu asystent odpowiada na temat Twojej sytuacji.</li>
               <li>Treść pytania idzie do modelu tak, jak ją wpiszesz. Nie wpisuj PESEL, nazwisk, adresów ani danych kontaktowych.</li>
               <li>Pytanie wpisane na stronie głównej przechodzi do asystenta w adresie strony (/agent?q=…), więc może znaleźć się w logach hostingu i w statystykach odwiedzin. Pytanie o zdrowie wpisz od razu na stronie /agent.</li>
             </ul>
@@ -109,13 +109,13 @@ export default function PolitykaPage() {
               </thead>
               <tbody>
                 <Tr><Td>Vercel Inc.</Td><Td>Hosting strony, logi techniczne (adres IP, przeglądarka, adres strony), pośrednik AI Gateway, statystyki odwiedzin i szybkości strony (punkt 8)</Td></Tr>
-                <Tr><Td>Supabase Inc. (serwery w UE)</Td><Td>Baza: zgłoszenia ze sprawdzenia po NIP, zapis zgód, licznik pytań do asystenta, dane dawnych kont i newslettera</Td></Tr>
+                <Tr><Td>Supabase Pte. Ltd. (Singapur, serwery bazy w UE)</Td><Td>Baza: zgłoszenia ze sprawdzenia po NIP, zapis zgód, licznik pytań do asystenta, dane dawnych kont i newslettera</Td></Tr>
                 <Tr><Td>Resend Inc.</Td><Td>Wysyłka maila z linkiem potwierdzającym i wiadomości do administratora. Wiadomość do administratora idzie przez nasz drugi serwis, cyfrowypomocnik.com, który przekazuje ją dalej i nie zapisuje jej treści</Td></Tr>
                 <Tr><Td>Google (modele Gemini), OpenRouter Inc.</Td><Td>Odpowiedzi modelu AI: odpowiedzi z kalkulatora, w tym dane o zdrowiu, i treść pytań (punkt 6). OpenRouter tylko wtedy, gdy zastępuje Vercel AI Gateway</Td></Tr>
                 <Tr><Td>Google Ireland Ltd.</Td><Td>Statystyki Google Analytics, tylko po Twojej zgodzie w pasku cookies. Kroje pisma w grze, po kliknięciu „Zagraj” (punkt 9)</Td></Tr>
               </tbody>
             </TableWrapper>
-            <P>Część tych firm ma siedzibę w USA. Przekazanie danych poza Europejski Obszar Gospodarczy opiera się na decyzji Komisji Europejskiej o EU-US Data Privacy Framework albo na standardowych klauzulach umownych zatwierdzonych przez Komisję.</P>
+            <P>Część tych firm ma siedzibę w USA, a Supabase w Singapurze. Przekazanie danych poza Europejski Obszar Gospodarczy opiera się na decyzji Komisji Europejskiej o EU-US Data Privacy Framework albo na standardowych klauzulach umownych zatwierdzonych przez Komisję.</P>
           </Section>
 
           <Section n="8" title="Ciasteczka i pamięć przeglądarki">

@@ -136,7 +136,7 @@ const ROADMAP: RoadmapItem[] = [
 
 const STEPS = [
   { n: '01', text: 'Wybierz formularz i wpisz dane, których wymaga (np. PESEL, imię, adres, nr konta).' },
-  { n: '02', text: 'AI generuje treść pól na podstawie kontekstu wniosku - Ty tylko czytasz i potwierdzasz.' },
+  { n: '02', text: 'Asystent AI odpowiada na pytania o wniosek. Pól wniosku ZUS nie dostaje. We wniosku NLnet AI pisze szkic odpowiedzi.' },
   { n: '03', text: 'Szkic zostaje w tej karcie przeglądarki i znika po jej zamknięciu.' },
   { n: '04', text: 'Pobierasz gotowy PDF z wypełnionymi danymi, instrukcją złożenia i wskazówkami. Drukujesz, podpisujesz i składasz.' },
 ];
