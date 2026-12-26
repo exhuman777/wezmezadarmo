@@ -39,9 +39,9 @@ export const NARZEDZIA: Narzedzie[] = [
     cel: '/narzedzia/jpk/',
     prefiks: '/narzedzia/jpk',
     email: false,
-    nazwa: 'Przegląd JPK_V7 przed 2027',
+    nazwa: 'Przegląd JPK_V7',
     opis: 'Wgrywasz plik JPK_V7M albo JPK_V7K (opcjonalnie faktury FA(3) z KSeF) i dostajesz listę pozycji do wyjaśnienia oraz kalendarz zmian do 2028. Plik czyta tylko Twoja przeglądarka.',
-    title: 'Przegląd pliku JPK_V7 przed 2027 za darmo',
+    title: 'Przegląd pliku JPK_V7 za darmo',
     description: 'Wgraj JPK_V7M albo JPK_V7K i dostań listę pozycji do wyjaśnienia oraz kalendarz zmian do 2028. Za darmo, bez konta, plik zostaje w Twojej przeglądarce.',
   },
   {

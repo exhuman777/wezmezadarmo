@@ -85,7 +85,7 @@ Pracujemy nad rozszerzeniem bazy świadczeń i lepszym dopasowaniem do profilu r
     title: '10 świadczeń, o których nie wiesz, że Ci się należą w 2026',
     description: '10 najczęściej pomijanych świadczeń w 2026: bon ciepłowniczy, ulga IKZE, refundacja okularów NFZ, dodatek mieszkaniowy i inne. Sprawdź, co Ci się należy.',
     date: '2026-05-24',
-    zmiana: '2026-12-26',
+    zmiana: '2027-01-01',
     author: 'Zespół wezmezadarmo',
     readingMinutes: 8,
     tags: ['świadczenia', 'ulgi-podatkowe', 'NFZ', 'ZUS', 'poradnik'],
@@ -120,14 +120,14 @@ Wymagane e-zlecenie od okulisty. Realizujesz je w salonie optycznym z umową z N
 
 Dlaczego pomijane: większość ludzi myśli, że NFZ płaci tylko za leczenie, i nie wie, że dopłaca też do okularów.
 
-## 3. Ulga IKZE - do 11 304 PLN odliczenia rocznie
+## 3. Ulga IKZE - do 12 039,60 PLN odliczenia rocznie
 
-Indywidualne Konto Zabezpieczenia Emerytalnego pozwala odliczyć WPŁACONE składki od podstawy opodatkowania PIT. Limit 2026:
+Indywidualne Konto Zabezpieczenia Emerytalnego pozwala odliczyć WPŁACONE składki od podstawy opodatkowania PIT. Limit 2027:
 
- • Osoba na umowie o pracę: do 11 304 PLN rocznie
- • JDG/samozatrudniony: do 16 956 PLN rocznie
+ • Osoba na umowie o pracę: do 12 039,60 PLN rocznie
+ • JDG/samozatrudniony: do 18 059,40 PLN rocznie
 
-Liczą się wpłaty zrobione do 31 grudnia (przelew wyślij kilka dni wcześniej), a odliczasz je w rocznym PIT. Realna oszczędność na podatku: ~1 356 PLN (przy stawce 12%) do 3 617 PLN (przy 32%).
+Liczą się wpłaty zrobione do 31 grudnia (przelew wyślij kilka dni wcześniej), a odliczasz je w rocznym PIT. Realna oszczędność na podatku: ~1 445 PLN (przy stawce 12%) do 3 853 PLN (przy 32%).
 
 Dlaczego pomijane: wymaga założenia IKZE w banku/TFI - dodatkowy krok, który zniechęca. A pieniądze wracają już przy pierwszym rozliczeniu PIT.
 
@@ -166,9 +166,9 @@ Dlaczego pomijane: nowość, próg się zmienił - osoby, którym wcześniej odm
 
 ## 7. Renta wdowia (zbieg świadczeń)
 
-OD LIPCA 2025: wdowiec/wdowa może pobierać 100% własnej emerytury + 15% renty rodzinnej po zmarłym małżonku (od stycznia 2027 wzrośnie do 25%).
+OD LIPCA 2025: wdowiec/wdowa może pobierać 100% własnej emerytury + 25% renty rodzinnej po zmarłym małżonku (do końca 2026 było 15%).
 
-Limit łączny: 5 935,47 PLN brutto miesięcznie. Średnio osoba zyskuje ~378 PLN dodatkowo na miesiąc.
+Limit łączny: 5 935,47 PLN brutto miesięcznie. W 2026 średnia dopłata wynosiła ~378 PLN na miesiąc. Od stycznia 2027 ZUS podwyższa ją sam, bez wniosku.
 
 Warunki:
  • Co najmniej 60 lat (kobieta) / 65 lat (mężczyzna)
@@ -192,7 +192,7 @@ Dlaczego pomijane: wiele jednoosobowych firm płaci pełny ZUS, bo nie wie o uld
 
 ## 9. Wakacje składkowe (1 miesiąc wolny od ZUS)
 
-Mikroprzedsiębiorca (do 10 ubezpieczonych razem z Tobą, przychód do 2 mln EUR) może raz w roku wybrać miesiąc, w którym państwo opłaca za niego składki społeczne ZUS. Oszczędność: do ~1 927 PLN jednorazowo (pełny ZUS w 2026).
+Mikroprzedsiębiorca (do 10 ubezpieczonych razem z Tobą, przychód do 2 mln EUR) może raz w roku wybrać miesiąc, w którym państwo opłaca za niego składki społeczne ZUS. Oszczędność: do ~2 052 PLN jednorazowo (pełny ZUS w 2027).
 
 WAŻNE: wniosek RWS składa się w miesiącu POPRZEDZAJĄCYM (np. dla grudnia - w listopadzie). To najczęstszy błąd.
 
@@ -210,7 +210,7 @@ Dlaczego pomijane: program stosunkowo nowy (od 2024) i wymaga zaplanowania z mie
 
 Co obejmuje: wymiana źródła ciepła (pompa ciepła, biomasa, podłączenie sieci ciepłowniczej) + ocieplenie + okna. Fotowoltaiki program nie obejmuje.
 
-OD 2025: WYKLUCZONE kotły gazowe i olejowe. Pompy ciepła oraz kotły na pellet i drewno muszą być na liście ZUM (lista zweryfikowanych urządzeń).
+OD 2025: WYKLUCZONE kotły gazowe i olejowe. OD 2027: także ogrzewanie elektryczne inne niż pompa ciepła. Pompy ciepła oraz kotły na pellet i drewno muszą być na liście ZUM (lista zweryfikowanych urządzeń).
 
 Wniosek przez czystepowietrze.gov.pl. Najpierw audyt energetyczny (też refundowany).
 

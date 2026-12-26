@@ -58,20 +58,16 @@ EKOLOGIA (dla właścicieli domów):
 === DLA FIRM (JDG, SPÓŁKI) ===
 
 ULGI ZUS:
-- Ulga na start: 0 PLN składek społecznych przez 6 mies. (tylko zdrowotna: 432,54 PLN)
-- Preferencyjny ZUS (24 mies.): społeczne 456,18 PLN + zdrowotna 432,54 PLN = ~889 PLN/mies.
-  (vs pełny ZUS: społeczne 1 926,76 PLN + zdrowotna = ~2 359 PLN/mies.)
+- Ulga na start: 0 PLN składek społecznych przez 6 mies. (tylko zdrowotna: 445,50 PLN od lutego 2027)
+- Preferencyjny ZUS (24 mies.): społeczne 469,85 PLN + zdrowotna 445,50 PLN = ~915 PLN/mies.
+  (vs pełny ZUS: społeczne 2 052,15 PLN + zdrowotna = ~2 498 PLN/mies.)
 - Mały ZUS Plus: składki społeczne od dochodu z poprzedniego roku (przychód do 120 000 PLN), max 36 z 60 mies.
-- Wakacje składkowe: 1 miesiąc/rok bez składek społecznych (oszczędność ~1 927 PLN)
+- Wakacje składkowe: 1 miesiąc/rok bez składek społecznych (oszczędność ~2 052 PLN)
   Wniosek RWS: w miesiącu POPRZEDZAJĄCYM wybrany miesiąc
   Warunki: mikroprzedsiębiorca, CEIDG, max 10 ubezpieczonych (łącznie z przedsiębiorcą), przychód do 2 mln EUR
 
-KFS (Krajowy Fundusz Szkoleniowy) 2026:
-- Budżet 2026: 419,6 mln PLN (417,5 mln dla urzędów pracy); budżet 2027: 421,6 mln PLN (419,5 mln dla urzędów pracy)
-- Priorytety MRPiPS na 2026:
-  1. Zarządzanie i komunikacja - przeciwdziałanie dyskryminacji, mobbingowi
-  2. Umiejętności w zawodach deficytowych na danym terenie
-  3. AI i umiejętności cyfrowe, nowe technologie
+KFS (Krajowy Fundusz Szkoleniowy) 2027:
+- Budżet: 421,6 mln PLN (419,5 mln dla powiatowych urzędów pracy)
 - Priorytety na 2027: zawody deficytowe; kompetencje na sytuacje kryzysowe i odporność; osoby po 50. roku życia; nowe procesy i technologie, AI i umiejętności zielone
 - Mikroprzedsiębiorca (do 9 osób): do 90% kosztów szkolenia (10% wkład własny)
 - Pozostali pracodawcy: do 70% kosztów
@@ -84,7 +80,7 @@ KFS (Krajowy Fundusz Szkoleniowy) 2026:
 PARP FENG (Fundusze Europejskie dla Nowoczesnej Gospodarki):
 - Ścieżka SMART (dla MŚP):
   Projekty wdrożeniowe: nowy nabór 21.01 - 16.03.2027 (do 16:00), pula 500 mln PLN (FENG.01.01-IP.02-001/27)
-  Projekty B+R: NABÓR TRWA 29.10.2026 - 29.12.2026, pula 500 mln PLN (FENG.01.01-IP.02-003/26)
+  Projekty B+R: nabór 29.10 - 29.12.2026 zakończony
   Wymagana innowacja min. na skalę krajową, min. 3 mln PLN kosztów prac B+R albo wdrożenia, dotacja do 50 mln PLN
   Źródło: parp.gov.pl/harmonogram-naborow/grants/sciezka-smart
 - Bon na cyfryzację: nie ma go w harmonogramie FENG. Na cyfryzację jest pożyczka PARP na cyfrową i zieloną transformację: 2,5 - 15 mln PLN, 0,5% rocznie, wnioski 2.11.2026 - 31.03.2029

@@ -43,10 +43,10 @@ KANAŁY SKŁADANIA WNIOSKÓW:
 - Osobiście w urzędzie -- zawsze możliwe jako alternatywa
 - Poczta -- listem poleconym z potwierdzeniem odbioru
 
-KLUCZOWE KWOTY 2026 (po waloryzacji):
+KLUCZOWE KWOTY (świadczenia ZUS po waloryzacji z marca 2026):
 - Emerytura/renta minimalna: 1 978,49 PLN brutto
 - 13. emerytura: 1 978,49 PLN (kwiecień 2026)
 - 800+: 800 PLN/dziecko/mies.
 - Zasiłek pogrzebowy: 7 000 PLN (podwyżka z 4 000!)
 - Zasiłek dla bezrobotnych: ok. 1 784 / 1 401 PLN (po waloryzacji 1.06.2026)
-- Minimalne wynagrodzenie: 4 806 PLN brutto (od 1.01.2027: 4 950 PLN)
+- Minimalne wynagrodzenie: 4 950 PLN brutto (od 1.01.2027)

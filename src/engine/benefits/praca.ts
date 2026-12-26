@@ -120,7 +120,7 @@ export const PRACA: Benefit[] = [
   {
     id: 'bon-na-zasiedlenie',
     nazwa: 'Bon na zasiedlenie',
-    opis: 'Bon na zasiedlenie to jednorazowe wsparcie finansowe do 18 634,10 PLN (200% przeciętnego wynagrodzenia z III kw. 2026, stawka od 1.12.2026) dla osób bezrobotnych, które zaczynają pracę albo własną firmę w odległości co najmniej 80 km od miejsca zamieszkania lub gdy dzienny dojazd przekracza 3 godziny. Od 2025 roku zniesiono limit wiekowy, wcześniej bon był dostępny tylko do 30 lat, teraz mogą się ubiegać wszyscy zarejestrowani bezrobotni. Warunek kluczowy: trzeba utrzymać zatrudnienie przez minimum 180 dni w ciągu 240 dni od podpisania umowy z PUP. Wynagrodzenie w nowym miejscu musi być co najmniej minimalne (4806 PLN brutto w 2026). Trzeba faktycznie przeprowadzić się do nowej miejscowości. Realna kwota zależy od naboru i regulaminu danego PUP, nie każdy urząd przyznaje maksimum. Jeśli przepracujesz mniej niż wymagane 180 dni, zwracasz proporcjonalną część bonu, a przy złamaniu innych warunków (np. zarobki poniżej minimalnego, brak oświadczenia) całość. W ciągu 30 dni po upływie 240 dni od podpisania umowy trzeba złożyć oświadczenie o spełnieniu warunków. Wniosek składa się w PUP, w którym jesteś zarejestrowany jako bezrobotny.',
+    opis: 'Bon na zasiedlenie to jednorazowe wsparcie finansowe do 18 634,10 PLN (200% przeciętnego wynagrodzenia z III kw. 2026, stawka od 1.12.2026) dla osób bezrobotnych, które zaczynają pracę albo własną firmę w odległości co najmniej 80 km od miejsca zamieszkania lub gdy dzienny dojazd przekracza 3 godziny. Od 2025 roku zniesiono limit wiekowy, wcześniej bon był dostępny tylko do 30 lat, teraz mogą się ubiegać wszyscy zarejestrowani bezrobotni. Warunek kluczowy: trzeba utrzymać zatrudnienie przez minimum 180 dni w ciągu 240 dni od podpisania umowy z PUP. Wynagrodzenie w nowym miejscu musi być co najmniej minimalne (4950 PLN brutto w 2027). Trzeba faktycznie przeprowadzić się do nowej miejscowości. Realna kwota zależy od naboru i regulaminu danego PUP, nie każdy urząd przyznaje maksimum. Jeśli przepracujesz mniej niż wymagane 180 dni, zwracasz proporcjonalną część bonu, a przy złamaniu innych warunków (np. zarobki poniżej minimalnego, brak oświadczenia) całość. W ciągu 30 dni po upływie 240 dni od podpisania umowy trzeba złożyć oświadczenie o spełnieniu warunków. Wniosek składa się w PUP, w którym jesteś zarejestrowany jako bezrobotny.',
     kategoria: 'PRACA',
     kwota: 'do 18 634,10 PLN jednorazowo (200% przeciętnego wynagrodzenia)',
     kwotaMax: 18634,
@@ -130,7 +130,7 @@ export const PRACA: Benefit[] = [
       zatrudnienie: ['bezrobotny'],
     },
     wykluczenia: [
-      { opis: 'Wynagrodzenie w nowym miejscu poniżej minimalnego (4806 PLN brutto w 2026)', sprawdz: 'wynagrodzenie_minimalne' },
+      { opis: 'Wynagrodzenie w nowym miejscu poniżej minimalnego (4950 PLN brutto w 2027)', sprawdz: 'wynagrodzenie_minimalne' },
       { opis: 'Odległość do nowego miejsca zamieszkania poniżej 80 km, a dojazd w obie strony nie dłuższy niż 3h dziennie', sprawdz: 'odleglosc_zasiedlenie' },
       { opis: 'Nieutrzymanie zatrudnienia przez min. 180 dni w ciągu 240 dni od podpisania umowy', sprawdz: 'okres_zatrudnienia_bon' },
     ],
@@ -392,11 +392,11 @@ export const PRACA: Benefit[] = [
   {
     id: 'dofinansowanie-wynagrodzenia-50-plus',
     nazwa: 'Dofinansowanie do wynagrodzenia za zatrudnienie bezrobotnego 50+',
-    opis: 'Dofinansowanie do wynagrodzenia to instrument skierowany do pracodawców, którzy zatrudnią zarejestrowanego bezrobotnego w wieku 50 lat lub więcej. PUP refunduje pracodawcy do 2403 PLN miesięcznie (50% minimalnego wynagrodzenia) przez 12 miesięcy (bezrobotni po 50. roku życia: kobiety do 60, mężczyźni do 65 lat). Za poszukujące pracy kobiety 60+ i mężczyzn 65+ dofinansowanie przysługuje co drugi miesiąc, przy umowie na okres do 12 miesięcy. To nie jest świadczenie wypłacane bezpośrednio bezrobotnemu, pracodawca zatrudnia osobę na umowę o pracę i otrzymuje częściowy zwrot kosztów wynagrodzenia. Po zakończeniu okresu dofinansowania pracodawca musi utrzymać zatrudnienie przez kolejne 6 miesięcy (bezrobotny 50+) lub kolejny miesiąc (poszukujący pracy). Niedotrzymanie tych warunków oznacza zwrot dofinansowania z odsetkami, a 50% kwoty, jeśli pracownik pozostał zatrudniony przez co najmniej połowę tego dodatkowego okresu. Pracodawca nie może mieć zaległości wobec ZUS ani Urzędu Skarbowego. Dofinansowanie stanowi pomoc de minimis (limit 300 000 EUR na 3 lata). Kobiety, które ukończyły 60 lat, i mężczyźni, którzy ukończyli 65 lat, są objęci tym instrumentem jako poszukujący pracy, nie jako bezrobotni.',
+    opis: 'Dofinansowanie do wynagrodzenia to instrument skierowany do pracodawców, którzy zatrudnią zarejestrowanego bezrobotnego w wieku 50 lat lub więcej. Przy umowach podpisanych od 1 stycznia 2027 r. PUP refunduje pracodawcy do 2475 PLN miesięcznie (50% minimalnego wynagrodzenia) przez 12 miesięcy (bezrobotni po 50. roku życia: kobiety do 60, mężczyźni do 65 lat). Za poszukujące pracy kobiety 60+ i mężczyzn 65+ dofinansowanie przysługuje co drugi miesiąc, przy umowie na okres do 12 miesięcy. To nie jest świadczenie wypłacane bezpośrednio bezrobotnemu, pracodawca zatrudnia osobę na umowę o pracę i otrzymuje częściowy zwrot kosztów wynagrodzenia. Po zakończeniu okresu dofinansowania pracodawca musi utrzymać zatrudnienie przez kolejne 6 miesięcy (bezrobotny 50+) lub kolejny miesiąc (poszukujący pracy). Niedotrzymanie tych warunków oznacza zwrot dofinansowania z odsetkami, a 50% kwoty, jeśli pracownik pozostał zatrudniony przez co najmniej połowę tego dodatkowego okresu. Pracodawca nie może mieć zaległości wobec ZUS ani Urzędu Skarbowego. Dofinansowanie stanowi pomoc de minimis (limit 300 000 EUR na 3 lata). Kobiety, które ukończyły 60 lat, i mężczyźni, którzy ukończyli 65 lat, są objęci tym instrumentem jako poszukujący pracy, nie jako bezrobotni.',
     kategoria: 'PRACA',
-    kwota: 'do 2403 PLN miesięcznie (50% minimalnego wynagrodzenia) przez 12 miesięcy',
-    kwotaMin: 2403,
-    kwotaMax: 2403,
+    kwota: 'do 2475 PLN miesięcznie (50% minimalnego wynagrodzenia) przez 12 miesięcy',
+    kwotaMin: 2475,
+    kwotaMax: 2475,
     czestotliwosc: 'miesięcznie',
     wymagania: {
       bezrobotnyZarejestrowany: true,
@@ -447,10 +447,10 @@ export const PRACA: Benefit[] = [
   {
     id: 'prace-interwencyjne',
     nazwa: 'Prace interwencyjne',
-    opis: 'Prace interwencyjne to forma aktywizacji, w której PUP refunduje pracodawcy część wynagrodzenia i składek ZUS za zatrudnienie osoby bezrobotnej. Refundacja wynosi do 4806 PLN miesięcznie (do 100% minimalnego wynagrodzenia ze składkami ZUS) i trwa od 3 do 12 miesięcy. To świadczenie dla pracodawcy, nie bezpośrednio dla bezrobotnego, osoba bezrobotna zostaje zatrudniona na umowę o pracę i otrzymuje normalne wynagrodzenie od pracodawcy. Po zakończeniu okresu refundacji pracodawca musi kontynuować zatrudnienie przez połowę okresu, w którym otrzymywał refundację (np. po 12 miesiącach refundacji 6 miesięcy dalszego zatrudnienia). Wcześniejsze rozwiązanie umowy oznacza obowiązek zwrotu otrzymanej refundacji. Pracodawca nie może mieć zaległości wobec ZUS i Urzędu Skarbowego i nie może być skazany za określone przestępstwa. To pomoc de minimis dla pracodawcy. Wniosek składa pracodawca w PUP, a urząd kieruje do niego zarejestrowanych bezrobotnych.',
+    opis: 'Prace interwencyjne to forma aktywizacji, w której PUP refunduje pracodawcy część wynagrodzenia i składek ZUS za zatrudnienie osoby bezrobotnej. Refundacja wynosi do 4950 PLN miesięcznie (do 100% minimalnego wynagrodzenia ze składkami ZUS) i trwa od 3 do 12 miesięcy. To świadczenie dla pracodawcy, nie bezpośrednio dla bezrobotnego, osoba bezrobotna zostaje zatrudniona na umowę o pracę i otrzymuje normalne wynagrodzenie od pracodawcy. Po zakończeniu okresu refundacji pracodawca musi kontynuować zatrudnienie przez połowę okresu, w którym otrzymywał refundację (np. po 12 miesiącach refundacji 6 miesięcy dalszego zatrudnienia). Wcześniejsze rozwiązanie umowy oznacza obowiązek zwrotu otrzymanej refundacji. Pracodawca nie może mieć zaległości wobec ZUS i Urzędu Skarbowego i nie może być skazany za określone przestępstwa. To pomoc de minimis dla pracodawcy. Wniosek składa pracodawca w PUP, a urząd kieruje do niego zarejestrowanych bezrobotnych.',
     kategoria: 'PRACA',
-    kwota: 'refundacja do 4806 PLN miesięcznie (100% minimalnego wynagrodzenia, łącznie ze składkami ZUS)',
-    kwotaMax: 4806,
+    kwota: 'refundacja do 4950 PLN miesięcznie (100% minimalnego wynagrodzenia, łącznie ze składkami ZUS)',
+    kwotaMax: 4950,
     czestotliwosc: 'miesięcznie (3-12 miesięcy)',
     wymagania: {
       bezrobotnyZarejestrowany: true,
@@ -758,7 +758,7 @@ export const PRACA: Benefit[] = [
     id: 'odprawa-pracownicza', nazwa: 'Odprawa pracownicza przy zwolnieniu',
     opis: 'Odprawa pieniężna przysługuje pracownikowi zwolnionemu z przyczyn niedotyczących pracownika (likwidacja stanowiska, restrukturyzacja, problemy ekonomiczne firmy) w firmie zatrudniającej co najmniej 20 pracowników. Kwota zależy od stażu pracy: poniżej 2 lat stażu - 1 miesięczne wynagrodzenie, 2 do 8 lat - 2 miesięczne wynagrodzenia, powyżej 8 lat - 3 miesięczne wynagrodzenia. Maksymalna odprawa w 2026 r.: 72 090 PLN brutto (15-krotność minimalnego wynagrodzenia), od 1 stycznia 2027 r.: 74 250 PLN. Liczy się dzień rozwiązania umowy. Odprawa jest obowiązkowa z mocy prawa - pracodawca musi ją wypłacić bez osobnego wniosku, przy rozwiązaniu umowy. Pracownik nie musi o nią prosić. Dotyczy zarówno zwolnień grupowych, jak i indywidualnych (jeśli przyczyna niedotycząca pracownika jest jedynym powodem), także gdy umowę rozwiązano za porozumieniem stron z tej przyczyny.',
     kategoria: 'PRACA',
-    kwota: '1-3 miesięczne wynagrodzenia (max 72 090 PLN brutto w 2026 r.)', kwotaMin: 0, kwotaMax: 72090,
+    kwota: '1-3 miesięczne wynagrodzenia (max 74 250 PLN brutto w 2027 r.)', kwotaMin: 0, kwotaMax: 74250,
     czestotliwosc: 'jednorazowo (przy rozwiązaniu umowy)',
     wymagania: { zatrudnienie: ['umowa_o_prace'] },
     warunekDodatkowy: 'Odprawa należy się dopiero przy zwolnieniu z przyczyn, które nie dotyczą pracownika, w firmie zatrudniającej co najmniej 20 osób',

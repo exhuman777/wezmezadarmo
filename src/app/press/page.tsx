@@ -18,7 +18,7 @@ import { Kopiuj, OtworzKontakt } from './PressAkcje';
 export const metadata: Metadata = metadaneStrony('/press');
 
 /** Data ostatniej zmiany treści tej strony. Podbij przy każdej zmianie press kitu. */
-const AKTUALIZACJA = '2026-12-26';
+const AKTUALIZACJA = '2027-01-01';
 
 const LICZBA_SWIADCZEN = BENEFITS.length;
 const LICZBA_KATEGORII = new Set(BENEFITS.map(b => b.kategoria)).size;

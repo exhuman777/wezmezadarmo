@@ -6,7 +6,7 @@ import { STRONY } from '@/lib/strony';
 
 // Data ostatniej istotnej zmiany treści stron statycznych (przegląd kwot, wnioski ZUS i dotacje: 26.12.2026). Podbij przy zmianie treści,
 // zamiast wpisywać "teraz": Google ignoruje lastmod, który zmienia się przy każdym buildzie.
-const STATIC_LASTMOD = new Date('2026-12-26');
+const STATIC_LASTMOD = new Date('2027-01-01');
 
 function latest(dates: string[]): Date {
   const times = dates.map(d => new Date(d).getTime()).filter(t => !Number.isNaN(t));

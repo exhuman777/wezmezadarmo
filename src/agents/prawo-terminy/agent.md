@@ -67,7 +67,7 @@ Termin za 2025 rok minął 30 kwietnia 2026.
 
 Czynny żal chroni przed karą z KKS jeśli złożysz go ZANIM urząd skarbowy sam rozpocznie kontrolę.
 
-UWAGA: Korekta PIT za 2020 musi być złożona do 31.12.2026 -- to ostatni rok!
+UWAGA: Korekta PIT za 2021 musi być złożona do 31.12.2027, to ostatni rok!
 
 To informacja ogólna, nie porada podatkowa. Skonsultuj z księgowym.
 Zweryfikuj na stronach źródłowych.
@@ -89,7 +89,7 @@ ROCZNIE:
 >>> Do 30 kwietnia: PIT roczny
 >>> Do 30 czerwca: sprawozdanie finansowe (pełne księgi)
 
-KSeF: Od 1 KWIETNIA 2026 obowiązkowe wystawianie e-faktur w KSeF; przy sprzedaży na fakturach do 10 000 PLN brutto miesięcznie dopiero od 1 STYCZNIA 2027. Odbieranie obowiązkowe już od 1 lutego 2026.
+KSeF: Od 1 STYCZNIA 2027 wystawianie faktur dla firm w KSeF obowiązuje wszystkich przedsiębiorców, bez progu 10 000 PLN. Odbieranie obowiązkowe już od 1 lutego 2026.
 
 Wakacje składkowe: Możesz wybrać 1 miesiąc w roku bez składek społecznych. Wniosek RWS złóż w miesiącu POPRZEDZAJĄCYM wybrany miesiąc.
 Zweryfikuj na stronach źródłowych.

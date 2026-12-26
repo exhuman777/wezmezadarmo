@@ -50,16 +50,16 @@ export const STRONY: Strona[] = [
   // Dla obywateli
   {
     sciezka: '/', nazwa: 'Kalkulator świadczeń', grupa: 'obywatele', md: true, aplikacja: 'FinanceApplication',
-    tytul: 'Kalkulator świadczeń 2026: co mi się należy?',
+    tytul: 'Kalkulator świadczeń 2027: co mi się należy?',
     opis: 'Odpowiedz na kilkanaście pytań i zobacz, które ze 133 świadczeń, ulg i dotacji mogą Ci przysługiwać: 800+, 13. emerytura, zasiłki. Bez konta.',
-    slowa: ['kalkulator świadczeń 2026', 'jakie świadczenia mi się należą', 'co mi się należy od państwa', 'zasiłki 2026', 'ulgi podatkowe 2026', '800 plus', 'trzynasta emerytura', 'świadczenia socjalne', 'świadczenia dla rodzin', 'świadczenia dla seniorów', 'darmowe badania NFZ', 'pomoc od państwa'],
+    slowa: ['kalkulator świadczeń 2027', 'jakie świadczenia mi się należą', 'co mi się należy od państwa', 'zasiłki 2027', 'ulgi podatkowe 2026', '800 plus', 'trzynasta emerytura', 'świadczenia socjalne', 'świadczenia dla rodzin', 'świadczenia dla seniorów', 'darmowe badania NFZ', 'pomoc od państwa'],
     zmiana: 'weekly', priorytet: 1.0, lastmod: 'swiadczenia',
   },
   {
     sciezka: '/swiadczenia', nazwa: 'Baza świadczeń', grupa: 'obywatele', md: true, typ: 'CollectionPage',
-    tytul: 'Baza świadczeń 2026: zasiłki, ulgi i dopłaty',
+    tytul: 'Baza świadczeń 2027: zasiłki, ulgi i dopłaty',
     opis: 'Zasiłki ZUS, świadczenia rodzinne, ulgi podatkowe, NFZ i PFRON w jednej bazie. Przy każdym kwota, warunki, kroki wniosku i link do źródła. Za darmo.',
-    slowa: ['baza świadczeń', 'lista świadczeń 2026', 'zasiłki ZUS', 'świadczenia rodzinne', 'ulgi podatkowe', 'świadczenia PFRON', 'świadczenia NFZ', 'becikowe', 'dodatek mieszkaniowy', 'świadczenie pielęgnacyjne', 'zasiłek dla bezrobotnych', 'kuroniówka'],
+    slowa: ['baza świadczeń', 'lista świadczeń 2027', 'zasiłki ZUS', 'świadczenia rodzinne', 'ulgi podatkowe', 'świadczenia PFRON', 'świadczenia NFZ', 'becikowe', 'dodatek mieszkaniowy', 'świadczenie pielęgnacyjne', 'zasiłek dla bezrobotnych', 'kuroniówka'],
     zmiana: 'weekly', priorytet: 0.9, lastmod: 'swiadczenia',
   },
   {
@@ -80,7 +80,7 @@ export const STRONY: Strona[] = [
     sciezka: '/aktualnosci', nazwa: 'Aktualności', grupa: 'obywatele', md: true, typ: 'CollectionPage',
     tytul: 'Aktualności z ZUS, GUS, ARiMR i Sejmu',
     opis: 'Komunikaty ZUS, GUS, NBP, UOKiK, ARiMR, Sejmu i e-Zdrowia z 8 źródeł w jednym miejscu, odświeżane codziennie. Filtr dla JDG, firm i obywateli.',
-    slowa: ['aktualności ZUS', 'komunikaty GUS', 'nabory ARiMR', 'zmiany w prawie 2026', 'aktualności dla JDG', 'wiadomości dla przedsiębiorców', 'komunikaty urzędów', 'nowe przepisy', 'RSS instytucji publicznych'],
+    slowa: ['aktualności ZUS', 'komunikaty GUS', 'nabory ARiMR', 'zmiany w prawie 2027', 'aktualności dla JDG', 'wiadomości dla przedsiębiorców', 'komunikaty urzędów', 'nowe przepisy', 'RSS instytucji publicznych'],
     zmiana: 'daily', priorytet: 0.8, lastmod: 'teraz',
   },
   {
@@ -189,7 +189,7 @@ export const STRONY: Strona[] = [
     sciezka: '/centrum-obywatela/prawo', nazwa: 'Zmiany w prawie', grupa: 'centrum', rodzic: '/centrum-obywatela',
     tytul: 'Zmiany w prawie: Dziennik Ustaw i Sejm',
     opis: 'Nowe akty z Dziennika Ustaw o świadczeniach, zasiłkach, ulgach, emeryturach, ZUS i KRUS. Filtr po słowie kluczowym. Dane z api.sejm.gov.pl.',
-    slowa: ['zmiany w prawie', 'Dziennik Ustaw', 'nowe ustawy', 'akty prawne ZUS', 'nowe przepisy 2026', 'ELI Sejm', 'nowe rozporządzenia', 'zmiany w przepisach o świadczeniach'],
+    slowa: ['zmiany w prawie', 'Dziennik Ustaw', 'nowe ustawy', 'akty prawne ZUS', 'nowe przepisy 2027', 'ELI Sejm', 'nowe rozporządzenia', 'zmiany w przepisach o świadczeniach'],
     zmiana: 'daily', priorytet: 0.8, lastmod: 'teraz',
   },
   {
@@ -225,25 +225,25 @@ export const STRONY: Strona[] = [
   {
     sciezka: '/dla-firm', nazwa: 'Dla firm i JDG', grupa: 'firmy', md: true,
     tytul: 'Dla firm za darmo: KPiR, JPK_V7, dotacje, API',
-    opis: 'Darmowe narzędzia dla firm i JDG: przegląd KPiR, plik JPK_V7 przed 2027, dofinansowania po NIP i otwarte API bazy świadczeń dla NGO i instytucji.',
+    opis: 'Darmowe narzędzia dla firm i JDG: przegląd KPiR, przegląd JPK_V7, dofinansowania po NIP i otwarte API bazy świadczeń dla NGO i instytucji.',
     slowa: ['narzędzia dla firm za darmo', 'narzędzia dla JDG', 'API świadczeń', 'otwarte dane świadczenia', 'dotacje dla firm', 'KPiR sprawdzenie', 'JPK_V7 sprawdzenie', 'API dla NGO', 'darmowe API rządowe'],
     zmiana: 'monthly', priorytet: 0.8,
   },
   {
     sciezka: '/dla-firm/narzedzia', nazwa: 'Narzędzia dla firm', grupa: 'firmy', md: true, rodzic: '/dla-firm', typ: 'CollectionPage',
     tytul: 'Darmowe narzędzia dla firm: KPiR i JPK_V7',
-    opis: 'Sprawdź za darmo księgę KPiR i plik JPK_V7 przed 2027, od razu i bez konta. Dofinansowania po NIP: e-mail i telefon, bez zakładania konta.',
+    opis: 'Sprawdź za darmo księgę KPiR i plik JPK_V7, od razu i bez konta. Dofinansowania po NIP: e-mail i telefon, bez zakładania konta.',
     slowa: ['narzędzia dla firm', 'przegląd KPiR', 'sprawdzenie JPK_V7', 'dofinansowania po NIP', 'JPK 2027', 'KSeF 2027', 'kontrola księgi przychodów i rozchodów', 'narzędzia dla księgowej'],
     zmiana: 'monthly', priorytet: 0.8,
   },
   zNarzedzia('kpir', ['przegląd KPiR', 'sprawdzenie KPiR', 'księga przychodów i rozchodów', 'KPiR Optima', 'JPK_PKPIR', 'zaliczki PIT', 'składka zdrowotna JDG', 'forma opodatkowania 2027', 'ryczałt czy liniowy'], 'FinanceApplication'),
-  zNarzedzia('jpk', ['JPK_V7', 'sprawdzenie JPK_V7', 'JPK_V7M', 'JPK_V7K', 'JPK przed 2027', 'KSeF FA(3)', 'błędy w JPK', 'zmiany w JPK 2028', 'kontrola pliku JPK'], 'FinanceApplication'),
-  zNarzedzia('dofinansowania', ['dofinansowania dla firm', 'dotacje po NIP', 'dofinansowanie dla JDG', 'CEIDG NIP', 'dotacje 2026 dla firm', 'programy wsparcia dla firm', 'dotacje PKD', 'dofinansowanie dla przedsiębiorcy'], 'BusinessApplication'),
+  zNarzedzia('jpk', ['JPK_V7', 'sprawdzenie JPK_V7', 'JPK_V7M', 'JPK_V7K', 'JPK 2027', 'KSeF FA(3)', 'błędy w JPK', 'zmiany w JPK 2028', 'kontrola pliku JPK'], 'FinanceApplication'),
+  zNarzedzia('dofinansowania', ['dofinansowania dla firm', 'dotacje po NIP', 'dofinansowanie dla JDG', 'CEIDG NIP', 'dotacje 2027 dla firm', 'programy wsparcia dla firm', 'dotacje PKD', 'dofinansowanie dla przedsiębiorcy'], 'BusinessApplication'),
   {
     sciezka: '/dotacje', nazwa: 'Dotacje dla firm', grupa: 'firmy', md: true, aplikacja: 'BusinessApplication',
-    tytul: 'Dotacje dla firm 2026: KFS, PUP, PFRON, FENG',
+    tytul: 'Dotacje dla firm 2027: KFS, PUP, PFRON, FENG',
     opis: 'Wyszukiwarka programów dofinansowań dla firm: KFS, PUP, PFRON, FENG, PARP i regionalne. Bez konta i bez e-maila. Dopasowanie po NIP: e-mail i telefon.',
-    slowa: ['dotacje dla firm 2026', 'dofinansowanie dla firm', 'wyszukiwarka dotacji', 'Krajowy Fundusz Szkoleniowy', 'dotacje PUP', 'dofinansowanie PFRON dla pracodawcy', 'dotacje PARP', 'FENG nabory', 'nabory dotacji', 'dotacje samorządowe'],
+    slowa: ['dotacje dla firm 2027', 'dofinansowanie dla firm', 'wyszukiwarka dotacji', 'Krajowy Fundusz Szkoleniowy', 'dotacje PUP', 'dofinansowanie PFRON dla pracodawcy', 'dotacje PARP', 'FENG nabory', 'nabory dotacji', 'dotacje samorządowe'],
     zmiana: 'weekly', priorytet: 0.8,
   },
   {

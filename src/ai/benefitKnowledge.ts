@@ -915,7 +915,7 @@ UWAGA: dlugosc okresu ulgi na start liczy sie w MIESIACACH od dnia rozpoczecia d
     szczegolyKwalifikacji: `
 Ulga na start -- 6 pelnych miesiecy calendarowych od rozpoczecia dzialalnosci:
 - Brak skladek spolecznych ZUS (emerytalnej, rentowej, wypadkowej, chorobowej)
-- Tylko skladka zdrowotna (9% dochodu, min. 432,54 PLN od lutego 2026)
+- Tylko skladka zdrowotna (9% dochodu, min. 445,50 PLN od lutego 2027, za styczeń 2027 min. 432,54 PLN)
 - Brak ubezpieczenia chorobowego = brak prawa do zasilku chorobowego i macierzynskiego
 
 Po 6 mies.: przejscie na preferencyjny ZUS (nizsze skladki przez kolejne 24 miesiace).
@@ -943,11 +943,11 @@ Dodatkowo ZUS DRA -- deklaracja rozliczeniowa: skladana co miesiac do 20. dnia k
     szczegolyKwalifikacji: `
 PREFERENCYJNY ZUS -- przez 24 miesiace (po 6 mies. ulgi na start LUB od razu po zarejestrowaniu DG jesli nie korzystalo sie z ulgi na start):
 
-Podstawa wymiaru 2026: 1441,80 PLN (30% minimalnego wynagrodzenia), od 1 stycznia 2027: 1485 PLN
-Skladki spoleczne razem z chorobowa (2026): ok. 456 PLN/mies.
-- Zdrowotna: 9% dochodu (min. 432,54 PLN od lutego 2026)
+Podstawa wymiaru 2027: 1485 PLN (30% minimalnego wynagrodzenia 4950 PLN)
+Skladki spoleczne razem z chorobowa (2027): ok. 470 PLN/mies.
+- Zdrowotna: 9% dochodu (min. 445,50 PLN od lutego 2027, za styczeń 2027 min. 432,54 PLN)
 
-Po 24 mies.: pelny ZUS (podstawa 5652 PLN w 2026, skladki spoleczne z chorobowa ok. 1927 PLN/mies.).
+Po 24 mies.: pelny ZUS (podstawa 6019,80 PLN w 2027, składki społeczne z chorobową ok. 2052 PLN/mies.).
 Mozliwosci dalej: Maly ZUS Plus (jesli przychod do 120.000 PLN rocznie).
 `,
     zrodlo: 'https://www.biznes.gov.pl/pl/portal/00286 (sprawdzono 2026-12-26)',
@@ -964,7 +964,7 @@ DOKUMENTY: przychód i dochód firmy z poprzedniego roku kalendarzowego.
     szczegolyKwalifikacji: `
 Warunek: w poprzednim roku firma działała co najmniej 60 dni i miała przychód do 120 000 PLN.
 
-PODSTAWA SKŁADEK SPOŁECZNYCH: połowa przeciętnego miesięcznego DOCHODU z poprzedniego roku, w 2026 r. od 1441,80 PLN do 5652 PLN.
+PODSTAWA SKŁADEK SPOŁECZNYCH: połowa przeciętnego miesięcznego DOCHODU z poprzedniego roku, w 2027 r. od 1485 PLN do 6019,80 PLN.
 Przychód służy tylko do sprawdzenia limitu 120 000 PLN (przy ryczałcie za dochód uznaje się 50% przychodu).
 
 Limit: 36 miesięcy w ciągu 60 miesięcy prowadzenia firmy. Od 2026 r. wszyscy liczą limit od nowa.
@@ -1218,7 +1218,7 @@ Kto może skorzystać:
 Zasady:
 - RAZ w roku kalendarzowym, dowolnie wybrany miesiąc
 - W tym miesiącu nie płacisz składek społecznych za siebie, składkę zdrowotną płacisz normalnie
-- Oszczędność w 2026: ok. 1927 PLN przy pełnym ZUS, ok. 456 PLN przy preferencyjnym
+- Oszczędność w 2027: ok. 2052 PLN przy pełnym ZUS, ok. 470 PLN przy preferencyjnym
 `,
     zrodlo: 'https://www.zus.pl/-/zwolnienie-z-opłacania-składek-zus-wakacje-składkowe -- sprawdzono 2026-12-26',
   },
@@ -1344,7 +1344,7 @@ NIE MOŻNA finansować: kotły gazowe i olejowe, fotowoltaika, od 2027 r. ogrzew
 
   'zwrot-akcyzy-paliwa-rolniczego': {
     szczegolyKwalifikacji: `
-Zwrot akcyzy za paliwo rolnicze 2026 -- kluczowe fakty:
+Zwrot akcyzy za paliwo rolnicze 2027, kluczowe fakty (stawka taka sama jak w 2026):
 
 STAWKA: 1,48 PLN za litr oleju napedowego (ON)
 
@@ -1358,7 +1358,7 @@ PRZYKLADOWE KWOTY:
 - 100 ha + 100 krow mlecznych (ok. 100 DJP): 100 x 162,80 + 100 x 59,20 = 22 200 PLN
 
 TERMINY SKLADANIA WNIOSKOW:
-I termin: od 1 lutego do 2 marca (wnioski za polrocze sierpien-styczen) -- wyplata do 30 kwietnia
+I termin: od 1 lutego do ostatniego dnia lutego (wnioski za polrocze sierpien-styczen) -- wyplata do 30 kwietnia
 II termin: od 1 sierpnia do 31 sierpnia (wnioski za polrocze luty-lipiec) -- wyplata do 31 pazdziernika
 
 GDZIE ZLOZYC: Urząd gminy, na której terenie leżą grunty (NIE do ARiMR)
@@ -1631,7 +1631,7 @@ Opieka wytchnieniowa -- szczegoly programu:
 
 KTO MOZE SKORZYSTAC:
 - Czlonkowie rodziny lub opiekunowie faktyczni osob z orzeczeniem o znacznym stopniu niepelnosprawnosci
-- Opiekunowie dzieci od 2 do 16 roku życia z orzeczeniem o niepełnosprawności (bez wskazania stopnia)
+- Opiekunowie dzieci do 16 roku życia z orzeczeniem o niepełnosprawności (bez wskazania stopnia)
 - Opiekun musi mieszkać z osobą, którą się opiekuje. Praca zawodowa opiekuna nie wyklucza pomocy
 
 LIMIT GODZIN/DNI:
@@ -1658,10 +1658,10 @@ P: Czy podczas opieki wytchnieniowej moge gdzies wyjechac?
 O: TAK. Celem programu jest wlasnie danie opiekunowi czasu dla siebie -- na odpoczynek, wizyte u lekarza, sprawy osobiste.
 
 P: Czy moje dziecko niepelnosprawne musi miec stopien "znaczny"?
-O: Nie. Dla dzieci od 2 do 16 roku życia wystarczy orzeczenie o niepełnosprawności, bez stopnia.
+O: Nie. Dla dzieci do 16 roku życia wystarczy orzeczenie o niepełnosprawności, bez stopnia.
 
 P: Co jesli MOPS powie ze nie ma programu?
-O: Zapytaj czy gmina planuje przystapic w nastepnym roku. Mozesz tez sprawdzic inne formy wsparcia: swiadczenie pielegnacyjne (3386 PLN/mies.) lub zasilek dla opiekuna.
+O: Zapytaj czy gmina planuje przystapic w nastepnym roku. Mozesz tez sprawdzic inne formy wsparcia: świadczenie pielęgnacyjne (3488 PLN/mies.) lub zasilek dla opiekuna.
 
 P: Czy opieka wytchnieniowa wyklucza swiadczenie pielegnacyjne?
 O: NIE, mozna korzystac z obu. Sa to odrebne programy.

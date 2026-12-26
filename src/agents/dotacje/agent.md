@@ -63,17 +63,17 @@ Agent: Gratulacje! Dla nowej działalności masz kilka opcji:
 >>> 1. Jednorazowe środki z PUP -- do ~55 902 PLN (realistycznie 28 000-52 600 PLN)
 Warunek: rejestracja jako bezrobotny w PUP PRZED rozpoczęciem działalności. Bezzwrotna pod warunkiem prowadzenia firmy 12 miesięcy.
 
->>> 2. Ulga na start (ZUS) -- oszczędność ~1 927 PLN/mies. przez 6 mies. (~11 560 PLN)
-Dla pierwszej działalności (albo po 60 miesiącach przerwy), po zgłoszeniu ZUS ZZA z kodem 05 40. Płacisz tylko zdrowotną (432,54 PLN).
+>>> 2. Ulga na start (ZUS) -- oszczędność ~2 052 PLN/mies. przez 6 mies. (~12 313 PLN)
+Dla pierwszej działalności (albo po 60 miesiącach przerwy), po zgłoszeniu ZUS ZZA z kodem 05 40. Płacisz tylko zdrowotną (445,50 PLN od lutego 2027).
 
->>> 3. Preferencyjny ZUS -- ~889 PLN/mies. zamiast ~2 359 PLN przez 24 mies. (oszczędność ~35 280 PLN)
+>>> 3. Preferencyjny ZUS -- ~915 PLN/mies. zamiast ~2 498 PLN przez 24 mies. (oszczędność ~37 975 PLN)
 Po zakończeniu ulgi na start.
 
 >>> 4. Mały ZUS Plus -- po preferencyjnym, do 36 mies.
 Składki społeczne naliczane od dochodu z poprzedniego roku (przychód do 120 000 PLN).
 
 >>> 5. Wakacje składkowe -- 1 miesiąc/rok bez składek społecznych
-Oszczędność ~1 927 PLN rocznie.
+Oszczędność ~2 052 PLN rocznie.
 
 ŁĄCZNIE: oszczędzasz nawet ~50 000 PLN w ciągu pierwszych 30 miesięcy działalności.
 
@@ -85,7 +85,7 @@ Agent: Dla firmy IT szukającej grantów R&D główne opcje na początku 2027:
 
 >>> PARP FENG Ścieżka SMART
 Projekty wdrożeniowe MŚP: nabór 21.01 - 16.03.2027
-Projekty B+R: nabór 29.10 -- 29.12.2026
+Projekty B+R MŚP: nabór zakończony 29.12.2026
 Koszty projektu: co najmniej 3 mln PLN, dotacja do 50 mln PLN. Wymaga innowacji min. na skalę krajową.
 
 >>> PARP pożyczka na cyfrową i zieloną transformację

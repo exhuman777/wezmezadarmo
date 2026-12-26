@@ -22,8 +22,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Jakie świadczenia mi się należą? Kalkulator świadczeń 2026 | wezmezadarmo',
-  description: 'Bezpłatny kalkulator świadczeń 2026: sprawdź w 2 minuty, jakie zasiłki, ulgi podatkowe, dopłaty i darmowe badania Ci się należą. Bez logowania, ze źródłami urzędowymi.',
+  title: 'Jakie świadczenia mi się należą? Kalkulator świadczeń 2027 | wezmezadarmo',
+  description: 'Bezpłatny kalkulator świadczeń 2027: sprawdź w 2 minuty, jakie zasiłki, ulgi podatkowe, dopłaty i darmowe badania Ci się należą. Bez logowania, ze źródłami urzędowymi.',
   applicationName: 'wezmezadarmo',
   authors: [{ name: AUTOR.name, url: AUTOR.url }],
   creator: AUTOR.name,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false },
   openGraph: {
-    title: 'Jakie świadczenia mi się należą? Kalkulator świadczeń 2026',
+    title: 'Jakie świadczenia mi się należą? Kalkulator świadczeń 2027',
     description: 'Zasiłki, ulgi, dotacje, darmowe badania. Sprawdź w 2 minuty, co Ci się należy od państwa.',
     siteName: 'wezmezadarmo',
     locale: 'pl_PL',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jakie świadczenia mi się należą? Kalkulator świadczeń 2026',
+    title: 'Jakie świadczenia mi się należą? Kalkulator świadczeń 2027',
     description: 'Zasiłki, ulgi, dotacje, darmowe badania. Sprawdź w 2 minuty, co Ci się należy od państwa. Bezpłatnie.',
     images: [{ url: OBRAZ_OG, alt: OBRAZ_OG_ALT, width: 1200, height: 630 }],
   },

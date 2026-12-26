@@ -278,7 +278,7 @@ export const KRUS: Benefit[] = [
   },
   {
     id: 'zwrot-akcyzy-paliwa-rolniczego', nazwa: 'Zwrot podatku akcyzowego od paliwa rolniczego',
-    opis: 'Zwrot akcyzy za olej napędowy używany do produkcji rolnej. Stawka 2026: 1,48 PLN za litr. Limit zwrotu: 162,80 PLN/ha użytków rolnych rocznie + 5,92 PLN na sztukę świń (średniorocznie) + 59,20 PLN na dużą jednostkę przeliczeniową (DJP) bydła, owiec, kóz i koni. Dwa nabory rocznie: 1 lutego - 2 marca 2026 (wypłata kwiecień) oraz 1 sierpnia - 31 sierpnia 2026 (wypłata październik). Wniosek składa się w urzędzie gminy, na której terenie leżą grunty. Wymagane faktury VAT dokumentujące zakup oleju napędowego. Przykład: rolnik z 50 ha dostanie max 8140 PLN zwrotu rocznie za paliwo.',
+    opis: 'Zwrot akcyzy za olej napędowy używany do produkcji rolnej. Stawka 2027: 1,48 PLN za litr (tak jak w 2026). Limit zwrotu: 162,80 PLN/ha użytków rolnych rocznie + 5,92 PLN na sztukę świń (średniorocznie) + 59,20 PLN na dużą jednostkę przeliczeniową (DJP) bydła, owiec, kóz i koni. Dwa nabory rocznie: od 1 lutego do końca lutego 2027 (wypłata kwiecień) oraz 1-31 sierpnia 2027 (wypłata październik). Wniosek składa się w urzędzie gminy, na której terenie leżą grunty. Wymagane faktury VAT dokumentujące zakup oleju napędowego. Przykład: rolnik z 50 ha dostanie max 8140 PLN zwrotu rocznie za paliwo.',
     kategoria: 'PRACA',
     kwota: '1,48 PLN/litr ON, limit 162,80 PLN/ha rocznie (+ bonus za zwierzęta)', kwotaMin: 0, kwotaMax: 0,
     czestotliwosc: 'dwa razy w roku (kwiecień i październik)',
@@ -294,7 +294,7 @@ export const KRUS: Benefit[] = [
       ],
       kroki: [
         'Zbieraj faktury VAT za zakup oleju napędowego (ON) przez cały rok',
-        'W terminie naboru (1 lutego - 2 marca lub 1 sierpnia - 31 sierpnia) złóż wniosek w urzędzie gminy',
+        'W terminie naboru (od 1 lutego do końca lutego albo 1-31 sierpnia) złóż wniosek w urzędzie gminy',
         'Dołącz faktury VAT za paliwo albo ich kopie',
         'Przy produkcji zwierzęcej: dołącz zaświadczenie z ARiMR o liczbie zwierząt (możesz wygenerować samodzielnie z IRZplus)',
         'Urząd gminy wyda decyzję, wypłata do 30 kwietnia (1. nabór) lub do 31 października (2. nabór)',

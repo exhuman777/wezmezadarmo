@@ -140,7 +140,7 @@ JAK UZYSKAĆ DOFINANSOWANIE APARATU SŁUCHOWEGO (PFRON):
   3. Łącznie NFZ + PFRON może pokryć całość kosztów średniego aparatu
 
 JAK ZAREJESTROWAĆ SIĘ DO NFZ (osoby bez ubezpieczenia przez pracodawcę):
-  JDG / samozatrudnieni: ubezpieczenie zdrowotne obowiązkowe przez ZUS (skala: 9% dochodu, liniowy: 4,9%, min. 432,54 PLN; ryczałt w 2026: 498,35, 830,58 albo 1 495,04 PLN zależnie od przychodu)
+  JDG / samozatrudnieni: ubezpieczenie zdrowotne obowiązkowe przez ZUS (skala: 9% dochodu, liniowy: 4,9%, min. 445,50 PLN od lutego 2027; ryczałt w 2026: 498,35, 830,58 albo 1 495,04 PLN zależnie od przychodu)
   Bezrobotni zarejestrowani w PUP: PUP zgłasza do ZUS automatycznie
   Studenci: do 26 lat zgłasza rodzic; gdy nie może albo po 26. urodzinach, zgłasza uczelnia na wniosek studenta
   Osoby bez dochodów (niezatrudnione): mogą ubezpieczyć się dobrowolnie (najpierw umowa z oddziałem NFZ, potem ZUS ZZA w ZUS) lub przez urząd gminy (dla najuboższych)

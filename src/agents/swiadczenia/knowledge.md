@@ -93,7 +93,7 @@ Zasiłek rodzinny (2026/2027):
 === ZUS ===
 
 Zasiłek chorobowy: 80% wynagrodzenia (100% w ciąży, wypadek przy pracy, dawstwo tkanek).
-- Max 182 dni (270 w ciąży i przy gruźlicy)
+- Max 182 dni (270 w ciąży i przy gruźlicy). Jeden okres zasiłkowy bez względu na liczbę tytułów ubezpieczenia (etat, zlecenie, firma)
 - e-ZLA automatycznie w systemie eZUS
 - Po wyczerpaniu -> świadczenie rehabilitacyjne (90% przez pierwsze 3 mies., potem 75%, 100% w ciąży)
 - Okres wyczekiwania: 30 dni (umowa o pracę), 90 dni (dobrowolne -- zlecenie, JDG)
@@ -183,7 +183,7 @@ Emerytura minimalna: 1 978,49 PLN brutto/mies. (po waloryzacji marzec 2026).
 - Warunek: staż składkowy K:20 lat, M:25 lat
 - Waloryzacja: corocznie w marcu (wskaźnik 2026: 105,3%)
 
-Renta wdowia (własna emerytura lub renta razem z rentą rodzinną po małżonku): 100% jednego świadczenia i 15% drugiego, od 1.01.2027 25% drugiego.
+Renta wdowia (własna emerytura lub renta razem z rentą rodzinną po małżonku): 100% jednego świadczenia i 25% drugiego (do 31.12.2026 było 15%).
 - Suma najwyżej 5 935,47 PLN brutto/mies.
 - Kto już ją pobiera, dostanie podwyżkę bez wniosku
 
@@ -240,7 +240,7 @@ Zasiłek pielęgnacyjny: 215,84 PLN/mies.
 - Bez kryterium dochodowego
 - NIE wymaga rezygnacji z pracy
 
-Świadczenie pielęgnacyjne (nowe zasady od 2024): 3 386 PLN/mies. (od 1.01.2027: 3 488 PLN/mies.).
+Świadczenie pielęgnacyjne (nowe zasady od 2024): 3 488 PLN/mies. (od 1.01.2027).
 - Dla opiekuna osoby do ukończenia 18 lat ze znacznym stopniem niepełnosprawności albo z orzeczeniem o niepełnosprawności ze wskazaniem stałej opieki (pkt 7 i 8)
 - Opiekun NIE musi rezygnować z pracy (ZMIANA od 2024!)
 - Na każde dziecko z orzeczeniem (kumulacja)
@@ -364,13 +364,13 @@ Społeczne Agencje Najmu (SAN):
 === BIZNES (JDG) ===
 
 Ulga na start: brak składek ZUS społecznych przez 6 miesięcy.
-- Koszt: tylko zdrowotna: 432,54 PLN/mies.
+- Koszt: tylko zdrowotna: 445,50 PLN/mies. od lutego 2027 (za styczeń 432,54 PLN)
 - Warunek: pierwsza JDG lub przerwa min. 60 mies.
 
 Preferencyjny ZUS: podstawa 30% minimalnego wynagrodzenia przez 24 miesiące.
-- Społeczne: 456,18 PLN/mies.
-- Zdrowotna: 432,54 PLN (pełna -- ulga NIE obejmuje zdrowotnej)
-- RAZEM: ok. 889 PLN/mies.
+- Społeczne: 469,85 PLN/mies.
+- Zdrowotna: 445,50 PLN od lutego 2027 (pełna -- ulga NIE obejmuje zdrowotnej)
+- RAZEM: ok. 915 PLN/mies.
 
 Mały ZUS Plus: składki społeczne liczone od dochodu z poprzedniego roku.
 - Limit przychodu: 120 000 PLN
@@ -378,12 +378,12 @@ Mały ZUS Plus: składki społeczne liczone od dochodu z poprzedniego roku.
 - Po wyczerpaniu -- pełny ZUS
 
 Wakacje składkowe: 1 miesiąc/rok bez składek społecznych ZUS.
-- Oszczędność: ok. 1 927 PLN (pełny ZUS) lub ok. 456 PLN (preferencyjny)
+- Oszczędność: ok. 2 052 PLN (pełny ZUS) lub ok. 470 PLN (preferencyjny)
 - Zdrowotna NIE jest zwolniona
 - Wniosek RWS: w miesiącu POPRZEDZAJĄCYM wybrany miesiąc
 - Warunki: mikroprzedsiębiorca, CEIDG, max 10 ubezpieczonych (wliczając siebie), przychód do 2 mln EUR
 
-Pełny ZUS 2026 (JDG):
-- Społeczne + FP: 1 926,76 PLN/mies.
-- Zdrowotna (min.): 432,54 PLN/mies. (9% od min. 4 806 PLN)
-- RAZEM minimum: ok. 2 359 PLN/mies. Od 1.01.2027: społeczne + FP 2 052,15 PLN (pełny ZUS) albo 469,85 PLN (preferencyjny), zdrowotna minimalna 445,50 PLN od lutego 2027
+Pełny ZUS 2027 (JDG):
+- Społeczne + FP: 2 052,15 PLN/mies.
+- Zdrowotna (min.): 445,50 PLN/mies. od lutego 2027 (9% od min. 4 950 PLN)
+- RAZEM minimum: ok. 2 498 PLN/mies.

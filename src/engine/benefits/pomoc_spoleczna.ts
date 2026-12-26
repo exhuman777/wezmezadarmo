@@ -319,7 +319,7 @@ export const POMOC_SPOLECZNA: Benefit[] = [
   },
   {
     id: 'opieka-wytchnieniowa', nazwa: 'Opieka wytchnieniowa (dla opiekunów osób niepełnosprawnych)',
-    opis: 'Program Opieka wytchnieniowa zapewnia bezpłatne wsparcie dla rodzin i opiekunów osób z niepełnosprawnością w stopniu znacznym oraz dzieci od 2 do 16 roku życia z orzeczeniem o niepełnosprawności. Opiekun dostaje "wytchnienie" - czasowe zastępstwo w opiece, finansowane w całości z Funduszu Solidarnościowego (opiekun i podopieczny nic nie płacą). Dwie formy: pobyt dzienny (do 240 godzin/rok) i pobyt całodobowy (do 14 dni/rok). Dla członków rodziny i opiekunów, którzy mieszkają z osobą z niepełnosprawnością i bezpośrednio się nią opiekują. Praca zawodowa opiekuna nie przeszkadza. Wniosek składa się w MOPS/GOPS. Program resortowy, gmina może przystąpić lub nie. Edycja 2026 kończy się z końcem 2026 r. Na 2027 r. ogłoszono na razie tylko edycję dla organizacji pozarządowych, a edycja dla gmin i powiatów zależy od pieniędzy: pytaj w MOPS i w organizacjach pozarządowych (konkurs dla organizacji ma być rozstrzygnięty do 29 stycznia 2027 r.). Realizacja przez domy pomocy społecznej, ośrodki wsparcia, organizacje pozarządowe.',
+    opis: 'Program Opieka wytchnieniowa zapewnia bezpłatne wsparcie dla rodzin i opiekunów osób z niepełnosprawnością w stopniu znacznym oraz dzieci do 16 roku życia z orzeczeniem o niepełnosprawności (w programach gmin dotąd od 2 lat). Opiekun dostaje "wytchnienie" - czasowe zastępstwo w opiece, finansowane w całości z Funduszu Solidarnościowego (opiekun i podopieczny nic nie płacą). Dwie formy: pobyt dzienny (do 240 godzin/rok) i pobyt całodobowy (do 14 dni/rok). Dla członków rodziny i opiekunów, którzy mieszkają z osobą z niepełnosprawnością i bezpośrednio się nią opiekują. Praca zawodowa opiekuna nie przeszkadza. Wniosek składa się w MOPS/GOPS. Program resortowy, gmina może przystąpić lub nie. Edycja 2026 zakończyła się 31 grudnia 2026 r. Na 2027 r. ogłoszono na razie tylko edycję dla organizacji pozarządowych, a edycja dla gmin i powiatów zależy od pieniędzy: pytaj w MOPS i w organizacjach pozarządowych (konkurs dla organizacji ma być rozstrzygnięty do 29 stycznia 2027 r.). Realizacja przez domy pomocy społecznej, ośrodki wsparcia, organizacje pozarządowe.',
     kategoria: 'POMOC_SPOLECZNA',
     kwota: 'bezpłatne zastępstwo opiekuńcze (do 240 godzin rocznie w pobycie dziennym i do 14 dni całodobowo)',
     kwotaMin: 0, kwotaMax: 0,
@@ -331,7 +331,7 @@ export const POMOC_SPOLECZNA: Benefit[] = [
     wniosek: {
       kanal: ['MOPS'],
       dokumenty: [
-        'Orzeczenie podopiecznego: o znacznym stopniu niepełnosprawności, a u dziecka od 2 do 16 lat orzeczenie o niepełnosprawności',
+        'Orzeczenie podopiecznego: o znacznym stopniu niepełnosprawności, a u dziecka do 16 lat orzeczenie o niepełnosprawności',
         'Dowód osobisty opiekuna',
         'Oświadczenie o sprawowaniu opieki faktycznej',
         'Karta zgłoszenia do programu (druk MOPS)',
@@ -348,7 +348,7 @@ export const POMOC_SPOLECZNA: Benefit[] = [
         'Program bezpłatny dla rodziny - finansowany z Funduszu Solidarnościowego',
         'Pobyt dzienny: do 240 godzin w ciągu roku, pobyt całodobowy: do 14 dni w roku',
         'Nie każda gmina przystępuje - koniecznie zadzwoń do MOPS i zapytaj',
-        'Skierowany do opiekunów osób z orzeczeniem o znacznym stopniu niepełnosprawności oraz dzieci od 2 do 16 roku życia z orzeczeniem o niepełnosprawności',
+        'Skierowany do opiekunów osób z orzeczeniem o znacznym stopniu niepełnosprawności oraz dzieci do 16 roku życia z orzeczeniem o niepełnosprawności',
         'Opiekun nie musi rezygnować z pobieranych świadczeń opiekuńczych',
         'Organizatorzy: DPS, ośrodki wsparcia, NGO - w zależności od gminy',
       ],
