@@ -1,4 +1,5 @@
-import type { UserProfile, MatchResult } from '@/engine/types';
+import type { MatchResult } from '@/engine/types';
+import type { ProfilDlaAi } from '@/ai/daneZdrowia';
 
 export const AGENT_IDS = [
   'konsjerz', 'swiadczenia', 'wnioski', 'nfz-zdrowie',
@@ -47,7 +48,8 @@ export interface AgentContext {
   profile: Record<string, unknown> | null;
   profileType: 'jdg' | 'private' | null;
   matchedBenefits: MatchResult[] | null;
-  userProfile: UserProfile | null;
+  /** Bez stopnia niepełnosprawności i ciąży (src/ai/daneZdrowia.ts). */
+  userProfile: ProfilDlaAi | null;
   focusedBenefitId?: string | null;
   recentRssItems?: RssContextItem[] | null;
   rssSubscription?: RssSubscriptionContext | null;

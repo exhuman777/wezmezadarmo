@@ -23,6 +23,7 @@ import { AGENT_IDS } from '@/agents/types';
 import type { PrefetchSource } from '@/agents/types';
 import type { RssContextItem, RssSubscriptionContext } from '@/agents/types';
 import { buildAgentSystemPrompt, profileToUserProfile, getAgentConfig } from '@/agents/registry';
+import { profilDlaAi } from '@/ai/daneZdrowia';
 import { routeToAgent } from '@/agents/router';
 import { getQueues, NFZ_PROVINCE_CODES, PROVINCE_LABELS } from '@/lib/sources/nfz';
 import { getAirIndex } from '@/lib/sources/gios';
@@ -627,7 +628,7 @@ export async function POST(request: NextRequest) {
     profile: profile as Record<string, unknown> | null,
     profileType,
     matchedBenefits,
-    userProfile,
+    userProfile: userProfile ? profilDlaAi(userProfile) : null,
     recentRssItems,
     rssSubscription,
     extraContext: combinedExtra || null,

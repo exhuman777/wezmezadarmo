@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { chatCompletion, aiSkonfigurowane } from '@/ai/openrouter';
 import { buildVerifierMessages, parseVerifierResponse } from '@/ai/verifierPrompt';
 import { applyVerification } from '@/ai/formatResults';
+import { profilDlaAi, wynikiDlaAi } from '@/ai/daneZdrowia';
 import { matchBenefits } from '@/engine/matcher';
 import { UserProfile } from '@/engine/types';
 import { checkApiKey, unauthorizedResponse, optionsResponse, CORS_HEADERS } from '@/lib/apiAuth';
@@ -33,13 +34,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Pass 2: Adversarial verification (graceful degradation if no API key)
-    if (!(await aiSkonfigurowane())) {
+    // Pass 2: Adversarial verification (graceful degradation if no API key).
+    // Do modelu nie ida dane o zdrowiu ani swiadczenia od nich zalezne: te zostaja z wynikiem samego silnika.
+    const doSprawdzenia = wynikiDlaAi(matches);
+    if (doSprawdzenia.length === 0 || !(await aiSkonfigurowane())) {
       return NextResponse.json({ results: matches, aiVerified: false }, { headers: CORS_HEADERS });
     }
 
     try {
-      const verifierMessages = buildVerifierMessages(profile, matches);
+      const verifierMessages = buildVerifierMessages(profilDlaAi(profile), doSprawdzenia);
       const verifierResponse = await chatCompletion(verifierMessages, 'verifier');
       const verifierResults = parseVerifierResponse(verifierResponse);
       const verifiedResults = applyVerification(matches, verifierResults);

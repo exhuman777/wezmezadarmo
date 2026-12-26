@@ -7,6 +7,7 @@ import { ChatWindow, ChatMessage } from '@/components/ChatWindow';
 import { MatchResult, UserProfile } from '@/engine/types';
 import { getAllBenefits } from '@/engine/benefits';
 import { matchBenefits } from '@/engine/matcher';
+import { profilDlaAi, swiadczenieZdrowotne, wynikiDlaAi } from '@/ai/daneZdrowia';
 import { Licznik, Rotator } from '@/components/Ruch';
 import { ScenaPikselowa } from '@/components/ScenaPikselowa';
 import { CeidgBusinessData } from '@/lib/ceidg';
@@ -102,7 +103,7 @@ const QUESTIONS: QualifyingQuestion[] = [
   {
     id: 'niepelnosprawnosc',
     question: 'Czy posiadasz orzeczenie o niepełnosprawności?',
-    uwaga: 'To dane o zdrowiu. Posłużą do dopasowania świadczeń, czyta je też model AI Google. Podając stopień, zgadzasz się na to. Nie chcesz? Wybierz „Nie”.',
+    uwaga: 'To dane o zdrowiu. Posłużą tylko do dopasowania świadczeń na naszym serwerze: nie wysyłamy ich do AI i nie zapisujemy. Podając stopień, zgadzasz się na to. Nie chcesz? Wybierz „Nie”.',
     options: [
       { label: 'Nie', value: 'brak' },
       { label: 'Lekki stopień', value: 'lekki' },
@@ -148,7 +149,7 @@ const QUESTIONS: QualifyingQuestion[] = [
   {
     id: 'ciaza',
     question: 'Czy ktoś w Twoim gospodarstwie domowym jest w ciąży?',
-    uwaga: 'To dane o zdrowiu. Posłużą do dopasowania świadczeń, czyta je też model AI Google. Wybierając „Tak”, zgadzasz się na to. Nie chcesz? Wybierz „Nie”.',
+    uwaga: 'To dane o zdrowiu. Posłużą tylko do dopasowania świadczeń na naszym serwerze: nie wysyłamy ich do AI i nie zapisujemy. Wybierając „Tak”, zgadzasz się na to. Nie chcesz? Wybierz „Nie”.',
     options: [
       { label: 'Nie', value: 'false' },
       { label: 'Tak', value: 'true' },
@@ -405,14 +406,15 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
       const aiVerified: boolean = data.aiVerified ?? false;
       setResults(matchedResults);
 
-      const pewne = matchedResults.filter((r) => r.status === 'PRZYSLUGUJE').length;
-      const mozliwe = matchedResults.filter((r) => r.status === 'MOZLIWE').length;
       const total = matchedResults.length;
 
       // Vercel Analytics event - quiz_completed (anonymous, bez PII)
       try {
         const { track } = await import('@/lib/track');
-        track('quiz_completed', { total, pewne, mozliwe, ai_verified: aiVerified });
+        // liczby bez świadczeń zależnych od danych o zdrowiu, żeby statystyka nic o nich nie mówiła
+        const bezZdrowia = wynikiDlaAi(matchedResults);
+        const pewne = bezZdrowia.filter((r) => r.status === 'PRZYSLUGUJE').length;
+        track('quiz_completed', { total: bezZdrowia.length, pewne, mozliwe: bezZdrowia.length - pewne, ai_verified: aiVerified });
       } catch { /* ignore */ }
 
       let welcomeText: string;
@@ -420,7 +422,7 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
         welcomeText = 'Wynik jest na liście świadczeń: oznaczyłem pewne i te do sprawdzenia.\n\n';
         welcomeText += 'Kliknij świadczenie, żeby zobaczyć, jak złożyć wniosek krok po kroku. Każde ma link do oficjalnego źródła.';
         if (!aiVerified) welcomeText += ' Tym razem bez dodatkowego sprawdzenia przez AI.';
-        welcomeText += '\n\nMasz pytanie? Napisz je tutaj. Jestem asystentem AI, nie urzędnikiem. Odpowiadam też na podstawie Twoich odpowiedzi z kalkulatora. Nie podawaj PESEL ani danych kontaktowych.';
+        welcomeText += '\n\nMasz pytanie? Napisz je tutaj. Jestem asystentem AI, nie urzędnikiem. Odpowiadam też na podstawie Twoich odpowiedzi z kalkulatora, ale nie widzę tych o niepełnosprawności i ciąży. Nie podawaj PESEL ani danych kontaktowych.';
       } else {
         welcomeText = 'Nie znalazłem świadczeń pasujących do Twojego profilu.\n\n';
         welcomeText += `Sprawdziłem ${liczbaSwiadczen} świadczeń, ulg i dotacji. Opisz swoją sytuację, a sprawdzę, czy czegoś nie przeoczyłem. Nie podawaj PESEL ani danych kontaktowych.`;
@@ -469,9 +471,10 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: chatMessages,
-          profile: profile as UserProfile,
-          verifiedResults: results,
-          focusedBenefitId: focusedBenefitId ?? null,
+          // bez danych o zdrowiu i świadczeń od nich zależnych (src/ai/daneZdrowia.ts)
+          profile: profilDlaAi(profile as UserProfile),
+          verifiedResults: wynikiDlaAi(results),
+          focusedBenefitId: swiadczenieZdrowotne(focusedBenefitId) ? null : focusedBenefitId ?? null,
         }),
       });
 

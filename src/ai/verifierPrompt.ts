@@ -1,7 +1,9 @@
-import { MatchResult, UserProfile } from '@/engine/types';
+import { MatchResult } from '@/engine/types';
+import { wynikiDlaAi, type ProfilDlaAi } from './daneZdrowia';
 
+/** Bez danych o zdrowiu: ani w profilu, ani w liście świadczeń (src/ai/daneZdrowia.ts). */
 export function buildVerifierMessages(
-  profile: UserProfile,
+  profile: ProfilDlaAi,
   matches: MatchResult[],
 ): { role: 'system' | 'user'; content: string }[] {
   const systemPrompt = `Jesteś weryfikatorem świadczeń rządowych w Polsce. Twoja rola to TYLKO sprawdzanie czy dopasowania są prawidłowe.
@@ -25,7 +27,7 @@ FORMAT ODPOWIEDZI (JSON array):
   }
 ]`;
 
-  const matchesDescription = matches.map(m => {
+  const matchesDescription = wynikiDlaAi(matches).map(m => {
     const b = m.benefit;
     return `- ${b.id}: ${b.nazwa} (${b.kwota})
   Status: ${m.status}
@@ -42,13 +44,11 @@ FORMAT ODPOWIEDZI (JSON array):
 - Dochód miesięcznie: ${profile.dochodMiesiecznie} PLN
 - Dochód na osobę: ${profile.dochodNaOsobe} PLN
 - Zatrudnienie: ${profile.zatrudnienie}
-- Niepełnosprawność: ${profile.niepelnosprawnosc}
 - Własność: ${profile.wlasnosc}
 - Województwo: ${profile.wojewodztwo}
 - Działalność: ${profile.prowadzDzialalnosc ? 'tak' : 'nie'}
 - Pierwsza działalność: ${profile.pierwszaDzialalnosc ? 'tak' : 'nie'}
 ${profile.dataDzialalnosci ? `- Data rejestracji firmy: ${profile.dataDzialalnosci}` : ''}
-${profile.ciaza ? '- Ciąża: tak' : ''}
 
 DOPASOWANE ŚWIADCZENIA:
 ${matchesDescription}

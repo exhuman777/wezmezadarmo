@@ -8,7 +8,7 @@ export const metadata: Metadata = metadaneStrony('/polityka-prywatnosci');
 
 /**
  * Polityka prywatności (stan od 26.12.2026: bez kont, zgody na kontakt, kontakt przez asystenta AI, dane o zdrowiu
- * w kalkulatorze i u dostawcy AI, statystyki Vercel, kroje Google w grze, klucze w przeglądarce, podstawy słowami).
+ * tylko w kalkulatorze, nigdy u dostawcy AI (src/ai/daneZdrowia.ts), statystyki Vercel, kroje Google w grze, klucze w przeglądarce, podstawy słowami).
  * Każde zdanie opisuje to, co robi kod: zmiana w API, w kluczach przeglądarki albo u dostawców = zmiana tutaj.
  * Treść napisana bez powołań na numery przepisów: baza prawa (baza-prawa-pl) nie ma zweryfikowanych
  * wpisów o RODO, zgodach marketingowych ani o obowiązkach przejrzystości AI. Zmiana zgód = nowa ZGODY_WERSJA.
@@ -35,7 +35,7 @@ export default function PolitykaPage() {
             <ul className="list-disc pl-6 space-y-1">
               <li>Na wezmezadarmo.com nie ma kont ani logowania. Strona nie zapisuje Twojego profilu ani dopasowanych świadczeń.</li>
               <li>Kalkulator, baza świadczeń, wnioski ZUS, dotacje, asystent AI, aktualności, statystyki, blog oraz przegląd KPiR i JPK działają bez podawania danych kontaktowych.</li>
-              <li>Odpowiedzi z kalkulatora i pytania do asystenta czyta też model AI Google. Są wśród nich dane o zdrowiu: stopień niepełnosprawności i ciąża. Nie musisz ich podawać (punkt 6).</li>
+              <li>Odpowiedzi z kalkulatora i pytania do asystenta czyta też model AI Google. Stopnia niepełnosprawności i ciąży z kalkulatora do AI nie wysyłamy. Nie musisz ich podawać (punkt 6).</li>
               <li>E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP. Sam e-mail podajesz też w formularzu „Napisz do nas”.</li>
               <li>Każda zgoda na kontakt to osobne pole, domyślnie niezaznaczone. Możesz ją wycofać w każdej chwili.</li>
               <li>Danych nie sprzedajemy. Po Twojej zgodzie Google Analytics może mierzyć skuteczność reklam Google (punkt 9). Innym sieciom reklamowym danych nie przekazujemy.</li>
@@ -55,8 +55,8 @@ export default function PolitykaPage() {
                 <tr><Th>Funkcja</Th><Th>Jakie dane</Th><Th>Po co i jak długo</Th></tr>
               </thead>
               <tbody>
-                <Tr><Td>Kalkulator świadczeń (/)</Td><Td>Wiek, płeć, stan cywilny, liczba dzieci, dochód gospodarstwa, zatrudnienie, stopień niepełnosprawności, sytuacja mieszkaniowa, województwo, ciąża w gospodarstwie domowym, studia, ubezpieczenie w KRUS, rejestracja w urzędzie pracy; opcjonalnie NIP</Td><Td>Dopasowanie świadczeń. Serwer liczy wynik, a model AI go sprawdza (punkt 6). Odpowiedzi nie zapisujemy, wynik widzisz tylko w otwartej karcie. NIP idzie tylko do publicznych rejestrów CEIDG i Białej Listy VAT, nie do AI. Odpowiedź rejestru serwer pamięta do 24 godzin.</Td></Tr>
-                <Tr><Td>Asystent AI (/agent, czat przy wynikach, czat przy wnioskach ZUS)</Td><Td>Treść pytań, skrót adresu IP; w czacie przy wynikach także odpowiedzi z kalkulatora i dopasowane świadczenia</Td><Td>Odpowiedź asystenta. Rozmowy nie zapisujemy w bazie. Skrót IP liczy wspólny limit 3 pytań na dobę. Raz w tygodniu kasujemy skróty starsze niż 48 godzin.</Td></Tr>
+                <Tr><Td>Kalkulator świadczeń (/)</Td><Td>Wiek, płeć, stan cywilny, liczba dzieci, dochód gospodarstwa, zatrudnienie, stopień niepełnosprawności, sytuacja mieszkaniowa, województwo, ciąża w gospodarstwie domowym, studia, ubezpieczenie w KRUS, rejestracja w urzędzie pracy; opcjonalnie NIP</Td><Td>Dopasowanie świadczeń. Serwer liczy wynik, a model AI go sprawdza, bez stopnia niepełnosprawności i ciąży (punkt 6). Odpowiedzi nie zapisujemy, wynik widzisz tylko w otwartej karcie. NIP idzie tylko do publicznych rejestrów CEIDG i Białej Listy VAT, nie do AI. Odpowiedź rejestru serwer pamięta do 24 godzin.</Td></Tr>
+                <Tr><Td>Asystent AI (/agent, czat przy wynikach, czat przy wnioskach ZUS)</Td><Td>Treść pytań, skrót adresu IP; w czacie przy wynikach także odpowiedzi z kalkulatora i dopasowane świadczenia, bez stopnia niepełnosprawności i ciąży</Td><Td>Odpowiedź asystenta. Rozmowy nie zapisujemy w bazie. Skrót IP liczy wspólny limit 3 pytań na dobę. Raz w tygodniu kasujemy skróty starsze niż 48 godzin.</Td></Tr>
                 <Tr><Td>Wnioski ZUS (/wnioski)</Td><Td>Pola wniosku, w tym PESEL, jeśli wymaga go formularz</Td><Td>Wygenerowanie PDF. Serwer składa plik w pamięci i nic nie zapisuje. Szkic zostaje tylko w tej karcie przeglądarki i znika po jej zamknięciu. Pola wniosku nie trafiają do AI.</Td></Tr>
                 <Tr><Td>Wniosek NLnet (/wnioski/nlnet)</Td><Td>Opis projektu: nazwa, strona, organizacja, kraj, zespół, finansowanie</Td><Td>Model AI pisze szkic pól wniosku. Na serwerze nic nie zapisujemy.</Td></Tr>
                 <Tr><Td>Przegląd KPiR i JPK_V7</Td><Td>Wgrany plik</Td><Td>Plik czyta tylko Twoja przeglądarka. Nie wysyłamy go na serwer. Odhaczone pozycje i kwoty z porównania form opodatkowania zostają w Twojej przeglądarce (punkt 8).</Td></Tr>
@@ -93,12 +93,13 @@ export default function PolitykaPage() {
           <Section n="6" title="Sztuczna inteligencja na stronie" id="ai-na-stronie">
             <P>Asystent, sprawdzanie wyników kalkulatora i szkic wniosku NLnet korzystają z modeli Google Gemini 2.5 Flash i Gemini 2.5 Flash Lite przez pośrednika: Vercel AI Gateway albo OpenRouter.</P>
             <ul className="list-disc pl-6 space-y-1">
-              <li>Po ostatnim pytaniu kalkulatora model dostaje Twoje odpowiedzi: wiek, płeć, stan cywilny, liczbę dzieci, dochód, zatrudnienie, stopień niepełnosprawności, sytuację mieszkaniową, województwo, ciążę oraz to, czy i od kiedy masz firmę. Dostaje też listę dopasowanych świadczeń. Nie dostaje imienia, nazwiska, NIP, adresu, telefonu ani e-maila.</li>
-              <li>W czacie przy wynikach z pytaniem idą do modelu Twoje odpowiedzi z kalkulatora, także o studiach, emeryturze, KRUS i rejestracji w urzędzie pracy, oraz lista dopasowanych świadczeń. Dzięki temu asystent odpowiada na temat Twojej sytuacji.</li>
-              <li>Treść pytania idzie do modelu tak, jak ją wpiszesz. Nie wpisuj PESEL, nazwisk, adresów ani danych kontaktowych.</li>
+              <li>Po ostatnim pytaniu kalkulatora model dostaje Twoje odpowiedzi: wiek, płeć, stan cywilny, liczbę dzieci, dochód, zatrudnienie, sytuację mieszkaniową, województwo oraz to, czy i od kiedy masz firmę, a przy świadczeniach, których to dotyczy, także studia, emeryturę, KRUS i rejestrację w urzędzie pracy. Dostaje też listę dopasowanych świadczeń, ale bez tych, które zależą od stopnia niepełnosprawności albo ciąży. Nie dostaje odpowiedzi o niepełnosprawności i ciąży ani imienia, nazwiska, NIP, adresu, telefonu ani e-maila.</li>
+              <li>W czacie przy wynikach z pytaniem idą do modelu Twoje odpowiedzi z kalkulatora, także o studiach, emeryturze, KRUS i rejestracji w urzędzie pracy, oraz lista dopasowanych świadczeń. Także tu bez stopnia niepełnosprawności, ciąży i świadczeń, które od nich zależą.</li>
+              <li>Gdy w wynikach otworzysz świadczenie zależne od niepełnosprawności albo ciąży, asystent się o tym nie dowie. Przy takim świadczeniu nie ma przycisku „Zapytaj AI”, a gotowe pytania w czacie nie zawierają jego nazwy.</li>
+              <li>Treść pytania idzie do modelu tak, jak ją wpiszesz, także to, co sam napiszesz o zdrowiu. Nie wpisuj PESEL, nazwisk, adresów ani danych kontaktowych.</li>
               <li>Pytanie wpisane na stronie głównej przechodzi do asystenta w adresie strony (/agent?q=…), więc może znaleźć się w logach hostingu i w statystykach odwiedzin. Pytanie o zdrowie wpisz od razu na stronie /agent.</li>
             </ul>
-            <P><strong id="dane-o-zdrowiu">Dane o zdrowiu.</strong> Stopień niepełnosprawności i ciąża to dane o zdrowiu, czyli dane szczególnie chronione. Pytamy o nie, bo od nich zależy część świadczeń. Przetwarzamy je tylko za Twoją wyraźną zgodą: dajesz ją, gdy pod informacją przy pytaniu podajesz stopień albo wybierasz „Tak”. Kalkulator nie ma przycisku „Pomiń”: jeśli nie chcesz podawać tych danych, wybierz „Nie”. Wynik nie pokaże wtedy świadczeń, które od nich zależą. Odpowiedzi nie zapisujemy, a z przeglądarki znikają po zamknięciu karty.</P>
+            <P><strong id="dane-o-zdrowiu">Dane o zdrowiu.</strong> Stopień niepełnosprawności i ciąża to dane o zdrowiu, czyli dane szczególnie chronione. Pytamy o nie w kalkulatorze, bo od nich zależy część świadczeń. Służą tylko do dopasowania świadczeń na serwerze strony, nie wysyłamy ich do modelu AI. Przetwarzamy je tylko za Twoją wyraźną zgodą: dajesz ją, gdy pod informacją przy pytaniu podajesz stopień albo wybierasz „Tak”. Kalkulator nie ma przycisku „Pomiń”: jeśli nie chcesz podawać tych danych, wybierz „Nie”. Wynik nie pokaże wtedy świadczeń, które od nich zależą. Odpowiedzi nie zapisujemy, a z przeglądarki znikają po zamknięciu karty.</P>
             <P>Wynik kalkulatora ma charakter informacyjny. Nie podejmujemy automatycznie decyzji, które mają dla Ciebie skutki prawne. Odpowiedzi są oznaczone jako odpowiedzi asystenta AI. AI może się pomylić, więc ważne rzeczy sprawdź w urzędzie albo w źródle podanym przy świadczeniu.</P>
           </Section>
 
@@ -108,10 +109,10 @@ export default function PolitykaPage() {
                 <tr><Th>Firma</Th><Th>Do czego</Th></tr>
               </thead>
               <tbody>
-                <Tr><Td>Vercel Inc.</Td><Td>Hosting strony, logi techniczne (adres IP, przeglądarka, adres strony), pośrednik AI Gateway, statystyki odwiedzin i szybkości strony (punkt 8)</Td></Tr>
+                <Tr><Td>Vercel Inc.</Td><Td>Hosting strony i serwer, który liczy wynik kalkulatora, logi techniczne (adres IP, przeglądarka, adres strony), pośrednik AI Gateway, statystyki odwiedzin i szybkości strony (punkt 8)</Td></Tr>
                 <Tr><Td>Supabase Pte. Ltd. (Singapur, serwery bazy w UE)</Td><Td>Baza: zgłoszenia ze sprawdzenia po NIP, zapis zgód, licznik pytań do asystenta, dane dawnych kont i newslettera</Td></Tr>
                 <Tr><Td>Resend Inc.</Td><Td>Wysyłka maila z linkiem potwierdzającym i wiadomości do administratora. Wiadomość do administratora idzie przez nasz drugi serwis, cyfrowypomocnik.com, który przekazuje ją dalej i nie zapisuje jej treści</Td></Tr>
-                <Tr><Td>Google (modele Gemini), OpenRouter Inc.</Td><Td>Odpowiedzi modelu AI: odpowiedzi z kalkulatora, w tym dane o zdrowiu, i treść pytań (punkt 6). OpenRouter tylko wtedy, gdy zastępuje Vercel AI Gateway</Td></Tr>
+                <Tr><Td>Google (modele Gemini), OpenRouter Inc.</Td><Td>Odpowiedzi modelu AI: odpowiedzi z kalkulatora bez stopnia niepełnosprawności i ciąży oraz treść pytań (punkt 6). OpenRouter tylko wtedy, gdy zastępuje Vercel AI Gateway</Td></Tr>
                 <Tr><Td>Google Ireland Ltd.</Td><Td>Statystyki Google Analytics, tylko po Twojej zgodzie w pasku cookies. Kroje pisma w grze, po kliknięciu „Zagraj” (punkt 9)</Td></Tr>
               </tbody>
             </TableWrapper>
@@ -136,7 +137,7 @@ export default function PolitykaPage() {
               </tbody>
             </TableWrapper>
             <P>Wpisy bez dopisku są w pamięci przeglądarki (localStorage), to nie są cookies.</P>
-            <P>Vercel Web Analytics i Speed Insights działają przy każdej wizycie, bez cookies i niezależnie od paska zgody. Zapisują adres strony, stronę, z której przychodzisz, przybliżoną lokalizację (kraj, region, miasto), rodzaj urządzenia, system, przeglądarkę i szybkość wczytywania. Vercel rozpoznaje wizytę po skrócie z danych połączenia, który zmienia się co 24 godziny, i nie zapisuje przy niej adresu IP. Liczymy też trzy zdarzenia: start kalkulatora, koniec kalkulatora (liczba dopasowanych świadczeń) i sprawdzenie NIP (liczba dopasowanych programów i kodów PKD), bez Twoich odpowiedzi i bez numeru NIP.</P>
+            <P>Vercel Web Analytics i Speed Insights działają przy każdej wizycie, bez cookies i niezależnie od paska zgody. Zapisują adres strony, stronę, z której przychodzisz, przybliżoną lokalizację (kraj, region, miasto), rodzaj urządzenia, system, przeglądarkę i szybkość wczytywania. Vercel rozpoznaje wizytę po skrócie z danych połączenia, który zmienia się co 24 godziny, i nie zapisuje przy niej adresu IP. Liczymy też trzy zdarzenia: start kalkulatora, koniec kalkulatora (liczba dopasowanych świadczeń, bez tych zależnych od niepełnosprawności i ciąży) i sprawdzenie NIP (liczba dopasowanych programów i kodów PKD), bez Twoich odpowiedzi i bez numeru NIP.</P>
             <P>Cookies Google Analytics są domyślnie wyłączone i zapisują się dopiero po kliknięciu „Akceptuję” w pasku zgody. Po zgodzie Google Analytics może też mierzyć skuteczność reklam Google. Innych sieci reklamowych, pikseli reklamowych ani śledzenia między stronami nie używamy. Szczegóły w punkcie 9.</P>
           </Section>
 
@@ -171,7 +172,7 @@ export default function PolitykaPage() {
           </Section>
 
           <Section n="12" title="Zmiany">
-            <P>26 grudnia 2026 opisaliśmy dokładniej to, co strona już robiła: dane wysyłane do modelu AI, dane o zdrowiu, statystyki Vercel, kroje pisma w grze, dane w przeglądarce i dawne konta. Treść zgód się nie zmieniła.</P>
+            <P>26 grudnia 2026 opisaliśmy dokładniej to, co strona już robiła: dane wysyłane do modelu AI, dane o zdrowiu, statystyki Vercel, kroje pisma w grze, dane w przeglądarce i dawne konta. Tego samego dnia przestaliśmy wysyłać do modelu AI stopień niepełnosprawności i ciążę z kalkulatora. Treść zgód się nie zmieniła.</P>
             <P>Gdy zmienimy treść zgód, podniesiemy ich wersję i datę na górze tej strony. Zgody zebrane wcześniej zapisujemy z wersją, którą widziałeś.</P>
           </Section>
 

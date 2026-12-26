@@ -17,12 +17,12 @@ function checkRequirements(benefit: Benefit, profile: UserProfile): { matched: s
     else failed.push(`Wiek ${profile.wiek} > max ${req.wiekMax}`);
   }
   if (req.plec && req.plec !== 'dowolna') {
-    if (profile.plec === req.plec) matched.push(`Plec: ${profile.plec}`);
-    else failed.push(`Wymagana plec: ${req.plec}`);
+    if (profile.plec === req.plec) matched.push(`Płeć: ${profile.plec}`);
+    else failed.push(`Wymagana płeć: ${req.plec}`);
   }
   if (req.dochodMax !== undefined) {
-    if (profile.dochodNaOsobe <= req.dochodMax) matched.push(`Dochod ${profile.dochodNaOsobe} <= ${req.dochodMax}`);
-    else failed.push(`Dochod ${profile.dochodNaOsobe} > max ${req.dochodMax}`);
+    if (profile.dochodNaOsobe <= req.dochodMax) matched.push(`Dochód ${profile.dochodNaOsobe} <= ${req.dochodMax}`);
+    else failed.push(`Dochód ${profile.dochodNaOsobe} > max ${req.dochodMax}`);
   }
   if (req.dzieci) {
     const qualifyingKids = req.dzieci.wiekMax
@@ -41,24 +41,24 @@ function checkRequirements(benefit: Benefit, profile: UserProfile): { matched: s
     else failed.push(`Wymagane zatrudnienie: ${req.zatrudnienie.join('/')}`);
   }
   if (req.niepelnosprawnosc && req.niepelnosprawnosc.length > 0) {
-    if (req.niepelnosprawnosc.includes(profile.niepelnosprawnosc)) matched.push(`Niepelnosprawnosc: ${profile.niepelnosprawnosc}`);
-    else failed.push(`Wymagana niepelnosprawnosc: ${req.niepelnosprawnosc.join('/')}`);
+    if (req.niepelnosprawnosc.includes(profile.niepelnosprawnosc)) matched.push(`Niepełnosprawność: ${profile.niepelnosprawnosc}`);
+    else failed.push(`Wymagana niepełnosprawność: ${req.niepelnosprawnosc.join('/')}`);
   }
   if (req.wlasnosc && req.wlasnosc.length > 0) {
-    if (req.wlasnosc.includes(profile.wlasnosc)) matched.push(`Wlasnosc: ${profile.wlasnosc}`);
-    else failed.push(`Wymagana wlasnosc: ${req.wlasnosc.join('/')}`);
+    if (req.wlasnosc.includes(profile.wlasnosc)) matched.push(`Własność: ${profile.wlasnosc}`);
+    else failed.push(`Wymagana własność: ${req.wlasnosc.join('/')}`);
   }
   if (req.prowadzDzialalnosc !== undefined) {
-    if (profile.prowadzDzialalnosc === req.prowadzDzialalnosc) matched.push('Dzialalnosc: tak');
-    else failed.push(req.prowadzDzialalnosc ? 'Wymagana dzialalnosc gospodarcza' : 'Nie moze prowadzic dzialalnosci');
+    if (profile.prowadzDzialalnosc === req.prowadzDzialalnosc) matched.push('Działalność: tak');
+    else failed.push(req.prowadzDzialalnosc ? 'Wymagana działalność gospodarcza' : 'Nie może prowadzić działalności');
   }
   if (req.pierwszaDzialalnosc !== undefined && req.pierwszaDzialalnosc) {
-    if (profile.pierwszaDzialalnosc) matched.push('Pierwsza dzialalnosc: tak');
-    else failed.push('Wymagana pierwsza dzialalnosc');
+    if (profile.pierwszaDzialalnosc) matched.push('Pierwsza działalność: tak');
+    else failed.push('Wymagana pierwsza działalność');
   }
   if (req.ciaza !== undefined && req.ciaza) {
-    if (profile.ciaza) matched.push('Ciaza: tak');
-    else failed.push('Wymagana ciaza');
+    if (profile.ciaza) matched.push('Ciąża: tak');
+    else failed.push('Wymagana ciąża');
   }
   if (req.student !== undefined && req.student) {
     if (profile.student) matched.push('Student: tak');

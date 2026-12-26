@@ -1,4 +1,5 @@
-import { MatchResult, UserProfile } from '@/engine/types';
+import { MatchResult } from '@/engine/types';
+import { wynikiDlaAi, type ProfilDlaAi } from './daneZdrowia';
 import { BENEFIT_KNOWLEDGE } from './benefitKnowledge';
 
 export const SYSTEM_PROMPT = `Jesteś asystentem pomagającym Polakom odkryć świadczenia rządowe, na które się kwalifikują. Nazywasz się "wezmezadarmo".
@@ -76,11 +77,12 @@ function formatBenefitEntry(r: MatchResult): string {
 }
 
 export function buildConversationContext(
-  profile: UserProfile | null,
-  verifiedResults: MatchResult[] | null,
+  profile: ProfilDlaAi | null,
+  wyniki: MatchResult[] | null,
   focusedBenefitId?: string | null,
 ): string {
-  if (!profile || !verifiedResults) return '';
+  if (!profile || !wyniki) return '';
+  const verifiedResults = wynikiDlaAi(wyniki);
 
   const focused = focusedBenefitId
     ? verifiedResults.find(r => r.benefit.id === focusedBenefitId)
@@ -94,7 +96,6 @@ Wiek: ${profile.wiek}, Płeć: ${profile.plec === 'K' ? 'kobieta' : 'mężczyzna
 Stan cywilny: ${profile.stanCywilny}, Dzieci: ${profile.liczbaDzieci}
 Dochód na osobę: ${profile.dochodNaOsobe} PLN
 Zatrudnienie: ${profile.zatrudnienie}
-Niepełnosprawność: ${profile.niepelnosprawnosc}
 Własność: ${profile.wlasnosc}
 Działalność: ${profile.prowadzDzialalnosc ? 'tak' : 'nie'}`;
 
