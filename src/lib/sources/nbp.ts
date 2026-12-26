@@ -4,6 +4,8 @@
  * Use cases: currency conversion for foreign income on benefits applications.
  */
 
+import { swiezyFetch } from './swiezyFetch';
+
 export interface NbpRate {
   currency: string;
   code: string;
@@ -20,11 +22,9 @@ export interface NbpTable {
 const BASE = 'https://api.nbp.pl/api';
 
 export async function getCurrentRates(): Promise<NbpTable> {
-  const res = await fetch(`${BASE}/exchangerates/tables/A?format=json`, {
+  const res = await swiezyFetch(`${BASE}/exchangerates/tables/A?format=json`, 3600, {
     signal: AbortSignal.timeout(10_000),
     headers: { Accept: 'application/json' },
-    // Cache in Next.js fetch cache for 1h (rates update once a day on weekdays)
-    next: { revalidate: 3600 },
   });
   if (!res.ok) throw new Error(`NBP API error: ${res.status}`);
   const data = await res.json();

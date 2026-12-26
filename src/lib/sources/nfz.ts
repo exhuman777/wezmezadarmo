@@ -8,6 +8,8 @@
  * od Min. Zdrowia, nie REST). Zakładka "leki" w UI nie korzysta z tego.
  */
 
+import { swiezyFetch } from './swiezyFetch';
+
 const BASE_ITL = 'https://api.nfz.gov.pl/app-itl-api';
 const BASE_UMW = 'https://api.nfz.gov.pl/app-umw-api';
 
@@ -65,10 +67,9 @@ export async function getQueues(params: {
   if (params.province) url.searchParams.set('province', params.province);
   if (params.locality) url.searchParams.set('locality', params.locality);
 
-  const res = await fetch(url.toString(), {
+  const res = await swiezyFetch(url.toString(), 3600, {
     signal: AbortSignal.timeout(10_000),
     headers: { Accept: 'application/json' },
-    next: { revalidate: 3600 },
   });
   if (!res.ok) throw new Error(`NFZ queues error: ${res.status}`);
   return res.json();

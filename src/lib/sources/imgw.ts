@@ -9,6 +9,8 @@
  * -- traktujemy to jako "brak ostrzeżeń" (pusta lista), nie jako błąd.
  */
 
+import { swiezyFetch } from './swiezyFetch';
+
 const IMGW_METEO = 'https://danepubliczne.imgw.pl/api/data/warningsmeteo';
 const IMGW_HYDRO = 'https://danepubliczne.imgw.pl/api/data/warningshydro';
 
@@ -73,10 +75,9 @@ function mapImgwWarning(w: ImgwWarning): RcbWarning {
 }
 
 async function fetchImgwWarnings(url: string): Promise<RcbWarning[]> {
-  const res = await fetch(url, {
+  const res = await swiezyFetch(url, 900, {
     signal: AbortSignal.timeout(10_000),
     headers: { Accept: 'application/json' },
-    next: { revalidate: 900 },
   });
   if (res.status === 404) return []; // 404 = brak aktywnych ostrzeżeń
   // Awaria IMGW to błąd, nie „brak ostrzeżeń”: strona ma pokazać, że nie wiemy.
