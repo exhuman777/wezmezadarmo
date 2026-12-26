@@ -18,7 +18,7 @@ import { Kopiuj, OtworzKontakt } from './PressAkcje';
 export const metadata: Metadata = metadaneStrony('/press');
 
 /** Data ostatniej zmiany treści tej strony. Podbij przy każdej zmianie press kitu. */
-const AKTUALIZACJA = '2026-11-05';
+const AKTUALIZACJA = '2026-12-26';
 
 const LICZBA_SWIADCZEN = BENEFITS.length;
 const LICZBA_KATEGORII = new Set(BENEFITS.map(b => b.kategoria)).size;
@@ -49,10 +49,10 @@ const OPIS_3 = [
 ].join(' ');
 
 const FAKTY: { liczba: string; tekst: string }[] = [
-  { liczba: String(LICZBA_SWIADCZEN), tekst: `świadczeń, ulg i programów w bazie, w ${LICZBA_KATEGORII} kategoriach.` },
+  { liczba: String(LICZBA_SWIADCZEN), tekst: `świadczenia, ulgi i programy w bazie, w ${LICZBA_KATEGORII} kategoriach.` },
   { liczba: `${ZE_ZRODLEM} z ${LICZBA_SWIADCZEN}`, tekst: 'świadczeń ma link do źródła urzędowego i datę weryfikacji.' },
   { liczba: String(LICZBA_PROGRAMOW), tekst: `programów dofinansowań dla firm: ${lista(KATEGORIE_B2B)}.` },
-  { liczba: String(ZRODLA_RSS.length), tekst: `źródeł komunikatów w Aktualnościach (${lista(ZRODLA_RSS)}), odświeżanych co 30 minut.` },
+  { liczba: String(ZRODLA_RSS.length), tekst: `źródeł komunikatów w Aktualnościach (${lista(ZRODLA_RSS)}), odświeżanych co najmniej 2 razy dziennie.` },
   { liczba: 'Na żywo', tekst: 'dane z API: NFZ, NBP, GIOŚ, IMGW, Sejm (ELI), GUS (BDL i SDG), Biała Lista VAT i CEIDG.' },
   { liczba: '0 zł', tekst: 'za każdą funkcję. Kalkulator działa bez konta i nie pyta o PESEL.' },
   { liczba: data(WERYFIKACJA), tekst: 'ostatnia weryfikacja bazy świadczeń.' },
@@ -60,16 +60,16 @@ const FAKTY: { liczba: string; tekst: string }[] = [
 ];
 
 const NARZEDZIA = [
-  { href: '/', nazwa: 'Kalkulator świadczeń', opis: 'Kilka pytań bez konta i lista świadczeń, ulg i dotacji, które mogą przysługiwać.' },
-  { href: '/swiadczenia', nazwa: 'Baza świadczeń', opis: `${LICZBA_SWIADCZEN} pozycji: kwota, warunki, kroki wniosku i link do źródła.` },
-  { href: '/wnioski', nazwa: 'Wnioski ZUS z pomocą AI', opis: 'Z-15A, Z-15B, ZAS-53, ERPO, PEL, ERSU i ERU krok po kroku, na końcu PDF do podpisu.' },
+  { href: '/', nazwa: 'Kalkulator świadczeń', opis: 'Kilkanaście pytań bez konta i lista świadczeń, ulg i dotacji, które mogą przysługiwać.' },
+  { href: '/swiadczenia', nazwa: 'Baza świadczeń', opis: `Pozycje w bazie: ${LICZBA_SWIADCZEN}. Kwota, warunki, kroki wniosku i link do źródła.` },
+  { href: '/wnioski', nazwa: 'Wnioski ZUS z pomocą AI', opis: 'Z-15, ZAS-53, EMP, PEL, ERSU i ERU krok po kroku, na końcu dane gotowe do przepisania na druk.' },
   { href: '/agent', nazwa: 'Asystent AI', opis: 'Odpowiada na pytania o świadczenia, ZUS i urzędy z bazy świadczeń i podaje źródła.' },
   { href: '/nfz', nazwa: 'Kolejki NFZ', opis: 'Czas oczekiwania do specjalisty i placówki z kontraktem NFZ, dane z api.nfz.gov.pl.' },
   { href: '/aktualnosci', nazwa: 'Aktualności', opis: `Komunikaty z ${ZRODLA_RSS.length} źródeł w jednym miejscu, z filtrem dla JDG, firm i obywateli.` },
   { href: '/centrum-obywatela', nazwa: 'Centrum Obywatela', opis: 'Kursy NBP, powietrze GIOŚ, Biała Lista VAT, ostrzeżenia IMGW, zmiany w prawie, dane gminy z GUS i ulgi PKP.' },
-  { href: '/statystyki', nazwa: 'Polska w liczbach', opis: 'Cena metra mieszkania od 2000 roku, wskaźniki GUS i lista publicznych API.' },
-  { href: '/dla-firm/narzedzia', nazwa: 'Narzędzia dla firm', opis: 'Przegląd KPiR, sprawdzenie pliku JPK_V7 i dofinansowania po NIP, dostęp po podaniu e-maila i telefonu.' },
-  { href: '/dotacje', nazwa: 'Dotacje dla firm', opis: `Baza ${LICZBA_PROGRAMOW} programów i agent, który dopasowuje nabory do firmy po NIP.` },
+  { href: '/statystyki', nazwa: 'Polska w liczbach', opis: 'Koszt budowy metra mieszkania od 2000 roku, wskaźniki GUS i lista publicznych API.' },
+  { href: '/dla-firm/narzedzia', nazwa: 'Narzędzia dla firm', opis: 'Przegląd KPiR i pliku JPK_V7 od razu, bez formularza. Dofinansowania po NIP po podaniu e-maila i telefonu.' },
+  { href: '/dotacje', nazwa: 'Dotacje dla firm', opis: `Wyszukiwarka programów (w bazie ${LICZBA_PROGRAMOW}) bez konta i bez e-maila, osobno dopasowanie do firmy po NIP.` },
   { href: '/blog', nazwa: 'Blog', opis: 'Poradniki o świadczeniach, ulgach i wnioskach.' },
 ];
 
@@ -166,7 +166,7 @@ export default function PressPage() {
 
       <section className="prosta-blok">
         <h2>Zrzuty ekranu</h2>
-        <p className="pod">PNG z komputera (1280 x 800) i z telefonu (390 x 844, podwójna rozdzielczość), stan na {data(AKTUALIZACJA)}.</p>
+        <p className="pod">PNG z komputera (1280 x 800) i z telefonu (390 x 844, podwójna rozdzielczość), stan na 5 listopada 2026.</p>
         <ul className="lista press-zrzuty">
           {ZRZUTY.map(z => (
             <li key={z.slug}>

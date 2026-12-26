@@ -31,7 +31,7 @@ export default function GusPage() {
       const json = await res.json();
       setUnits(json.units ?? []);
       if ((json.units ?? []).length === 0) {
-        setError(`Nie znaleziono gminy "${q.trim()}". Spróbuj wpisać samą początkową część nazwy (np. "Łom" zamiast "Łomianki"). Niektóre miejscowości to nie samodzielne gminy - są częścią innej (np. Głusk to dzielnica Lublina).`);
+        setError(`Nie znaleziono gminy "${q.trim()}". Spróbuj wpisać samą początkową część nazwy (np. "Łom" zamiast "Łomianki"). Niektóre miejscowości to nie samodzielne gminy - są częścią innej.`);
       }
     } catch (e) { setError(String(e)); }
     setLoading(false);
@@ -61,7 +61,7 @@ export default function GusPage() {
       </div>
       <h1 style={{ fontSize: 26, fontWeight: 700, marginBottom: 6, color: 'var(--ink-900)' }}>Dane demograficzne i ekonomiczne</h1>
       <p style={{ fontSize: 13, color: 'var(--ink-500)', marginBottom: 20, lineHeight: 1.6 }}>
-        Liczba mieszkańców, bezrobocie, średnie wynagrodzenie - dla Twojej gminy. Dane Banku Danych Lokalnych GUS.
+        Liczba mieszkańców Twojej gminy oraz bezrobocie i średnie wynagrodzenie w jej powiecie. Dane Banku Danych Lokalnych GUS.
       </p>
 
       <form onSubmit={search} style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>

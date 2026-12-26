@@ -65,7 +65,7 @@ async function fetchFromCache(sourceIds: string[]): Promise<FeedItem[]> {
 
 // GET /api/aktualnosci
 // Live: ZUS, GUS (działają bezpośrednio)
-// Cache: NBP, Sejm, UOKiK, Fundusze EU, e-Zdrowie, ARiMR (GitHub Actions 2x/dzień)
+// Cache: NBP, Sejm, UOKiK, Fundusze UE, e-Zdrowie, ARiMR (GitHub Actions 2x/dzień)
 // Zalogowany: + własne feedy firmy
 export async function GET() {
   try {

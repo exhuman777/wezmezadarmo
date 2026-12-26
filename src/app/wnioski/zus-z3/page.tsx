@@ -51,7 +51,7 @@ const CHECKLIST_ITEMS = [
   { id: 'dane_pracownika', label: 'Dane pracownika: imię i nazwisko, PESEL, adres. Czy są poprawne?' },
   { id: 'dane_platnika', label: 'Dane płatnika składek: NIP, REGON, nazwa firmy. Czy odpowiadają rzeczywistości?' },
   { id: 'okres_zatrudnienia', label: 'Okres zatrudnienia: czy data od-do jest poprawna?' },
-  { id: 'podstawa_wymiaru', label: 'Podstawa wymiaru zasiłku: średnie wynagrodzenie brutto z 12 ostatnich miesięcy. Czy zgadza się z Twoimi paskami?' },
+  { id: 'podstawa_wymiaru', label: 'Podstawa wymiaru zasiłku: średnie miesięczne wynagrodzenie z 12 miesięcy przed zachorowaniem, po odjęciu składek społecznych. Czy zgadza się z Twoimi paskami?' },
   { id: 'skladka_chorobowa', label: 'Informacja o składce chorobowej: czy pracodawca potwierdza że opłacał za Ciebie składkę chorobową?' },
   { id: 'przerwy', label: 'Przerwy w ubezpieczeniu: czy są prawidłowo uwzględnione (urlopy bezpłatne, przerwy w zatrudnieniu)?' },
   { id: 'podpis', label: 'Podpis i pieczątka pracodawcy lub osoby upoważnionej. Czy są na dokumencie?' },
@@ -170,14 +170,14 @@ export default function ZusZ3Page() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ padding: '20px 24px', background: 'var(--color-bg-1)', border: '1px solid var(--color-border)', borderRadius: 2, fontSize: 13, color: 'var(--color-text-2)', lineHeight: 1.7 }}>
                 <p style={{ fontWeight: 600, color: 'var(--color-text-1)', marginBottom: 8, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Zaświadczenie płatnika składek (Z-3)</p>
-                <p>Formularz Z-3 wypełnia Twój pracodawca (płatnik składek) - nie Ty. Zawiera informacje potrzebne ZUS do obliczenia podstawy wymiaru zasiłku chorobowego lub macierzyńskiego: Twoje wynagrodzenie z ostatnich 12 miesięcy, przerwy w ubezpieczeniu i inne dane.</p>
+                <p>Formularz Z-3 wypełnia i składa w ZUS Twój pracodawca (płatnik składek), nie Ty. W czasie zatrudnienia Z-3 jest wnioskiem o Twój zasiłek chorobowy. Zawiera informacje potrzebne ZUS do obliczenia podstawy wymiaru zasiłku chorobowego lub macierzyńskiego: Twoje wynagrodzenie z ostatnich 12 miesięcy, przerwy w ubezpieczeniu i inne dane.</p>
               </div>
               <div style={{ padding: '20px 24px', background: 'var(--color-bg-1)', border: '1px solid var(--color-border)', borderRadius: 2, fontSize: 13, color: 'var(--color-text-2)', lineHeight: 1.7 }}>
                 <p style={{ fontWeight: 600, color: 'var(--color-text-1)', marginBottom: 8, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Kiedy jest potrzebny</p>
                 <p style={{ marginBottom: 10 }}>Z-3 jest potrzebny gdy ubiegasz się o zasiłek chorobowy lub inne świadczenia i:</p>
                 <ul style={{ paddingLeft: 20, margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                  <li>Pracodawca ma do 20 pracowników: wypłaca zasiłek ZUS, nie pracodawca</li>
-                  <li>Składasz ZAS-53 bezpośrednio do ZUS</li>
+                  <li>Pracodawca zgłasza do ubezpieczenia chorobowego do 20 osób: zasiłek wypłaca ZUS, nie pracodawca</li>
+                  <li>Chorujesz po ustaniu zatrudnienia: wniosek ZAS-53 składasz wtedy w ZUS</li>
                   <li>ZUS poprosi pracodawcę o Z-3 podczas weryfikacji wniosku</li>
                 </ul>
               </div>
@@ -217,7 +217,7 @@ export default function ZusZ3Page() {
                   <DateInput className={IC} value={data.dataDo} onChange={v => update('dataDo', v)} placeholder="15.05.2026" />
                 </Field>
               </div>
-              <Field label="Twoje średnie wynagrodzenie brutto (PLN/mies.)" hint="Orientacyjna podstawa wymiaru zasiłku (sprawdzisz na paskach płac)">
+              <Field label="Twoje średnie wynagrodzenie brutto (PLN/mies.)" hint="Kwotę znajdziesz na paskach płac. Podstawa zasiłku jest niższa: ZUS odejmuje od niej składki społeczne">
                 <input className={IC} value={data.podstawaWymiaru} onChange={e => update('podstawaWymiaru', e.target.value)} placeholder="5000" />
               </Field>
             </div>
@@ -355,7 +355,7 @@ function buildPismo(d: Z3CheckData): string {
   const firma = d.nazwaFirmy || '[nazwa firmy]';
   const imie = d.imieNazwisko || '[imię i nazwisko]';
   const pesel = d.pesel || '[PESEL]';
-  const okres = d.dataOd && d.dataDo ? `${d.dataOd} -- ${d.dataDo}` : '[okres zwolnienia]';
+  const okres = d.dataOd && d.dataDo ? `od ${d.dataOd} do ${d.dataDo}` : '[okres zwolnienia]';
 
   return `${imie}
 PESEL: ${pesel}
@@ -378,7 +378,7 @@ Zgodnie z art. 61 ustawy z dnia 25 czerwca 1999 r. o świadczeniach pieniężnyc
 
 Proszę o wystawienie zaświadczenia i:
 - Przekazanie mi kopii zaświadczenia (dla mojej dokumentacji)
-- Przesłanie oryginału do właściwego oddziału ZUS lub elektronicznie przez PUE ZUS
+- Przesłanie oryginału do właściwego oddziału ZUS lub elektronicznie przez eZUS
 
 W razie pytań jestem dostępny/dostępna pod telefonem lub emailem.
 

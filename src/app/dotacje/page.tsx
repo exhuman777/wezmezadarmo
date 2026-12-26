@@ -10,7 +10,7 @@ export const metadata: Metadata = metadaneStrony('/dotacje');
 
 const KROKI = [
   { num: '01', title: 'Szukaj bez konta', desc: `Wyszukiwarka poniżej przegląda ${PROGRAMS.length} programów z bazy. Bez logowania i bez e-maila.` },
-  { num: '02', title: 'Sprawdź firmę po NIP', desc: 'Podajesz e-mail i NIP, pobieramy z CEIDG PKD i województwo, a program pokazuje pasujące nabory.' },
+  { num: '02', title: 'Sprawdź firmę po NIP', desc: 'Podajesz e-mail, telefon i NIP, pobieramy z CEIDG PKD i województwo, a program pokazuje pasujące nabory.' },
   { num: '03', title: 'Czytaj ogłoszenie naboru', desc: 'Przy każdym programie jest link do strony instytucji. Tam są regulamin, kryteria i termin.' },
 ];
 
@@ -22,7 +22,7 @@ export default function DotacjePage() {
       <section className="prosta-blok">
         <p className="etykieta">Dla firm i JDG</p>
         <h1>Dotacje dla Twojej firmy</h1>
-        <p className="pod">Wyszukiwarka programów dofinansowań działa od razu, bez konta i bez e-maila. Dopasowanie do firmy po NIP wymaga tylko adresu e-mail.</p>
+        <p className="pod">Wyszukiwarka programów dofinansowań działa od razu, bez konta i bez e-maila. Dopasowanie do firmy po NIP wymaga adresu e-mail i telefonu.</p>
         <div className="przyciski">
           <a href="#wyszukiwarka" className="btn btn-rdza btn-lg">Szukaj programu</a>
           <Link href="/dla-firm/narzedzia/dofinansowania" className="btn btn-lg">Sprawdź firmę po NIP</Link>
@@ -36,12 +36,12 @@ export default function DotacjePage() {
       </section>
 
       <section className="prosta-blok">
-        <h2>Największe nabory w listopadzie 2026</h2>
+        <h2>Największe nabory z listopada 2026</h2>
         <ul className="linki">
           <li><Link href="/blog/najwieksze-dotacje-dla-firm-2026"><span>10 największych dotacji dla firm<small>Ranking według budżetu naboru, z linkami do ogłoszeń.</small></span><span aria-hidden="true">→</span></Link></li>
           <li><Link href="/blog/sciezka-smart-2026-dotacja-dla-msp"><span>Ścieżka SMART dla MŚP<small>500 mln zł na prace B+R, wnioski do 29.12.2026.</small></span><span aria-hidden="true">→</span></Link></li>
           <li><Link href="/blog/kredyt-dual-use-bgk-2026"><span>Kredyt dual-use z BGK<small>400 mln zł dla MŚP, wnioski do 28.01.2027.</small></span><span aria-hidden="true">→</span></Link></li>
-          <li><Link href="/blog/digit-arp-dotacja-na-cyfryzacje-2026"><span>Dig.IT na cyfryzację produkcji<small>Grant do 850 000 zł, wnioski do 30.11.2026.</small></span><span aria-hidden="true">→</span></Link></li>
+          <li><Link href="/blog/digit-arp-dotacja-na-cyfryzacje-2026"><span>Dig.IT na cyfryzację produkcji<small>Grant do 850 000 zł, nabór zakończony 7.12.2026.</small></span><span aria-hidden="true">→</span></Link></li>
         </ul>
       </section>
 

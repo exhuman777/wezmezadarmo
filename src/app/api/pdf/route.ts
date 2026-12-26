@@ -1,90 +1,61 @@
 /**
- * POST /api/pdf
- * Fills official ZUS PDF forms using AcroForm field filling (Z-15A/B, ZAS-53, PEL)
- * or generates text-based PDFs (ERPO).
+ * POST /api/pdf {formType, data}
+ * PEL: wypełnia urzędowy druk ZUS. Z-15, ZAS-53, EMP: karta z danymi do przepisania (src/lib/wnioski/karta.ts).
+ * Nic nie zapisujemy: dane idą tylko do gotowego PDF.
  */
 
-import { buildZas53Pdf, type Zas53WizardData } from '@/lib/forms/zas53-filler';
-import { buildZ15bPdf, type Z15bWizardData } from '@/lib/forms/z15b-filler';
-import { buildZ15aPdf, type Z15aWizardData } from '@/lib/forms/z15a-filler';
-import { buildPelPdf, type PelWizardData } from '@/lib/forms/pel-filler';
-import { buildErpoPdf, type ErpoWizardData } from '@/lib/forms/erpo-filler';
-
 import type { NextRequest } from 'next/server';
+import { buildPelPdf, type PelWizardData } from '@/lib/forms/pel-filler';
 import { rateLimit } from '@/lib/sources/_helpers';
+import { KREATORY } from '@/lib/wnioski/karty';
+import { nazwaPliku, oczyscDane, sekcjeKarty } from '@/lib/wnioski/karta';
+import { buildTextPdf } from '@/lib/xfa-injector';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+const blad = (status: number, error: string) => Response.json({ error }, { status });
+
+async function zbudujPdf(formType: string, data: object): Promise<{ pdf: Buffer; nazwa: string } | null> {
+  if (formType === 'zus-pel') {
+    const pel = data as PelWizardData;
+    const osoba = `${pel.imie || 'X'}-${pel.nazwisko || 'X'}`.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '');
+    return { pdf: await buildPelPdf(pel), nazwa: `PEL-${osoba}.pdf` };
+  }
+  if (!Object.hasOwn(KREATORY, formType)) return null;
+  const kreator = KREATORY[formType];
+  const dane = oczyscDane(kreator, data);
+  const sekcje = sekcjeKarty(kreator, dane).map(s => ({ heading: s.tytul, lines: s.wiersze }));
+  return { pdf: await buildTextPdf(kreator.tytulKarty, sekcje), nazwa: nazwaPliku(kreator, dane) };
+}
 
 export async function POST(request: NextRequest) {
   const limit = rateLimit('pdf', request, 30, 60 * 60_000); // 30 PDF / h / IP
   if (!limit.ok) return limit.response;
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let body: { formType: string; data: any };
-
+  let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' },
-    });
+    return blad(400, 'Invalid JSON');
   }
 
-  const { formType, data } = body;
-  if (!formType || !data) {
-    return new Response(JSON.stringify({ error: 'Missing formType or data' }), {
-      status: 400, headers: { 'Content-Type': 'application/json' },
-    });
-  }
+  const { formType, data } = (body && typeof body === 'object' ? body : {}) as { formType?: unknown; data?: unknown };
+  if (typeof formType !== 'string' || !data || typeof data !== 'object') return blad(400, 'Missing formType or data');
 
   try {
-    let pdfBuffer: Buffer;
-    let filename: string;
-
-    switch (formType) {
-      case 'zus-zas53':
-        pdfBuffer = await buildZas53Pdf(data as Zas53WizardData);
-        filename = `ZAS-53-${slug(data.imie, data.nazwisko)}.pdf`;
-        break;
-      case 'zus-z15b':
-        pdfBuffer = await buildZ15bPdf(data as Z15bWizardData);
-        filename = `Z-15B-${slug(data.imie, data.nazwisko)}.pdf`;
-        break;
-      case 'zus-z15a':
-        pdfBuffer = await buildZ15aPdf(data as Z15aWizardData);
-        filename = `Z-15A-${slug(data.imie, data.nazwisko)}.pdf`;
-        break;
-      case 'zus-pel':
-        pdfBuffer = await buildPelPdf(data as PelWizardData);
-        filename = `PEL-${slug(data.imie, data.nazwisko)}.pdf`;
-        break;
-      case 'zus-erpo':
-        pdfBuffer = await buildErpoPdf(data as ErpoWizardData);
-        filename = `ERPO-${slug(data.imieNazwisko?.split(' ')[0] || '', data.imieNazwisko?.split(' ').slice(1).join('-') || '')}.pdf`;
-        break;
-      default:
-        return new Response(JSON.stringify({ error: `Unknown formType: ${formType}` }), {
-          status: 400, headers: { 'Content-Type': 'application/json' },
-        });
-    }
-
-    return new Response(new Uint8Array(pdfBuffer), {
-      status: 200,
+    const wynik = await zbudujPdf(formType, data);
+    if (!wynik) return blad(400, 'Unknown formType');
+    return new Response(new Uint8Array(wynik.pdf), {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="${filename}"`,
+        'Content-Disposition': `attachment; filename="${wynik.nazwa}"`,
         'Cache-Control': 'no-store',
       },
     });
   } catch (err) {
-    console.error('[api/pdf] error:', err);
-    return new Response(JSON.stringify({ error: 'PDF generation failed', detail: String(err) }), {
-      status: 500, headers: { 'Content-Type': 'application/json' },
-    });
+    // Bez treści żądania w logach i w odpowiedzi: są w nim dane osobowe.
+    console.error('[api/pdf] error:', err instanceof Error ? err.message : 'unknown');
+    return blad(500, 'PDF generation failed');
   }
-}
-
-function slug(imie: string, nazwisko: string): string {
-  return `${imie || 'X'}-${nazwisko || 'X'}`.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '');
 }

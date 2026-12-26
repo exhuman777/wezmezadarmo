@@ -138,7 +138,7 @@ export default function DlaFirmPage() {
 
       <section className="prosta-blok" style={{ padding: 0 }}>
         <h1>Za darmo dla firm: sprawdź księgę KPiR, plik JPK_V7 i dofinansowania</h1>
-        <p className="pod">Wgrywasz plik, a przeglądarka pokazuje, co sprawdzić przed wysyłką. Pliki zostają u Ciebie. Bez konta i bez formularza, e-mail tylko przy sprawdzeniu firmy po NIP.</p>
+        <p className="pod">Wgrywasz plik, a przeglądarka pokazuje, co sprawdzić przed wysyłką. Pliki zostają u Ciebie. Bez konta i bez formularza, e-mail i telefon tylko przy sprawdzeniu firmy po NIP.</p>
         <div className="przyciski">
           <a href="/dla-firm/narzedzia" className="btn btn-rdza btn-lg">Otwórz narzędzia dla firm</a>
         </div>
@@ -203,7 +203,7 @@ export default function DlaFirmPage() {
       <section className="prosta-blok" style={{ padding: '32px 0 0' }}>
         <h2>Więcej dla firm</h2>
         <ul className="linki">
-          <li><a href="/dotacje"><span>Dotacje dla firm<small>Agent AI śledzi nabory dla Twojej firmy.</small></span><span aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/dotacje"><span>Dotacje dla firm<small>Wyszukiwarka programów bez konta.</small></span><span aria-hidden="true">&rarr;</span></a></li>
           <li><a href="/za-darmo-dla-biznesu"><span>Narzędzia dla firm<small>DogInvoice i DogAnswer.</small></span><span aria-hidden="true">&rarr;</span></a></li>
           <li><a href="/automatyzacje"><span>Automatyzacje<small>KSeF, faktury zagraniczne i własne procesy.</small></span><span aria-hidden="true">&rarr;</span></a></li>
         </ul>

@@ -32,7 +32,7 @@ export const BIZNES: Benefit[] = [
       odwolanie: 'Odwołanie do Sądu Pracy',
     },
     zrodloUrl: 'https://www.biznes.gov.pl/pl/portal/00285',
-    zrodloNazwa: 'biznes.gov.pl', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'biznes.gov.pl', dataWeryfikacji: '2026-12-26', dataWaznosci: '2027-12-31',
   },
   {
     id: 'preferencyjny-zus', nazwa: 'Preferencyjny ZUS (mały ZUS)',
@@ -57,7 +57,7 @@ export const BIZNES: Benefit[] = [
       odwolanie: 'Odwołanie do Sądu Pracy',
     },
     zrodloUrl: 'https://www.biznes.gov.pl/pl/portal/00286',
-    zrodloNazwa: 'biznes.gov.pl', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'biznes.gov.pl', dataWeryfikacji: '2026-12-26', dataWaznosci: '2027-12-31',
   },
   {
     id: 'maly-zus-plus', nazwa: 'Mały ZUS Plus',
@@ -86,7 +86,7 @@ export const BIZNES: Benefit[] = [
       odwolanie: 'Odwołanie do Sądu Pracy',
     },
     zrodloUrl: 'https://www.biznes.gov.pl/pl/portal/00284',
-    zrodloNazwa: 'biznes.gov.pl', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'biznes.gov.pl', dataWeryfikacji: '2026-12-26', dataWaznosci: '2027-12-31',
   },
   {
     id: 'wakacje-skladkowe', nazwa: 'Wakacje składkowe (1 miesiąc wolny od ZUS)',
@@ -114,7 +114,7 @@ export const BIZNES: Benefit[] = [
       odwolanie: 'Odwołanie do sądu pracy i ubezpieczeń społecznych, za pośrednictwem ZUS, w ciągu miesiąca od decyzji',
     },
     zrodloUrl: 'https://www.zus.pl/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/wakacje-skladkowe-pytania-i-odpowiedzi',
-    zrodloNazwa: 'ZUS', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'ZUS', dataWeryfikacji: '2026-12-26', dataWaznosci: '2027-12-31',
   },
   {
     id: 'ryczalt', nazwa: 'Ryczałt od przychodów ewidencjonowanych',
@@ -137,7 +137,7 @@ export const BIZNES: Benefit[] = [
       odwolanie: 'Zmiana formy opodatkowania do 20. dnia miesiąca po pierwszym przychodzie w roku',
     },
     zrodloUrl: 'https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-ryczaltem-od-przychodow-ewidencjonowanych',
-    zrodloNazwa: 'Ministerstwo Finansów', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'Ministerstwo Finansów', dataWeryfikacji: '2026-12-26', dataWaznosci: '2027-12-31',
   },
   {
     id: 'ulga-robotyzacja', nazwa: 'Ulga na robotyzację',
@@ -160,6 +160,6 @@ export const BIZNES: Benefit[] = [
       odwolanie: 'Odwołanie od decyzji US',
     },
     zrodloUrl: 'https://podatki.gov.pl/ulgi-i-odliczenia/ulga-na-robotyzacje-pit',
-    zrodloNazwa: 'Ministerstwo Finansów', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'Ministerstwo Finansów', dataWeryfikacji: '2026-12-26', dataWaznosci: '2027-12-31',
   },
 ];

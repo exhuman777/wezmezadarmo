@@ -154,7 +154,7 @@ export default function ZusPelPage() {
           <p style={{ fontWeight: 600, color: 'var(--color-text-1)', marginBottom: 6, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Kiedy potrzebne</p>
           <p style={{ marginBottom: 12 }}>Gdy chcesz upoważnić małżonka, dzieci, prawnika lub księgowego do: składania wniosków w ZUS w Twoim imieniu, odbierania korespondencji, korzystania z portalu eZUS.</p>
           <p style={{ fontWeight: 600, color: 'var(--color-text-1)', marginBottom: 6, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Jak złożyć</p>
-          <p>Osobiście w oddziale ZUS (wymagany podpis własnoręcznie), pocztą lub przez <a href="https://www.zus.pl/ezus/logowanie?jezyk=pl" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent)' }}>portal eZUS</a> z profilem zaufanym. Zakres PEL nie obejmuje kontroli ZUS (do tego służy PEL-K).</p>
+          <p>Osobiście w oddziale ZUS (wymagany własnoręczny podpis), pocztą lub przez <a href="https://www.zus.pl/ezus/logowanie?jezyk=pl" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent)' }}>portal eZUS</a> z profilem zaufanym. Zakres PEL nie obejmuje kontroli ZUS (do tego służy PEL-K).</p>
         </div>
 
         {step !== 'done' && (
@@ -195,7 +195,7 @@ function StepMocodawca({ data, update, onNext }: { data: PelData; update: (k: ke
           <Field label="Imię *"><input className={IC} value={data.imie} onChange={e => update('imie', e.target.value)} placeholder="Jan" /></Field>
           <Field label="Nazwisko *"><input className={IC} value={data.nazwisko} onChange={e => update('nazwisko', e.target.value)} placeholder="Kowalski" /></Field>
         </div>
-        <Field label="PESEL *" hint="Przesyłany na serwer wyłącznie do wygenerowania PDF, bez zapisu">
+        <Field label="PESEL *" hint="Zostaje w Twojej przeglądarce, nie wysyłamy go na serwer">
           <input className={IC} value={data.pesel} onChange={e => update('pesel', e.target.value)} placeholder="00000000000" maxLength={11} />
         </Field>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 10 }}>
@@ -254,7 +254,7 @@ function StepPełnomocnik({ data, update, onBack, onNext }: { data: PelData; upd
           <input className={IC} value={data.peselPeln} onChange={e => update('peselPeln', e.target.value)} placeholder="00000000000" maxLength={11} />
         </Field>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr auto auto', gap: 10 }}>
-          <Field label="Ulica"><input className={IC} value={data.ulicaPeln} onChange={e => update('ulicaPeln', e.target.value)} placeholder="Rózana" /></Field>
+          <Field label="Ulica"><input className={IC} value={data.ulicaPeln} onChange={e => update('ulicaPeln', e.target.value)} placeholder="Różana" /></Field>
           <Field label="Nr domu"><input className={IC} style={{ width: 80 }} value={data.nrDomuPeln} onChange={e => update('nrDomuPeln', e.target.value)} placeholder="5" /></Field>
           <Field label="Nr lokalu"><input className={IC} style={{ width: 80 }} value={data.nrLokoluPeln} onChange={e => update('nrLokoluPeln', e.target.value)} placeholder="" /></Field>
         </div>
@@ -281,10 +281,10 @@ function StepZakres({ data, update, onBack, onNext }: { data: PelData; update: (
         <div>
           <label style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--color-text-1)', marginBottom: 8 }}>Udzielam pełnomocnictwa:</label>
           {[
-            { v: 'wszystkie', label: 'Do zalatwienia wszystkich moich spraw w ZUS (pełny zakres)' },
+            { v: 'wszystkie', label: 'Do załatwienia wszystkich moich spraw w ZUS (pełny zakres)' },
             { v: 'pit', label: 'Do otrzymywania deklaracji PIT z ZUS' },
-            { v: 'konkretna', label: 'Do wykonania konkretnej czynności / zalatwienia sprawy' },
-            { v: 'ezus', label: 'Do zalatwiana spraw przez portal eZUS' },
+            { v: 'konkretna', label: 'Do wykonania konkretnej czynności / załatwienia sprawy' },
+            { v: 'ezus', label: 'Do załatwiania spraw przez portal eZUS' },
           ].map(opt => (
             <label key={opt.v} style={{
               display: 'flex', gap: 10, alignItems: 'center', marginBottom: 8,
@@ -300,8 +300,8 @@ function StepZakres({ data, update, onBack, onNext }: { data: PelData; update: (
         </div>
 
         {data.zakres === 'konkretna' && (
-          <Field label="Czego dotyczy pełnomocnictwo" hint='Np. "wypłaty zasiłku macierzyńskiego" lub "złożyćia wniosku o emeryturę ERPO"'>
-            <textarea className={IC} style={{ minHeight: 70, resize: 'none' }} value={data.konkretnaCzynnosc} onChange={e => update('konkretnaCzynnosc', e.target.value)} placeholder="Zlozenia wniosku o zasiłek chorobowy ZAS-53" />
+          <Field label="Czego dotyczy pełnomocnictwo" hint='Np. "wypłaty zasiłku macierzyńskiego" lub "złożenia wniosku o emeryturę EMP"'>
+            <textarea className={IC} style={{ minHeight: 70, resize: 'none' }} value={data.konkretnaCzynnosc} onChange={e => update('konkretnaCzynnosc', e.target.value)} placeholder="Złożenia wniosku o zasiłek chorobowy ZAS-53" />
           </Field>
         )}
 
@@ -337,7 +337,7 @@ function StepZakres({ data, update, onBack, onNext }: { data: PelData; update: (
         </div>
 
         <div style={{ padding: '12px 16px', background: 'var(--color-bg-1)', border: '1px solid var(--color-border)', borderRadius: 2, fontSize: 12, color: 'var(--color-text-3)', lineHeight: 1.6 }}>
-          Pełnomocnictwo wymaga wlasnoreczcznego podpisu mocodawcy. Musi być zlozone osobiście w ZUS lub przeslanego pocztą z podpisem. Mozna też udzielic pełnomocnictwa przez portal eZUS z profilem zaufanym.
+          Pełnomocnictwo wymaga własnoręcznego podpisu mocodawcy. Złóż je osobiście w ZUS albo wyślij podpisane pocztą. Można też udzielić pełnomocnictwa przez portal eZUS z profilem zaufanym.
         </div>
       </div>
       <NavButtons onBack={onBack} onNext={onNext} nextLabel="Podgląd" />
@@ -412,47 +412,47 @@ function StepDone({ onDownload, onCopy, copied, onRestart }: { onDownload: () =>
 function buildOutput(d: PelData): string {
   const ktoLabel = { własne: 'Własnym (ubezpieczony / świadczeniobiorca)', firma: 'Firmy (przedsiębiorca / komornik)', podmiot: 'Innego podmiotu' }[d.ktoUdziela];
   const zakresList = {
-    wszystkie: 'Do zalatwienia wszystkich spraw w ZUS',
+    wszystkie: 'Do załatwienia wszystkich spraw w ZUS',
     pit: 'Do otrzymywania deklaracji PIT z ZUS',
     konkretna: `Do wykonania konkretnej czynności: ${d.konkretnaCzynnosc}`,
-    ezus: `Do zalatwania spraw przez portal eZUS:\n  ${[d.rolEzusUbezpieczony && 'Ubezpieczony', d.rolEzusSwiadzeniobiorca && 'Świadczeniobiorca', d.rolEzusPłatnik && 'Płatnik składek'].filter(Boolean).join(', ')}`,
+    ezus: `Do załatwiania spraw przez portal eZUS:\n  ${[d.rolEzusUbezpieczony && 'Ubezpieczony', d.rolEzusSwiadzeniobiorca && 'Świadczeniobiorca', d.rolEzusPłatnik && 'Płatnik składek'].filter(Boolean).join(', ')}`,
   }[d.zakres];
 
-  return `PELNOMOCNICTWO PEL
-Formularz pełnomocnictwa do zalatwienia spraw w ZUS
+  return `PEŁNOMOCNICTWO PEL
+Formularz pełnomocnictwa do załatwienia spraw w ZUS
 
-Wypelnic WIELKIMI LITERAMI. Pola wyboru zaznaczyc X.
+Wypełnij WIELKIMI LITERAMI. Pola wyboru zaznacz X.
 Pobierz oryginalny formularz: https://www.zus.pl/wzory-formularzy
 
 ========================================
-DANE OSOBY UDZIELAJACEJ PELNOMOCNICTWA
+DANE OSOBY UDZIELAJĄCEJ PEŁNOMOCNICTWA
 
 Imię: ${d.imie.toUpperCase()}
 Nazwisko: ${d.nazwisko.toUpperCase()}
 PESEL: ${d.pesel}
 Ulica: ${d.ulica.toUpperCase()}
-Nr domu: ${d.nrDomu}   Nr lokalu: ${d.nrLokalu || '--'}
+Nr domu: ${d.nrDomu}   Nr lokalu: ${d.nrLokalu || 'brak'}
 Kod pocztowy: ${d.kodPocztowy}
 Miejscowość: ${d.miejscowość.toUpperCase()}
-Telefon: ${d.telefon || '--'}
+Telefon: ${d.telefon || 'nie podano'}
 
 Działając w imieniu: ${ktoLabel}
 ${d.nipFirmy ? `NIP firmy: ${d.nipFirmy}` : ''}
 
 ========================================
-DANE PELNOMOCNIKA
+DANE PEŁNOMOCNIKA
 
 Imię: ${d.imiePeln.toUpperCase()}
 Nazwisko: ${d.nazwiskoPeln.toUpperCase()}
-PESEL: ${d.peselPeln || '--'}
+PESEL: ${d.peselPeln || 'nie podano'}
 Ulica: ${d.ulicaPeln.toUpperCase()}
-Nr domu: ${d.nrDomuPeln}   Nr lokalu: ${d.nrLokoluPeln || '--'}
+Nr domu: ${d.nrDomuPeln}   Nr lokalu: ${d.nrLokoluPeln || 'brak'}
 Kod pocztowy: ${d.kodPocztowyPeln}
 Miejscowość: ${d.miejscowośćPeln.toUpperCase()}
-Telefon: ${d.telefonPeln || '--'}
+Telefon: ${d.telefonPeln || 'nie podano'}
 
 ========================================
-ZAKRES PELNOMOCNICTWA
+ZAKRES PEŁNOMOCNICTWA
 
 ${zakresList}
 
@@ -463,9 +463,9 @@ Do: ${d.dataDo || 'bezterminowo (do odwołania)'}
 ========================================
 
 Data: .........................
-Podpis osoby udzielajacej pełnomocnictwa: .........................
+Podpis osoby udzielającej pełnomocnictwa: .........................
 
-(wymagany wlasnorecczny podpis na oryginalnym formularzu)
+(wymagany własnoręczny podpis na oryginalnym formularzu)
 
 ========================================
 INSTRUKCJA:

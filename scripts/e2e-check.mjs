@@ -48,8 +48,8 @@ console.log(`E2E check against: ${BASE}\n`);
 const pages = [
   '/', '/swiadczenia', '/aktualnosci', '/wnioski', '/automatyzacje',
   '/o-projekcie', '/regulamin', '/polityka-prywatnosci',
-  '/wnioski/zus-zas53', '/wnioski/zus-z15a', '/wnioski/zus-z15b',
-  '/wnioski/zus-erpo', '/wnioski/zus-ersu', '/wnioski/zus-pel', '/wnioski/zus-z3',
+  '/wnioski/zus-zas53', '/wnioski/zus-z15',
+  '/wnioski/zus-emp', '/wnioski/zus-ersu', '/wnioski/zus-pel', '/wnioski/zus-z3',
   '/wnioski/nlnet',
   '/dla-firm', '/dotacje', '/dotacje/regulamin', '/dotacje/polityka-ai',
   '/dotacje/rejestracja', '/dotacje/logowanie',

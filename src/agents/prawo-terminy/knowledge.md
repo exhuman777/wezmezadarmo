@@ -1,4 +1,4 @@
-KALENDARZ URZĘDOWY POLSKI 2026 (z przesunięciami weekendowymi):
+KALENDARZ URZĘDOWY POLSKI 2026 i 2027 (z przesunięciami weekendowymi):
 
 === TERMINY PODATKOWE -- ZALICZKI PIT (JDG, do 20. dnia) ===
 
@@ -14,6 +14,7 @@ Za wrzesień: 20 października 2026
 Za październik: 20 listopada 2026
 Za listopad: 21 GRUDNIA 2026 (20.12 = niedziela -> poniedziałek)
 Za grudzień: 20 stycznia 2027
+2027: za styczeń 22 LUTEGO (20.02 = sobota), za luty 22 MARCA (20.03 = sobota), za marzec 20 kwietnia, za kwiecień 20 maja, za maj 21 CZERWCA (20.06 = niedziela), za czerwiec 20 lipca, za lipiec 20 sierpnia, za sierpień 20 września, za wrzesień 20 października, za październik 22 LISTOPADA (20.11 = sobota), za listopad 20 grudnia, za grudzień 20 stycznia 2028
 
 === TERMINY VAT -- JPK_V7M (miesięczne, do 25. dnia) ===
 
@@ -29,15 +30,21 @@ Za wrzesień: 26 PAŹDZIERNIKA 2026 (25.10 = niedziela -> poniedziałek)
 Za październik: 25 listopada 2026
 Za listopad: 28 GRUDNIA 2026 (25.12 = Boże Narodzenie -> poniedziałek)
 Za grudzień: 25 stycznia 2027
+2027: za styczeń 25 lutego, za luty 25 marca, za marzec 26 KWIETNIA (25.04 = niedziela), za kwiecień 25 maja, za maj 25 czerwca, za czerwiec 26 LIPCA (25.07 = niedziela), za lipiec 25 sierpnia, za sierpień 27 WRZEŚNIA (25.09 = sobota), za wrzesień 25 października, za październik 25 listopada, za listopad 27 GRUDNIA (25.12 = Boże Narodzenie, sobota), za grudzień 25 stycznia 2028
 
 UWAGA: Od 1 lutego 2026 obowiązują nowe struktury JPK_V7M(3) i JPK_V7K(3) dostosowane do KSeF.
+Księga lub ewidencja przychodów w JPK (JPK_PKPIR, JPK_EWP): kto składa JPK_V7M, wysyła ją pierwszy raz za 2026, w terminie zeznania PIT (do 30 kwietnia 2027). Pozostali prowadzą ją elektronicznie od 1 stycznia 2027, a wysyłają od 2028.
 
-=== TERMINY VAT -- JPK_V7K (kwartalne, mali podatnicy) ===
+=== TERMINY VAT, JPK_V7K (deklaracja kwartalna, mali podatnicy; część ewidencyjną wysyłasz co miesiąc do 25. dnia) ===
 
 Q1 2026: 27 KWIETNIA 2026 (25.04 = sobota)
 Q2 2026: 27 LIPCA 2026 (25.07 = sobota)
 Q3 2026: 26 PAŹDZIERNIKA 2026 (25.10 = niedziela)
 Q4 2026: 25 stycznia 2027
+Q1 2027: 26 KWIETNIA 2027 (25.04 = niedziela)
+Q2 2027: 26 LIPCA 2027 (25.07 = niedziela)
+Q3 2027: 25 października 2027
+Q4 2027: 25 stycznia 2028
 
 === TERMINY ZUS (składki miesięczne) ===
 
@@ -45,7 +52,8 @@ Do 5. dnia: jednostki budżetowe i samorządowe zakłady budżetowe
 Do 15. dnia: płatnicy z osobowością prawną (sp. z o.o., S.A., spółdzielnie)
 Do 20. dnia: przedsiębiorcy za siebie, JDG, podmioty bez osobowości prawnej
 
-Jeśli termin przypada na sobotę/niedzielę/święto -- przesunięcie na najbliższy dzień roboczy.
+Jeśli termin przypada na sobotę, niedzielę albo święto, przesuwa się na najbliższy dzień roboczy.
+Przesunięcia w 2027: do 20. dnia: 22.02, 22.03, 21.06, 22.11; do 15. dnia: 17.05, 16.08; do 5. dnia: 7.06, 6.09, 6.12
 
 === TERMINY ROCZNE 2026 ===
 
@@ -63,8 +71,9 @@ Jeśli termin przypada na sobotę/niedzielę/święto -- przesunięcie na najbli
 1 LUTEGO 2026: Obowiązkowe WYSTAWIANIE w KSeF dla firm z obrotem > 200 mln PLN (2024)
 1 LUTEGO 2026: Obowiązkowe ODBIERANIE faktur w KSeF dla WSZYSTKICH podatników VAT
 1 KWIETNIA 2026: Obowiązkowe WYSTAWIANIE w KSeF dla POZOSTAŁYCH przedsiębiorców
-Do końca 2026: Wyjątki dla mikrofirm z obrotem do 10 000 PLN brutto/mies.
-1 STYCZNIA 2027: Pełny obowiązek dla WSZYSTKICH, łącznie z mikrofirmami
+Do końca 2026: wyjątek dla firm, których sprzedaż na fakturach nie przekracza 10 000 PLN brutto miesięcznie (bez faktur dla konsumentów)
+1 STYCZNIA 2027: Pełny obowiązek dla WSZYSTKICH, łącznie z mikrofirmami i fakturami z kas fiskalnych; numer KSeF w przelewach czynnych podatników VAT
+1 STYCZNIA 2028: Kary pieniężne za naruszenie obowiązków KSeF
 
 === TERMINY ŚWIADCZEŃ 2026 ===
 
@@ -73,36 +82,37 @@ Do końca 2026: Wyjątki dla mikrofirm z obrotem do 10 000 PLN brutto/mies.
 - Do 30 KWIETNIA: gwarancja ciągłości wypłat od czerwca
 - Do 30 CZERWCA: ostatni termin na wyrównanie za czerwiec
 - Po 30 czerwca: wypłata od miesiąca złożenia, BEZ wyrównania
+- Okres 2027/2028: według obecnych przepisów wnioski od 1 LUTEGO do 30 CZERWCA 2027. Ustawa o automatycznym przedłużaniu 800+ (bez corocznego wniosku) czeka na podpis Prezydenta (stan: 18.12.2026)
 
 Dobry Start (300+, rok szkolny 2026/2027):
 - Wnioski od 1 LIPCA 2026
 - Do końca SIERPNIA: gwarancja wypłaty do 30 września
-- Ostateczny termin: 30 LISTOPADA 2026
+- Ostateczny termin: 30 LISTOPADA 2026 (minął; wnioski na kolejny rok szkolny od 1 lipca 2027)
 
 Zasiłek rodzinny (nowy okres 2026/2027):
 - Wnioski elektroniczne od 1 LIPCA 2026
 - Wnioski papierowe od 1 SIERPNIA 2026
 - Do końca SIERPNIA: gwarancja ciągłości od listopada
 
-Becikowe: 12 MIESIĘCY od urodzenia (termin zawity!)
+Becikowe: 12 MIESIĘCY od urodzenia (po terminie przepada)
 Kosiniakowe: 3 MIESIĄCE od urodzenia (później bez wyrównania)
-ZAS-53 (zasiłek chorobowy): 6 MIESIĘCY od 1. dnia zwolnienia (termin zawity!)
+Zasiłek chorobowy (ZAS-53): roszczenie przedawnia się po 6 MIESIĄCACH od ostatniego dnia okresu, za który zasiłek przysługuje
 Zasiłek pogrzebowy: 12 MIESIĘCY od daty śmierci
 
-=== TERMINY NABORÓW 2026 ===
+=== TERMINY NABORÓW 2026 i 2027 ===
 
 KFS: nabory w PUP wg harmonogramów powiatowych (luty-kwiecień głównie)
-PARP FENG Ścieżka SMART (wdrożeniowe MŚP): 14.05 -- 11.06.2026
+PARP FENG Ścieżka SMART (wdrożeniowe MŚP): 21.01 - 16.03.2027 (do 16:00), pula 500 mln PLN
 PARP FENG Ścieżka SMART (B+R): 29.10 -- 29.12.2026
-PARP Bon na cyfryzację: trwa, kończy się 3 WRZEŚNIA 2026
+PARP pożyczka na cyfrową i zieloną transformację (2,5 - 15 mln PLN): 2.11.2026 - 31.03.2029
 Czyste Powietrze: nabór CIĄGŁY
-PFRON Aktywny Samorząd Moduł I (A-D): 1.03 -- 31.08.2026
-PFRON Aktywny Samorząd Moduł I (E): 16.02 -- 30.11.2026
-PFRON Aktywny Samorząd Moduł II: do 31.03.2026 (rok 2025/26), do 10.10.2026 (rok 2026/27)
-PFRON Aktywny Samorząd Moduł III (NOWY): 2.04 -- 4.12.2026
-ARiMR Młody Rolnik: 1.06 -- 31.07.2026
-NLnet NGI Zero (13. nabór): do 1 CZERWCA 2026
-EIC Accelerator: cut-off dates: 7.01, 4.03, 6.05, 8.07, 2.09, 4.11.2026
+PFRON Aktywny Samorząd Moduł I (A-D): 1.03 - 31.08.2026 (zakończony)
+PFRON Aktywny Samorząd Moduł I (E): 16.02 - 30.11.2026 (zakończony; terminów na 2027 jeszcze nie ogłoszono)
+PFRON Aktywny Samorząd Moduł II: do 31.03.2026 (rok 2025/26), do 10.10.2026 (rok 2026/27); oba terminy minęły
+PFRON Aktywny Samorząd Moduł III: 2.04 - 15.10.2026 (zakończony, termin skrócono)
+ARiMR Młody Rolnik: 1.06 - 30.07.2026 (zakończony, ostatni nabór w obecnym harmonogramie)
+NLnet: fundusz NGI Zero Commons zamknięty 1.06.2026; inne fundusze NLnet: wnioski do 3 STYCZNIA 2027, godz. 12:00
+EIC Accelerator: terminy pełnych wniosków w 2027: 20.01, 17.03, 1.09, 4.11 (godz. 17:00)
 
 Wakacje składkowe ZUS: wniosek RWS w MIESIĄCU POPRZEDZAJĄCYM wybrany miesiąc
 
@@ -113,7 +123,7 @@ Odwołanie od decyzji ZUS:
 - Gdzie: sąd okręgowy (wydział pracy i ubezpieczeń społecznych) ZA POŚREDNICTWEM ZUS
 - ZUS ma 30 dni na samokontrolę
 - Postępowanie: wolne od opłat
-- ZMIANA od 1.07.2026: sąd będzie mógł uchylać decyzje i zwracać do ponownego rozpatrzenia
+- Od 3.01.2027: gdy ZUS rażąco naruszył procedurę, sąd może uchylić decyzję i przekazać sprawę ZUS do ponownego rozpoznania; nie dotyczy to decyzji, która po raz pierwszy rozstrzyga o prawie do świadczenia
 
 Odwołanie od decyzji administracyjnej:
 - Termin: 14 DNI od doręczenia decyzji
@@ -126,27 +136,27 @@ Czynny żal (podatki):
 - Forma: ePUAP, e-Urząd Skarbowy, list polecony, osobiście
 - Chroni przed karą z KKS ale NIE zwalnia z odsetek
 
-PIT korekta: do 5 LAT od końca roku podatkowego
+PIT korekta: do 5 LAT od końca roku, w którym minął termin płatności podatku; od 1.10.2026 korekta z nadpłatą powyżej 10 000 PLN wymaga pisemnego uzasadnienia
 - PIT za 2025: korekta do 31.12.2031
 - PIT za 2020: korekta do 31.12.2026 (ostatni moment!)
-- Obniżone odsetki (50%): korekta za 2025 do 30.10.2026 + zapłata w 7 dni
+- Obniżone odsetki (50% stawki): korekta w 6 miesięcy od terminu złożenia zeznania + zapłata w 7 dni (za 2025 termin minął 30.10.2026)
 
 Przedawnienie zobowiązań podatkowych: 5 LAT od końca roku, w którym upłynął termin płatności
-- ZMIANA od 1.10.2026 (planowana): likwidacja zawieszania przedawnienia przez wszczęcie postępowania karnego skarbowego
+- Wszczęcie postępowania karnego skarbowego nadal zawiesza przedawnienie (ustawa, która to znosiła, zawetowana 11.06.2026)
 
 === KONSEKWENCJE NIEDOTRZYMANIA TERMINÓW ===
 
 PODATKI:
-- Spóźniony PIT/VAT: odsetki ustawowe (~14,5% w skali roku)
+- Spóźniony PIT/VAT: odsetki za zwłokę (10,5% w skali roku od 5.03.2026)
 - Niezłożenie deklaracji: kara z KKS (od mandatu do grzywny)
 - Czynny żal: jeśli złożysz korektę/deklarację PRZED kontrolą -- unikasz kary
 
 ZUS:
-- Spóźnione składki: odsetki + brak prawa do zasiłków (np. chorobowego)
-- Brak zgłoszenia: kara administracyjna
+- Spóźnione składki: odsetki; ubezpieczenie chorobowe trwa dalej, ale przy długu ponad 1% płacy minimalnej (48,06 PLN w 2026) zasiłek dostaniesz dopiero po spłacie całości, najpóźniej w 6 miesięcy
+- Brak zgłoszenia do ubezpieczeń: grzywna do 46 000 PLN
 
 ŚWIADCZENIA:
-- Termin zawity (becikowe 12 mies., kosiniakowe 3 mies., ZAS-53 6 mies.): PRZEPADA bezpowrotnie
+- Becikowe po 12 miesiącach przepada; kosiniakowe po 3 miesiącach: wypłata od miesiąca złożenia, bez wyrównania; zasiłek chorobowy przedawnia się po 6 miesiącach od końca okresu, za który przysługuje
 - Spóźniony wniosek 800+: wypłata od miesiąca złożenia (bez wyrównania)
 
 ODWOŁANIA:

@@ -4,8 +4,13 @@ import { useState, useMemo, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { getAllBenefits } from '@/engine/benefits';
 import { searchBenefits } from '@/engine/search';
-import { Benefit, BenefitCategory } from '@/engine/types';
+import { Benefit, BenefitCategory, type BenefitRequirements } from '@/engine/types';
 import { CATEGORY_LABELS, CATEGORY_ORDER } from '@/engine/kategorie';
+
+/** „Wiek min. 75 lat” albo „Wiek min. 60 lat (kobieta), 65 lat (mężczyzna)”. */
+function wiekTekst({ wiekK, wiekM }: NonNullable<BenefitRequirements['wiekLubOrzeczenie']>): string {
+  return wiekK === wiekM ? `Wiek min. ${wiekK} lat` : `Wiek min. ${wiekK} lat (kobieta), ${wiekM} lat (mężczyzna)`;
+}
 
 function BenefitRow({ benefit, isExpanded, onToggle }: { benefit: Benefit; isExpanded: boolean; onToggle: () => void }) {
   return (
@@ -27,6 +32,8 @@ function BenefitRow({ benefit, isExpanded, onToggle }: { benefit: Benefit; isExp
       {isExpanded && (
         <div className="sw-szczegoly">
           {benefit.opis && <p>{benefit.opis}</p>}
+
+          {benefit.warunekDodatkowy && <p><strong>Warunek:</strong> {benefit.warunekDodatkowy}</p>}
 
           {benefit.wniosek.terminRealizacji && (
             <p className="sw-mala">Termin: {benefit.wniosek.terminRealizacji}</p>
@@ -62,6 +69,11 @@ function BenefitRow({ benefit, isExpanded, onToggle }: { benefit: Benefit; isExp
               <p className="etykieta">Wymagania</p>
               <div className="sw-wymagania">
                 {benefit.wymagania.wiekMin != null && <span className="req-tag">Wiek min. {benefit.wymagania.wiekMin} lat</span>}
+                {benefit.wymagania.wiekLubOrzeczenie && (
+                  <span className="req-tag">
+                    {wiekTekst(benefit.wymagania.wiekLubOrzeczenie)} albo orzeczenie: stopień {benefit.wymagania.wiekLubOrzeczenie.stopnie.join(' lub ')}
+                  </span>
+                )}
                 {benefit.wymagania.wiekMax != null && <span className="req-tag">Wiek maks. {benefit.wymagania.wiekMax} lat</span>}
                 {benefit.wymagania.dochodMax != null && <span className="req-tag">Dochód maks. {benefit.wymagania.dochodMax} PLN/os.</span>}
                 {benefit.wymagania.dzieci && (

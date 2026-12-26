@@ -39,7 +39,7 @@ export default function RegulaminPage() {
             <P>2.2. Bez podawania danych kontaktowych działają:</P>
             <ul className="list-disc pl-6 space-y-1">
               <li>kalkulator świadczeń (/) i baza świadczeń z wyszukiwarką (/swiadczenia);</li>
-              <li>wnioski ZUS z gotowym PDF (/wnioski);</li>
+              <li>przygotowanie danych do wniosków ZUS (/wnioski);</li>
               <li>wyszukiwarka programów dotacji (/dotacje) i artykuły na blogu (/blog);</li>
               <li>asystent AI (/agent), do 3 pytań dziennie;</li>
               <li>aktualności (/aktualnosci), statystyki (/statystyki), Centrum Obywatela i wyszukiwarka NFZ;</li>

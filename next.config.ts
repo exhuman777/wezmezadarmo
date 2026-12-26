@@ -32,6 +32,10 @@ const nextConfig: NextConfig = {
       // Kombajn JPK zdjęty 10.12.2026 (wersja płatna poza wezmezadarmo): stare adresy na stałe na listę narzędzi
       { source: '/dla-firm/narzedzia/jpk-kr-pd', destination: '/dla-firm/narzedzia', permanent: true },
       { source: '/narzedzia/jpk-kr-pd/:path*', destination: '/dla-firm/narzedzia', permanent: true },
+      // Od 24.10.2026 jeden druk Z-15 zamiast Z-15A i Z-15B; ERPO to przeliczenie emerytury, o emeryturę składa się EMP (zmiana z 26.12.2026)
+      naStrone('/wnioski/zus-z15a', '/wnioski/zus-z15'),
+      naStrone('/wnioski/zus-z15b', '/wnioski/zus-z15'),
+      naStrone('/wnioski/zus-erpo', '/wnioski/zus-emp'),
       // Panel obywatela
       naStrone('/panel/swiadczenia/:path*', '/swiadczenia'),
       naStrone('/panel/dotacje/:path*', '/dotacje'),

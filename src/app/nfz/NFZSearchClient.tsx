@@ -359,7 +359,7 @@ export default function NFZSearchClient() {
             {queueStats && !loading && (
               <div style={statsBarStyle}>
                 <Stat label="Najszybciej" value={`${queueStats.fastest} dni`} color="var(--zielen)" />
-                <Stat label="Średnio" value={`${queueStats.median} dni`} color="var(--color-text-1)" />
+                <Stat label="Mediana" value={`${queueStats.median} dni`} color="var(--color-text-1)" />
                 <Stat label="Najdłużej" value={`${queueStats.slowest} dni`} color="var(--rdza)" />
                 <Stat label="Wyników" value={`${queueStats.total}`} color="var(--tusz)" />
               </div>
@@ -378,7 +378,7 @@ export default function NFZSearchClient() {
                         { id: 'fastest' as const, label: 'Najszybciej' },
                         { id: 'slowest' as const, label: 'Najdłużej' },
                         { id: 'demand' as const, label: 'Najwięcej oczekujących' },
-                        { id: 'name' as const, label: 'A–Z' },
+                        { id: 'name' as const, label: 'A-Z' },
                       ]).map(s => (
                         <button key={s.id} onClick={() => setSortMode(s.id)}
                           style={miniPillStyle(sortMode === s.id)}>{s.label}</button>

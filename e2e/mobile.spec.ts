@@ -4,7 +4,7 @@ import { test, expect, type Page } from '@playwright/test';
 // Bez poziomego przewijania, przyciski i pola co najmniej 44 px, pola 16 px (iOS nie przybliża ekranu),
 // formularz przy sprawdzeniu po NIP (jedyny z e-mailem) da się wypełnić palcem. Bez wysyłki formularza (nic nie idzie do bazy ani na maila).
 const STRONY = ['/', '/dla-firm', '/dla-firm/narzedzia', '/dla-firm/narzedzia/kpir', '/dla-firm/narzedzia/jpk', '/dla-firm/narzedzia/dofinansowania', '/swiadczenia', '/o-projekcie', '/press', '/polityka-prywatnosci',
-  '/wnioski', '/dotacje', '/aktualnosci', '/statystyki', '/centrum-obywatela', '/centrum-obywatela/polska-cyfrowa', '/nfz', '/blog', '/blog/najwieksze-dotacje-dla-firm-2026', '/agent'];
+  '/wnioski', '/wnioski/zus-z15', '/wnioski/zus-zas53', '/wnioski/zus-emp', '/wnioski/zus-pel', '/wnioski/zus-ersu', '/wnioski/zus-z3', '/wnioski/nlnet', '/dotacje', '/aktualnosci', '/statystyki', '/centrum-obywatela', '/centrum-obywatela/polska-cyfrowa', '/nfz', '/blog', '/blog/najwieksze-dotacje-dla-firm-2026', '/agent'];
 const EKRANY = [
   { nazwa: '375', viewport: { width: 375, height: 667 } },
   { nazwa: '390', viewport: { width: 390, height: 844 } },

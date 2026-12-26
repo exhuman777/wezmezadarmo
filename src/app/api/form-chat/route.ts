@@ -23,62 +23,58 @@ export async function OPTIONS() {
  */
 const FORM_KNOWLEDGE: Record<string, string> = {
   'zus-zas53': `Formularz ZAS-53: Wniosek o wypłatę zasiłku chorobowego.
-Komu przysługuje: osobie ubezpieczonej chorobowo (pracownik, zleceniobiorca, przedsiębiorca) która stała się niezdolna do pracy z powodu choroby.
-Podstawowe dokumenty: zaświadczenie lekarskie e-ZLA (wystawione elektronicznie przez lekarza), PESEL, dane pracodawcy (NIP, REGON).
-Termin złożenia: do 6 miesięcy od pierwszego dnia zwolnienia. Po upływie zasiłek przepada.
-Wysokość zasiłku: zazwyczaj 80% podstawy wymiaru (średnie wynagrodzenie z 12 miesięcy). 100% jeśli niezdolność z powodu wypadku przy pracy, choroby zawodowej, w czasie ciąży lub hospitalizacji powyżej 14 dni.
-PESEL płatnika: jeśli pracodawca to osoba fizyczna, w polu NIP płatnika wpisz jej PESEL.
+Kto składa ZAS-53: osoba prowadząca działalność, osoba z nią współpracująca, duchowny, marynarz oraz osoba chora po ustaniu ubezpieczenia. Pracownik w czasie zatrudnienia nie składa ZAS-53: pracodawca przekazuje do ZUS druk Z-3, a za zleceniobiorcę płatnik składa Z-3a.
+Podstawowe dokumenty: zaświadczenie lekarskie e-ZLA (wystawione elektronicznie przez lekarza), PESEL, dane płatnika składek (NIP, REGON).
+Termin złożenia: do 6 miesięcy od ostatniego dnia okresu, za który przysługuje zasiłek. Potem roszczenie się przedawnia.
+Wysokość zasiłku: zazwyczaj 80% podstawy wymiaru (średni przychód z 12 miesięcy po odjęciu składek społecznych). 100% przy wypadku przy pracy, wypadku w drodze do pracy lub z pracy, chorobie zawodowej, w ciąży i dla dawców komórek, tkanek i narządów. Pobyt w szpitalu nie zmienia stawki.
+Okres zasiłku: do 182 dni, do 270 dni przy gruźlicy lub w ciąży. Po ustaniu ubezpieczenia zwykle do 91 dni.
+Identyfikator płatnika: NIP, a jeśli płatnik go nie ma, REGON, a jeśli nie ma także REGON, PESEL.
 Numer konta: można podać, jeśli chcesz otrzymać wypłatę bezpośrednio na konto (opcjonalne).
-Gdzie złożyć: do pracodawcy (jeśli ma co najmniej 20 ubezpieczonych) lub bezpośrednio do ZUS.`,
+Gdzie złożyć: w ZUS, na papierze albo przez eZUS.`,
 
-  'zus-z15a': `Formularz Z-15A: Wniosek o zasiłek opiekuńczy na dziecko.
-Komu przysługuje: rodzicowi lub opiekunowi prawnemu opiekującemu się chorym dzieckiem do 14 lat (lub niepełnosprawnym do 18 lat) albo dzieckiem do 8 lat jeśli zamknięto placówkę opiekuńczą.
-Warunek: konieczne zaświadczenie lekarskie e-ZLA wystawione na dziecko. Dziecko musi być chore lub placówka zamknięta.
-Limit dni: 60 dni w roku kalendarzowym (wspólny limit dla obojga rodziców na dzieci do 8 lat i chore dzieci do 14 lat). 14 dni na dzieci niepełnosprawne.
+  'zus-z15': `Formularz Z-15: Wniosek o zasiłek opiekuńczy. Obowiązuje od 24 października 2026 r. i zastąpił dwa druki: Z-15a (dziecko) i Z-15b (inny członek rodziny).
+Komu przysługuje na dziecko: osobie ubezpieczonej chorobowo, która opiekuje się chorym dzieckiem do 14 lat (lub niepełnosprawnym do 18 lat) albo zdrowym dzieckiem do 8 lat, jeśli nagle zamknięto żłobek, klub dziecięcy, przedszkole lub szkołę, zachorowała niania z umową uaktywniającą albo dzienny opiekun, albo rodzic, który stale opiekuje się dzieckiem, rodzi, choruje lub jest w szpitalu.
+Komu przysługuje na innego członka rodziny: na chorego małżonka, rodziców, rodzica dziecka, ojczyma, macochę, teściów, dziadków, wnuki, rodzeństwo i dzieci powyżej 14 lat. Warunek: wspólne gospodarstwo domowe w czasie opieki.
+Dokumenty: przy chorobie e-ZLA od lekarza. Przy zamknięciu placówki wystarczy własne oświadczenie, e-ZLA nie jest potrzebne.
+Limit dni w roku kalendarzowym: 60 dni na zdrowe dzieci do 8 lat i chore do 14 lat, 30 dni na chore dziecko niepełnosprawne od 14 do 18 lat, 14 dni na inne chore dziecko powyżej 14 lat i na dorosłego członka rodziny. Razem najwyżej 60 dni, wspólnie dla wszystkich uprawnionych i wszystkich osób pod opieką.
 Wysokość zasiłku: 80% podstawy wymiaru.
-Drugi rodzic: jeśli drugi rodzic także pracuje, w oświadczeniu należy podać jego dane i potwierdzić że nie skorzystał z zasiłku.
-Płatnik składek: pracodawca lub ZUS (jeśli samozatrudniony).
-Termin: wnioskuj jak najszybciej po zakończeniu opieki.`,
-
-  'zus-z15b': `Formularz Z-15B: Wniosek o zasiłek opiekuńczy na członka rodziny.
-Komu przysługuje: osobie ubezpieczonej sprawującej opiekę nad chorym dorosłym członkiem rodziny (małżonek, rodzice, teściowie, dziadkowie, wnuki, rodzeństwo, rodzice/dzieci adopcyjni, ojczym/macocha).
-Warunek: chory musi mieszkać we wspólnym gospodarstwie domowym z wnioskodawca w czasie sprawowania opieki. Konieczne zaświadczenie lekarskie e-ZLA.
-Limit dni: 14 dni w roku kalendarzowym (wspólny limit z Z-15a).
-Wysokość zasiłku: 80% podstawy wymiaru.
-Relacja pokrewieństwa: należy podać dokładną relację do chorego (np. małżonek, rodzic, teść).
-Termin: wnioskuj jak najszybciej po zakończeniu opieki.`,
+Druk nie pyta już, czy drugi rodzic pracuje i czy wnioskodawca pracuje zmianowo. Zamiast tego oświadczasz, czy jest domownik, który może zapewnić opiekę.
+Kto wypłaca i gdzie złożyć: pracodawca, który zgłasza do ubezpieczenia chorobowego powyżej 20 osób (wniosek do niego), a w pozostałych przypadkach ZUS (wniosek do ZUS na papierze albo przez eZUS). Wniosek złożony u pracodawcy, który nie wypłaca zasiłku, trafia do ZUS w ciągu 7 dni.
+Termin: roszczenie przedawnia się po 6 miesiącach od ostatniego dnia okresu, za który przysługuje zasiłek.
+Na tej stronie: kreator zbiera dane i robi kartę PDF do przepisania na druk Z-15 albo do wniosku w eZUS.`,
 
   'zus-pel': `Formularz PEL: Pełnomocnictwo ogólne do spraw ZUS.
 Do czego służy: upoważnienie innej osoby do reprezentowania Cię w sprawach ZUS (np. mąż, żona, księgowa, adwokat).
 Kto udziela: osoba fizyczna we własnym imieniu lub reprezentant firmy.
-Zakres pełnomocnictwa: wszystkie sprawy w ZUS, tylko PIT-y, lub konkretna czynność.
-Pełnomocnik: musi mieć pełna zdolność do czynności prawnych. Może być dowolna osoba, nie musi być prawnikiem.
+Zakres pełnomocnictwa: wszystkie sprawy w ZUS, tylko PIT-y, konkretna czynność albo sprawy przez eZUS. PEL nie obejmuje kontroli: do niej służy druk PEL-K.
+Pełnomocnik: musi mieć pełną zdolność do czynności prawnych. Może być dowolna osoba, nie musi być prawnikiem.
 Gdzie złożyć: w dowolnej jednostce ZUS. Można też przez eZUS z profilem zaufanym.
-Odwołanie: pełnomocnictwo można odwołać w dowolnym czasie składając oświadczenie w ZUS.
-Podpis: formularz musi być podpisany własnoręczne przez mocodawcę.`,
+Odwołanie: pełnomocnictwo można odwołać w dowolnym czasie, służy do tego druk PEL-O.
+Podpis: formularz musi być podpisany własnoręcznie przez mocodawcę.`,
 
-  'zus-erpo': `Formularz ERPO: Wniosek o emeryturę.
+  'zus-emp': `Formularz EMP: Wniosek o emeryturę. Druk ERPO służy do czegoś innego: do ponownego obliczenia już przyznanej emerytury lub renty.
 Wiek emerytalny: mężczyźni 65 lat, kobiety 60 lat.
-Gdzie złożyć: do ZUS przez eZUS, poczta lub osobiście.
-Termin: wnioskuj najwcześniej 30 dni przed planowanym przejściem na emeryturę.
-Podstawowe dokumenty: dowód osobisty/paszport, świadectwa pracy, książeczka ubezpieczeniowa.
-Emerytura kapitalowa: dla urodzonych po 31.12.1948, część z ZUS, część z OFE lub ZUS.
-Staż pracy: nie ma minimalnego stażu, wystarczy osiągnięcie wieku emerytalnego.`,
+Gdzie złożyć: do ZUS przez eZUS, pocztą lub osobiście w dowolnej placówce.
+Kiedy złożyć: najwcześniej 30 dni przed osiągnięciem wieku lub planowanym przejściem na emeryturę. Emerytura przysługuje od miesiąca złożenia wniosku, nie wstecz. Umowę o pracę trzeba rozwiązać, zanim ZUS zacznie wypłacać świadczenie.
+Podstawowe dokumenty: dowód osobisty/paszport, druk ERP-6 z okresami pracy i ubezpieczenia, a za lata sprzed 1999 r. świadectwa pracy, zaświadczenia o zarobkach ERP-7 (dawniej Rp-7) lub legitymacja ubezpieczeniowa z wpisami.
+OFE: przez 10 lat przed wiekiem emerytalnym środki z OFE przechodzą do ZUS, który wypłaca jedną, dożywotnią emeryturę.
+Emerytury częściowej ZUS nie przyznaje od 1 października 2017 r. Emerytura pomostowa ma osobny wniosek EPOM.
+Staż pracy: nie ma minimalnego stażu, wystarczy wiek i choćby jeden dzień ubezpieczenia. Staż 20 lat (kobieta) lub 25 lat (mężczyzna) daje gwarancję najniższej emerytury: 1978,49 zł brutto od marca 2026 r.`,
 
   'zus-ersu': `Formularz ERU/ERSU: Wniosek Mama 4+ (lub Tata 4+).
-Świadczenie Mama 4+: przysługuje matce (lub ojcu w szczególnych przypadkach) która urodziła i wychowała co najmniej 4 dzieci.
-Wysokość: równa najniższej emeryturze (w 2026 r. ok. 1900 PLN brutto).
+Świadczenie Mama 4+: przysługuje matce, która urodziła i wychowała albo wychowała co najmniej 4 dzieci (w szczególnych przypadkach ojcu, który je wychował).
+Wysokość: kwota najniższej emerytury, od 1 marca 2026 r. 1978,49 zł brutto. Kto ma niższą emeryturę lub rentę, dostaje dopełnienie do tej kwoty.
 Warunki: osiągnięcie wieku emerytalnego (60 lat kobieta, 65 lat mężczyzna), brak własnych środków utrzymania lub emerytura/renta niższa niż minimum.
-Tata 4+: ojciec może ubiegać się jeżeli matka zmarła, porzuciła dzieci lub trwale zaprzestała ich wychowywania.
-Gdzie złożyć: do ZUS przez eZUS, poczta lub osobiście.
+Tata 4+: ojciec może ubiegać się jeżeli matka zmarła, porzuciła dzieci lub długotrwale zaprzestała ich wychowywania.
+Gdzie złożyć: do ZUS przez eZUS, pocztą lub osobiście.
 ERU to formularz oświadczenia o sytuacji rodzinnej składany razem z wnioskiem ERSU.`,
 
   'zus-z3': `Formularz Z-3: Zaświadczenie płatnika składek.
 Do czego służy: pracodawca (płatnik składek) wystawia to zaświadczenie na potrzeby ZUS gdy pracownik ubiega się o zasiłek chorobowy.
-Kto wystawia: pracodawca (płatnik składek), NIE pracownik.
+Kto wystawia i składa w ZUS: pracodawca (płatnik składek), NIE pracownik. W czasie zatrudnienia Z-3 jest wnioskiem o zasiłek pracownika.
 Co zawiera: dane pracodawcy, wynagrodzenie pracownika z ostatnich 12 miesięcy, informacje o ubezpieczeniu.
-Kiedy potrzebne: gdy pracownik jest ubezpieczony u pracodawcy a zasiłek wypłaca ZUS (pracodawca ma mniej niż 20 ubezpieczonych).
-Termin: pracodawca musi wystawić niezwłocznie po otrzymaniu wniosku od pracownika.`,
+Kiedy potrzebne: gdy pracownik jest ubezpieczony u pracodawcy a zasiłek wypłaca ZUS (pracodawca zgłasza do ubezpieczenia chorobowego do 20 osób).
+Termin: gdy zasiłek wypłaca ZUS, pracodawca przekazuje dokumenty do ZUS najpóźniej w ciągu 7 dni od ich otrzymania.`,
 };
 
 interface ChatMessage {

@@ -5,7 +5,7 @@ import { getAllBenefits } from './benefits';
  * Świadczenia na trudne chwile: po śmierci bliskiej osoby, przy ciężkiej chorobie dziecka i przy utracie pracy.
  * Zawsze na końcu listy i nigdy w sumie, żeby wynik się od nich nie zaczynał.
  */
-export const NA_KONIEC = new Set(['zasilek-pogrzebowy', 'renta-rodzinna', 'renta-wdowia', 'za-zyciem', 'odprawa-pracownicza']);
+export const NA_KONIEC = new Set(['zasilek-pogrzebowy', 'renta-rodzinna', 'renta-wdowia', 'dodatek-sieroty-zupelnej', 'za-zyciem', 'odprawa-pracownicza']);
 
 /** Ile dzieci spełnia warunek wieku świadczenia. Bez warunku wieku liczy się liczba dzieci. */
 function pasujaceDzieci(req: NonNullable<BenefitRequirements['dzieci']>, profile: UserProfile): number {
@@ -21,6 +21,10 @@ function miesiaceFirmy(profile: UserProfile, dzis: Date): number | null {
   if (Number.isNaN(od.getTime())) return null;
   const miesiace = (dzis.getFullYear() - od.getFullYear()) * 12 + dzis.getMonth() - od.getMonth();
   return dzis.getDate() < od.getDate() ? miesiace - 1 : miesiace;
+}
+
+function wiekLubOrzeczenie(req: NonNullable<BenefitRequirements['wiekLubOrzeczenie']>, profile: UserProfile): boolean {
+  return profile.wiek >= (profile.plec === 'M' ? req.wiekM : req.wiekK) || req.stopnie.includes(profile.niepelnosprawnosc);
 }
 
 const ciazaLubNiemowle = (profile: UserProfile) => Boolean(profile.ciaza) || profile.wiekDzieci.some(w => w < 1);
@@ -63,6 +67,10 @@ function checkRequirements(benefit: Benefit, profile: UserProfile, dzis: Date): 
   if (req.niepelnosprawnosc && req.niepelnosprawnosc.length > 0) {
     if (req.niepelnosprawnosc.includes(profile.niepelnosprawnosc)) matched.push(`Niepełnosprawność: ${profile.niepelnosprawnosc}`);
     else failed.push(`Wymagana niepełnosprawność: ${req.niepelnosprawnosc.join('/')}`);
+  }
+  if (req.wiekLubOrzeczenie) {
+    if (wiekLubOrzeczenie(req.wiekLubOrzeczenie, profile)) matched.push('Wiek albo orzeczenie o niepełnosprawności: tak');
+    else failed.push('Wymagany wiek albo orzeczenie o niepełnosprawności');
   }
   if (req.wlasnosc && req.wlasnosc.length > 0) {
     if (req.wlasnosc.includes(profile.wlasnosc)) matched.push(`Własność: ${profile.wlasnosc}`);
@@ -140,6 +148,7 @@ export function matchBenefits(profile: UserProfile, dzis: Date = new Date()): Ma
       const m = miesiaceFirmy(profile, dzis);
       if (m !== null && (m < (req.miesiaceDzialalnosci.min ?? 0) || m > (req.miesiaceDzialalnosci.max ?? Infinity))) continue;
     }
+    if (req.wiekLubOrzeczenie && !wiekLubOrzeczenie(req.wiekLubOrzeczenie, profile)) continue;
     if (req.rolnik && !profile.rolnik) continue;
     if (req.emeryt && !profile.emeryt) continue;
     if (req.student && !profile.student) continue;

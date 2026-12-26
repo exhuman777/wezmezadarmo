@@ -73,19 +73,17 @@ function mapImgwWarning(w: ImgwWarning): RcbWarning {
 }
 
 async function fetchImgwWarnings(url: string): Promise<RcbWarning[]> {
-  try {
-    const res = await fetch(url, {
+  const res = await fetch(url, {
     signal: AbortSignal.timeout(10_000),
-      headers: { Accept: 'application/json' },
-      next: { revalidate: 900 },
-    });
-    if (!res.ok) return []; // 404 = brak aktywnych ostrzeżeń
-    const data: unknown = await res.json();
-    if (!Array.isArray(data)) return []; // {status:false} = brak ostrzeżeń
-    return (data as ImgwWarning[]).map(mapImgwWarning);
-  } catch {
-    return [];
-  }
+    headers: { Accept: 'application/json' },
+    next: { revalidate: 900 },
+  });
+  if (res.status === 404) return []; // 404 = brak aktywnych ostrzeżeń
+  // Awaria IMGW to błąd, nie „brak ostrzeżeń”: strona ma pokazać, że nie wiemy.
+  if (!res.ok) throw new Error(`IMGW error: ${res.status}`);
+  const data: unknown = await res.json();
+  if (!Array.isArray(data)) return []; // {status:false} = brak ostrzeżeń
+  return (data as ImgwWarning[]).map(mapImgwWarning);
 }
 
 export async function fetchWarnings(): Promise<RcbWarning[]> {

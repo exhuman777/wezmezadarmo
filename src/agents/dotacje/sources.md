@@ -3,7 +3,7 @@
 - ncbr.gov.pl
 - bgk.pl
 - arimr.gov.pl
-- pfron.org.pl
+- pfron.gov.pl
 - praca.gov.pl
 - biznes.gov.pl
 - nlnet.nl

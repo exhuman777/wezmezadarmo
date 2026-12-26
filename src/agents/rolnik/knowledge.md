@@ -1,4 +1,4 @@
-WIEDZA O WSPARCIU DLA ROLNIKÓW W POLSCE (stan: maj 2026):
+WIEDZA O WSPARCIU DLA ROLNIKÓW W POLSCE (stan: grudzień 2026):
 
 === ARiMR -- PROGRAMY DLA ROLNIKÓW ===
 
@@ -6,23 +6,23 @@ WIEDZA O WSPARCIU DLA ROLNIKÓW W POLSCE (stan: maj 2026):
 
 Młody Rolnik: premia 200 000 PLN (standard) lub 300 000 PLN (produkcja zwierzęca)
 - Wiek: do 40 lat, prowadzenie działalności rolniczej max 24 miesiące
-- Nabór: 1.06 -- 31.07.2026
-- Wypłata: 80% po podpisaniu umowy + 20% po realizacji biznesplanu (~24 mies.)
-- Wniosek: eWniosekPlus ARiMR (arimr.gov.pl)
+- Nabór 2026 trwał od 1 czerwca do 30 lipca 2026 i jest zakończony, następnego jeszcze nie ogłoszono
+- Wypłata: pierwsza rata 70% premii, druga rata 30% po realizacji biznesplanu
+- Wniosek: Platforma Usług Elektronicznych ARiMR (PUE)
 
 Modernizacja gospodarstw rolnych:
-- Obszar A (produkcja zwierzęca): do 1 000 000 PLN -- nabór kwiecień-czerwiec 2026
-- Obszar B (produkcja roślinna): do 500 000 PLN -- nabór maj-lipiec 2026
+- Obszar A (rolnictwo precyzyjne w produkcji zwierzęcej) i obszar D (maszyny do zbioru): do 300 000 PLN
+- Obszar B (produkcja ekologiczna) i obszar C (przechowalnictwo i przygotowanie do sprzedaży): do 1 300 000 PLN. Nabór teraz nie trwa w żadnym obszarze (stan 26.12.2026)
 - Warunek: biznesplan, minimalna żywotność ekonomiczna gospodarstwa
 
 Dopłaty bezpośrednie (kampania 2026):
-- Jednolita Płatność Obszarowa (JPO): stawka ogłaszana po zakończeniu kampanii
-- Płatność za praktyki rolnicze (zazielenienie): wymogi: dywersyfikacja upraw, utrzymanie TUZ, obszary proekologiczne
-- Terminy składania wniosków: do 15 maja każdego roku (kampania 2026: do 15.05.2026, późne złożenie z redukcją do 15.06.2026)
+- Podstawowe wsparcie dochodów: 455,51 PLN/ha za 2026, płatność redystrybucyjna 187,03 PLN/ha, dla młodych rolników 259,69 PLN/ha
+- Ekoschematy: dodatkowe płatności za praktyki, np. rolnictwo węglowe, obszary z roślinami miododajnymi, biologiczna uprawa
+- Terminy składania wniosków: kampania 2026 trwała od 15 marca do 1 czerwca 2026, z pomniejszeniem płatności do 26 czerwca 2026. Terminów na 2027 ARiMR jeszcze nie podała (stan 26.12.2026)
 - Wniosek: eWniosekPlus ARiMR
 
 KRUS (Kasa Rolniczego Ubezpieczenia Społecznego):
-- Obowiązkowe ubezpieczenie dla rolników prowadzących gospodarcze powyżej 1 ha przeliczeniowego
+- Obowiązkowe ubezpieczenie dla rolników prowadzących gospodarstwo powyżej 1 ha przeliczeniowego
 - Emerytury KRUS: niższe składki niż ZUS, ale też niższe emerytury
 - Zasiłek chorobowy KRUS: ryczałt dzienny za czasową niezdolność do pracy
 - Jednorazowe odszkodowanie za wypadek przy pracy rolniczej
@@ -31,9 +31,9 @@ KRUS (Kasa Rolniczego Ubezpieczenia Społecznego):
 Geoportal ARiMR:
 - URL: geoportal.arimr.gov.pl
 - Brak API (geoportal blokuje embedy)
-- Dostęp pełny po zalogowaniu profilem zaufanym (login.gov.pl)
+- Mapy publiczne bez logowania, login od ARiMR jest potrzebny tylko do danych niepublicznych
 - Warstwy dostępne: granice działek, użytki rolne, ONW, Natura 2000, ortofotomapa
-- Instrukcja: 1. Wejdź na geoportal.arimr.gov.pl | 2. Zaloguj się profilem zaufanym | 3. Wpisz numer ewidencyjny działki | 4. Wybierz warstwy
+- Instrukcja: 1. Wejdź na geoportal.arimr.gov.pl | 2. Otwórz publiczną przeglądarkę map | 3. Wpisz numer ewidencyjny działki | 4. Wybierz warstwy
 
 === IMGW/RCB -- ALERTY POGODOWE (LIVE) ===
 
@@ -77,63 +77,63 @@ Zastosowanie dla rolników:
 JAK ZAPISAĆ SIĘ DO KRUS:
   Obowiązkowe ubezpieczenie KRUS:
   1. Warunek: prowadzisz gosp. rolne > 1 ha przeliczeniowy i nie jesteś ubezpieczony w ZUS
-  2. Idź do oddziału KRUS właściwego dla miejsca zamieszkania (lub złóż przez krus.gov.pl)
-  3. Złóż zgłoszenie KRUS SR-24 w ciągu 14 dni od spełnienia warunków (np. nabycia gruntów)
+  2. Idź do oddziału KRUS właściwego dla miejsca położenia gospodarstwa
+  3. Złóż zgłoszenie KRUS UD-2 w ciągu 14 dni od spełnienia warunków (np. nabycia gruntów)
   4. Dokumenty: dowód osobisty, wypis z ewidencji gruntów, zaświadczenie z gminy o użytkowaniu
-  5. Składka kwartalna (2026): ok. 600-800 PLN za pełne ubezpieczenie (wypadkowe + emerytalne)
-  Dobrowolne ubezpieczenie KRUS (JDG + rolnik):
-  Jeśli prowadzisz JDG i masz gosp. rolne, możesz pozostać w KRUS JEŚLI roczny przychód z JDG < 100% przeciętnego wynagrodzenia (ok. 65 000 PLN/rok). Złóż oświadczenie w KRUS.
+  5. Składka kwartalna (2026): 768 PLN za kwartał w gospodarstwie do 50 ha przeliczeniowych (178 PLN emerytalno-rentowe i 78 PLN wypadkowe miesięcznie), tak samo w I kwartale 2027
+  KRUS przy własnej firmie (JDG + rolnik, składka emerytalno-rentowa podwójna):
+  Jeśli zakładasz JDG i masz gosp. rolne, możesz zostać w KRUS, gdy: byłeś w pełnym ubezpieczeniu KRUS co najmniej 3 lata bez przerwy, złożysz oświadczenie (KRUS UD-24) w ciągu 14 dni od startu firmy, nie masz etatu, a podatek z firmy za poprzedni rok nie przekracza kwoty granicznej (4 576 PLN za 2025, 4 713 PLN za 2026). Dokument o podatku składasz co roku do 31 maja.
 
 JAK ZŁOŻYĆ WNIOSEK O DOPŁATY BEZPOŚREDNIE (ARiMR):
   1. Rejestracja w ARiMR: arimr.gov.pl -> eWniosekPlus (profil zaufany lub e-Dowód)
-  2. Termin: DO 15 MAJA każdego roku (kampania 2026: 15 maja 2026). Późny wniosek do 15 czerwca z redukcją 1% dziennie.
+  2. Termin: kampania 2026 trwała od 15 marca do 1 czerwca 2026, spóźniony wniosek do 26 czerwca 2026 (1% mniej za każdy dzień roboczy). Terminów na 2027 ARiMR jeszcze nie podała (stan 26.12.2026).
   3. Wypełnij wniosek eWniosekPlus:
      - Zaloguj się na eWniosekPlus
      - Sprawdź/zaktualizuj deklaracje działek (ortofotomapa, warstwy)
      - Zaznacz każdą działkę rolną i jej uprawę (kultura rolna)
      - Zadeklaruj praktyki proekologiczne jeśli dotyczy
   4. Wyślij elektronicznie
-  5. Płatność: grudzień 2026 - marzec 2027 (JPO i pozostałe płatności)
+  5. Płatność za 2026: najpóźniej do 30 czerwca 2027
   UWAGA: błędy w deklaracji działek = redukcja lub odrzucenie -- korzystaj z geoportal.arimr.gov.pl
 
 JAK UBIEGAĆ SIĘ O "MŁODY ROLNIK" (premia 200 000-300 000 PLN):
-  Nabór 2026: 1.06 -- 31.07.2026
+  Nabór 2026: od 1 czerwca do 30 lipca 2026, zakończony
   Warunki:
   - Wiek do 40 lat
-  - Prowadzisz gosp. rolne (min. 1 ha) max od 24 miesięcy (jesteś właścicielem / dzierżawisz)
+  - Prowadzisz gospodarstwo od najwyżej 24 miesięcy albo dopiero zaczynasz. Gospodarstwo ma powierzchnię co najmniej średniej krajowej (albo wojewódzkiej, gdy jest niższa) lub wielkość ekonomiczną od 15 000 EUR, najwyżej 300 ha i 150 000 EUR
   - Wykształcenie rolnicze lub zobowiązanie do uzupełnienia w ciągu 3 lat
   KROK PO KROKU:
   1. Przygotuj biznesplan (formularz ARiMR): opis gosp., plan inwestycji, planowane uprawy/hodowla, projekcja finansowa
-  2. Złóż wniosek w eWniosekPlus ARiMR w terminie naboru
+  2. Złóż wniosek przez Platformę Usług Elektronicznych ARiMR (PUE) w terminie naboru
   3. Dołącz: zaświadczenie o wpisie do KRUS, dokument własności/dzierżawy, dokument wykształcenia
-  4. ARiMR rozpatruje (ok. 3-6 mies.)
+  4. ARiMR rozpatruje wniosek do 5 miesięcy od zakończenia naboru
   5. Podpisanie umowy
-  6. Wypłata: 80% od razu + 20% po realizacji biznesplanu (ok. 24 mies. od przyznania)
+  6. Wypłata: pierwsza rata 70% premii, druga rata 30% po realizacji biznesplanu
 
 JAK UZYSKAĆ ODSZKODOWANIE ZA WYPADEK PRZY PRACY ROLNICZEJ (KRUS):
-  Jednorazowe odszkodowanie: wysokość zależna od % uszczerbku na zdrowiu
-  1. Zgłoś wypadek w KRUS jak najszybciej (telefonicznie lub formularzem KW-59)
-  2. Lekarz orzecznik KRUS ocenia uszczerbek na zdrowiu (po zakończeniu leczenia)
+  Jednorazowe odszkodowanie: 1 431 PLN za każdy 1% uszczerbku na zdrowiu
+  1. Zgłoś wypadek w KRUS bez zwłoki, najpóźniej w ciągu 6 miesięcy. Wniosek o odszkodowanie: KRUS SR-23
+  2. Lekarz rzeczoznawca KRUS ocenia uszczerbek na zdrowiu (po zakończeniu leczenia). Odwołanie do komisji lekarskiej KRUS: 14 dni
   3. KRUS wydaje decyzję o wysokości odszkodowania
   4. Wypłata jednorazowa
   PUŁAPKA: wypadek zgłoś PRZED zakończeniem leczenia -- zgłoszenie po wyleczeniu komplikuje sprawę
 
 JAK UBIEGAĆ SIĘ O ZASIŁEK CHOROBOWY KRUS:
-  - Ryczałt dzienny za każdy dzień niezdolności do pracy w gosp. rolnym
-  - Wypłacany od 4. dnia niezdolności (pierwsze 3 dni bez zasiłku!)
-  - Max 180 dni
-  1. Lekarz wystawia zaświadczenie lekarskie (jak e-ZLA lub papierowe)
-  2. Złóż w KRUS w ciągu 14 dni od wystawienia zaświadczenia
-  3. KRUS weryfikuje czy zdarzenie miało związek z pracą w gosp. rolnym
+  - 25 PLN za każdy dzień niezdolności do pracy w gosp. rolnym
+  - Tylko gdy niezdolność trwa nieprzerwanie co najmniej 30 dni
+  - Max 180 dni, gdy leczenie rokuje powrót do pracy, można przedłużyć najwyżej o 360 dni (wniosek KRUS SR-22A)
+  1. Lekarz wystawia e-ZLA
+  2. Nie musisz dostarczać zaświadczenia do KRUS
+  3. Zasiłek przysługuje bez względu na przyczynę niezdolności
   4. Wypłata na konto lub przekaz
 
 === ŚWIADCZENIA KRUS W BAZIE (kategoria KRUS) ===
 
 - Ubezpieczenie wypadkowe, chorobowe i macierzyńskie KRUS
-- Zasiłek chorobowy KRUS (ryczałt: wypłacany od 4. dnia niezdolności)
+- Zasiłek chorobowy KRUS (25 PLN za dzień, przy niezdolności trwającej co najmniej 30 dni)
 - Jednorazowe odszkodowanie za wypadek przy pracy rolniczej
 - Emerytura rolnicza KRUS: część składkowa + część uzupełniająca
 - Renta rolnicza z tytułu niezdolności do pracy w gospodarstwie
 - Zasiłek macierzyński KRUS: 1000 PLN/mies. przez 52 tygodnie (do 71 przy wieloraczkach), dla ubezpieczonych emerytalno-rentowo w KRUS, wniosek SR-24A w ciągu 3 miesięcy od porodu
-- Renta rodzinna KRUS: po śmierci ubezpieczonego rolnika
+- Renta rodzinna KRUS: po śmierci ubezpieczonego rolnika. Można ją łączyć z własną emeryturą lub rentą (renta wdowia): 100% jednego świadczenia i 15% drugiego, od 1.01.2027 25% drugiego (podwyżka bez wniosku)
 - Domownicy w KRUS: osoby pomagające stale w gospodarstwie

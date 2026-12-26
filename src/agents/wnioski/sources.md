@@ -1,7 +1,7 @@
 - zus.pl/wzory-formularzy
 - zus.pl/ezus
 - gov.pl/web/rodzina
-- pfron.org.pl
+- pfron.gov.pl
 - empatia.mpips.gov.pl
 - praca.gov.pl
 - sod.pfron.org.pl

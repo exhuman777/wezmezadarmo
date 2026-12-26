@@ -2,8 +2,8 @@
 - zus.pl
 - nfz.gov.pl
 - podatki.gov.pl
-- pfron.org.pl
-- krus.gov.pl
+- pfron.gov.pl
+- gov.pl/web/krus
 - praca.gov.pl
 - biznes.gov.pl
 - czystepowietrze.gov.pl

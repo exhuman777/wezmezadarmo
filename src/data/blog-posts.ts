@@ -82,57 +82,58 @@ Pracujemy nad rozszerzeniem bazy świadczeń i lepszym dopasowaniem do profilu r
   },
   {
     slug: '10-swiadczen-o-ktorych-nie-wiesz',
-    title: '10 świadczeń o których nie wiesz, że Ci się należą w 2026',
+    title: '10 świadczeń, o których nie wiesz, że Ci się należą w 2026',
     description: '10 najczęściej pomijanych świadczeń w 2026: bon ciepłowniczy, ulga IKZE, refundacja okularów NFZ, dodatek mieszkaniowy i inne. Sprawdź, co Ci się należy.',
     date: '2026-05-24',
+    zmiana: '2026-12-26',
     author: 'Zespół wezmezadarmo',
     readingMinutes: 8,
     tags: ['świadczenia', 'ulgi-podatkowe', 'NFZ', 'ZUS', 'poradnik'],
     content: `## Dlaczego Polacy tracą tysiące złotych rocznie
 
-Według naszej analizy 133 świadczeń rządowych dostępnych w 2026 roku, przeciętna rodzina nie korzysta z 4-7 świadczeń, do których ma prawo. To strata 2 400 - 5 000 PLN rocznie na samych ulgach i dofinansowaniach.
+W naszej bazie są 133 świadczenia, ulgi i dotacje. Większość z nich nie przychodzi sama: trzeba znać warunki i złożyć wniosek w terminie.
 
-Powód jest prosty: świadczenia są rozproszone między 8 instytucji (ZUS, NFZ, PFRON, MOPS, US, KRUS, ARiMR, samorządy), wymagają znajomości terminów składania wniosków i nie są nigdzie zebrane w jednym miejscu. Aż do teraz - wezmezadarmo.com agreguje wszystkie 133 i pokazuje co konkretnie Tobie się należy.
+Powód jest prosty: świadczenia są rozproszone między 8 instytucji (ZUS, NFZ, PFRON, MOPS, US, KRUS, ARiMR, samorządy), wymagają znajomości terminów składania wniosków i nie są nigdzie zebrane w jednym miejscu. Aż do teraz - wezmezadarmo.com zbiera wszystkie 133 i pokazuje, co należy się Tobie.
 
 Poniżej 10 najczęściej pomijanych świadczeń w 2026 roku.
 
-## 1. Bon ciepłowniczy 2026 - do 3 500 PLN
+## 1. Bon ciepłowniczy 2026 (nabór zakończony) - do 3 500 PLN
 
-NOWE w 2026: jednorazowe wsparcie dla gospodarstw korzystających z ciepła systemowego (podłączonych do miejskiej sieci ciepłowniczej). Kwota zależy od ceny ciepła w Twojej taryfie:
+Jednorazowe wsparcie dla gospodarstw o niższych dochodach, które korzystają z ciepła systemowego (z miejskiej sieci ciepłowniczej). Próg dochodu: 3 272,69 PLN dla 1 osoby albo 2 454,52 PLN na osobę w większym gospodarstwie, powyżej progu bon malał o nadwyżkę. Kwota zależy od ceny ciepła w Twojej taryfie:
 
  • 1 000 PLN gdy cena ciepła to 170-200 PLN/GJ
  • 2 000 PLN gdy 200-230 PLN/GJ
  • 3 500 PLN gdy powyżej 230 PLN/GJ
 
-Nabór: 1 lipca - 31 sierpnia 2026. Wnioski wyłącznie w tym oknie - po 31.08 nie ma już szans. Wniosek można złożyć przez mObywatel, ePUAP albo osobiście w urzędzie gminy.
+Nabór zakończony. Wnioski za 2026 rok przyjmowano od 1 lipca do 31 sierpnia 2026.
 
-Dlaczego ludzie tego nie znają: program jest zupełnie nowy (od 2026), ale informacja o nim została opublikowana bez kampanii marketingowej.
+Dlaczego ludzie tego nie znają: program działał krótko, wnioski przyjmowano tylko pod koniec 2025 roku i latem 2026.
 
-## 2. Refundacja okularów z NFZ - do 600 PLN
+## 2. Refundacja okularów z NFZ - do 700 PLN za parę szkieł
 
-Każdy ubezpieczony w NFZ raz na 2 lata ma prawo do refundacji okularów korekcyjnych lub soczewek kontaktowych:
+Dorosły ubezpieczony w NFZ raz na 2 lata ma prawo do refundacji szkieł okularowych, a dziecko do 18 lat nawet co 6 miesięcy, jeśli zaleci to lekarz. Soczewki kontaktowe NFZ refunduje raz na rok, tylko przy niektórych wadach wzroku:
 
- • 50-700 PLN na oprawki + szkła okularów
- • Do 600 PLN na soczewki kontaktowe (przy znacznych wadach wzroku)
+ • Limit NFZ na jedno szkło: 25, 100 albo 350 PLN, zależnie od wady. Dziecko do 18 lat dostaje cały limit. Dorosły pokrywa z niego 30% (przy 25 PLN) albo 10% (przy 100 i 350 PLN). Oprawek NFZ nie refunduje
+ • Limit 600 PLN na twardą soczewkę kontaktową (m.in. przy stożku rogówki)
 
-Wymagane skierowanie od okulisty z umowy z NFZ + faktura z optyka. Wnioskuje się w oddziale wojewódzkim NFZ.
+Wymagane e-zlecenie od okulisty. Realizujesz je w salonie optycznym z umową z NFZ: podajesz PESEL i kod e-zlecenia, bez wizyty w oddziale NFZ.
 
-Dlaczego pomijane: większość ludzi myśli że NFZ pokrywa tylko leczenie, nie wie że okulary też się załapują.
+Dlaczego pomijane: większość ludzi myśli, że NFZ płaci tylko za leczenie, i nie wie, że dopłaca też do okularów.
 
-## 3. Ulga IKZE - do 9 388,80 PLN odliczenia rocznie
+## 3. Ulga IKZE - do 11 304 PLN odliczenia rocznie
 
 Indywidualne Konto Zabezpieczenia Emerytalnego pozwala odliczyć WPŁACONE składki od podstawy opodatkowania PIT. Limit 2026:
 
- • Osoba na umowie o pracę: do 9 388,80 PLN rocznie
- • JDG/samozatrudniony: do 14 083,20 PLN rocznie
+ • Osoba na umowie o pracę: do 11 304 PLN rocznie
+ • JDG/samozatrudniony: do 16 956 PLN rocznie
 
-Wpłaty można dokonać do 30 grudnia, odliczyć w rocznym PIT. Realna oszczędność na podatku: ~1 690 PLN (przy stawce 17%) do 3 005 PLN (przy 32%).
+Liczą się wpłaty zrobione do 31 grudnia (przelew wyślij kilka dni wcześniej), a odliczasz je w rocznym PIT. Realna oszczędność na podatku: ~1 356 PLN (przy stawce 12%) do 3 617 PLN (przy 32%).
 
-Dlaczego pomijane: wymaga założenia IKZE w banku/TFI - dodatkowy krok który zniechęca. Ale ROI jest natychmiastowy.
+Dlaczego pomijane: wymaga założenia IKZE w banku/TFI - dodatkowy krok, który zniechęca. A pieniądze wracają już przy pierwszym rozliczeniu PIT.
 
-## 4. Dodatek mieszkaniowy - do 1 500 PLN miesięcznie
+## 4. Dodatek mieszkaniowy - dopłata do czynszu co miesiąc
 
-Dopłata do czynszu dla osób o niskich dochodach (do 40% przeciętnego wynagrodzenia dla gospodarstwa jednoosobowego, do 30% dla wieloosobowego). W praktyce: ~2 538 PLN dla singla, ~5 076 PLN dla 2-osobowego gospodarstwa.
+Dopłata do czynszu dla osób o niskich dochodach (do 40% przeciętnego wynagrodzenia dla gospodarstwa jednoosobowego, do 30% dla wieloosobowego). W praktyce: 3 561,42 PLN dla singla, 2 671,07 PLN na osobę w gospodarstwie wieloosobowym (5 342,14 PLN przy 2 osobach). Przy wyższym dochodzie dodatek jest pomniejszany o nadwyżkę.
 
 Wymóg: dochód + odpowiednia powierzchnia mieszkania (35 m² na 1 osobę, 40 m² na 2 osoby, 45 m² na 3 itd.). Wniosek w MOPS lub urzędzie gminy. Świadczenie przyznawane na 6 miesięcy - można odnawiać.
 
@@ -140,34 +141,34 @@ Dlaczego pomijane: ludzie myślą "to dla osób w skrajnej biedzie". Faktycznie 
 
 ## 5. Ulga na internet - do 760 PLN rocznie
 
-Odliczenie 760 PLN od dochodu (nie podatku) raz na życie - można korzystać przez 2 kolejne lata podatkowe. Wymóg: faktura z internetu na Twoje nazwisko.
+Odliczenie 760 PLN od dochodu (nie podatku) raz na życie - można korzystać przez 2 kolejne lata podatkowe. Wymóg: faktura za internet na Twoje nazwisko. Ostatni rok, od którego możesz zacząć, to 2026: kto odliczy ulgę pierwszy raz w zeznaniu za 2026, odliczy ją też za 2027.
 
-Realna oszczędność: ~129 PLN przy stawce 17%, ~243 PLN przy 32%. Mało, ale za jeden formularz - czemu nie.
+Realna oszczędność: ~91 PLN przy stawce 12%, ~243 PLN przy 32%. Mało, ale za jeden formularz - czemu nie.
 
-Dlaczego pomijane: limit "raz w życiu, 2 lata" jest mylący. Wielu ludzi nie wie czy już z tego skorzystali.
+Dlaczego pomijane: limit "raz w życiu, 2 lata" jest mylący. Wiele osób nie wie, czy już z niej skorzystało.
 
-## 6. Świadczenie wspierające - do 4 134 PLN miesięcznie
+## 6. Świadczenie wspierające - do 4 353 PLN miesięcznie
 
-OD STYCZNIA 2026: próg punktowy WZON obniżony z 87 do 70 punktów - znacznie więcej osób kwalifikuje się. Kwoty zależą od punktacji:
+OD STYCZNIA 2026: próg punktowy WZON obniżony z 78 do 70 punktów - znacznie więcej osób kwalifikuje się. Kwoty zależą od punktacji:
 
- • 70-74 pkt: 752 PLN/mies.
- • 75-79 pkt: 1 130 PLN
- • 80-84 pkt: 1 505 PLN
- • 85-89 pkt: 1 883 PLN
- • 90-94 pkt: 2 636 PLN
- • 95-100 pkt: 4 134 PLN
+ • 70-74 pkt: 792 PLN/mies.
+ • 75-79 pkt: 1 188 PLN
+ • 80-84 pkt: 1 583 PLN
+ • 85-89 pkt: 2 375 PLN
+ • 90-94 pkt: 3 562 PLN
+ • 95-100 pkt: 4 353 PLN
 
 Świadczenie wypłacane BEZPOŚREDNIO osobie z niepełnosprawnością, nie opiekunowi. Nie zależy od dochodu, można łączyć z rentą.
 
-Wniosek wyłącznie elektroniczny: najpierw PPW-1 do WZON o ustalenie potrzeby wsparcia, potem SWP do ZUS przez PUE ZUS / Empatia / bank.
+Najpierw wniosek PPW do WZON (wojewódzki zespół do spraw orzekania o niepełnosprawności) o ustalenie poziomu potrzeby wsparcia: na papierze albo przez portal Empatia. Potem wniosek SWN do ZUS, już tylko przez internet: eZUS (dawniej PUE ZUS), Empatia albo bank.
 
-Dlaczego pomijane: nowość, próg się zmienił - osoby którym wcześniej odmówiono powinny złożyć ponowny wniosek.
+Dlaczego pomijane: nowość, próg się zmienił - osoby, którym wcześniej odmówiono, powinny złożyć ponowny wniosek.
 
 ## 7. Renta wdowia (zbieg świadczeń)
 
 OD LIPCA 2025: wdowiec/wdowa może pobierać 100% własnej emerytury + 15% renty rodzinnej po zmarłym małżonku (od stycznia 2027 wzrośnie do 25%).
 
-Limit łączny: 5 935,47 PLN brutto miesięcznie. Średnio osoba zyskuje ~351 PLN dodatkowo na miesiąc.
+Limit łączny: 5 935,47 PLN brutto miesięcznie. Średnio osoba zyskuje ~378 PLN dodatkowo na miesiąc.
 
 Warunki:
  • Co najmniej 60 lat (kobieta) / 65 lat (mężczyzna)
@@ -175,23 +176,23 @@ Warunki:
  • Renta rodzinna nabyta nie wcześniej niż 5 lat przed wiekiem emerytalnym
  • Brak ponownego małżeństwa
 
-Wniosek ZUS-Rwd. Korzysta już ok. 1,6 mln osób.
+Wniosek ERWD do ZUS. Korzysta już ok. 1 mln osób.
 
-Dlaczego pomijane: nowość od 2025, wiele osób nie wie że może wnioskować.
+Dlaczego pomijane: nowość od 2025, wiele osób nie wie, że może złożyć wniosek.
 
-## 8. Mały ZUS Plus (dla JDG) - oszczędność ~15 000 PLN rocznie
+## 8. Mały ZUS Plus (dla JDG) - do ok. 17 600 PLN oszczędności rocznie
 
 Możliwość opłacania niższych składek społecznych ZUS, liczonych od dochodu z poprzedniego roku. Próg: przychód roczny do 120 000 PLN.
 
 OD 2026 nowa zasada: 36 miesięcy obniżonych składek w każdym 60-miesięcznym okresie prowadzenia firmy. Po wykorzystaniu limitu ulga wraca w następnym takim okresie.
 
-Roczna oszczędność dla mikroprzedsiębiorcy: ~12 000 - 18 000 PLN. Wniosek elektronicznie przez PUE ZUS do 31 stycznia każdego roku.
+Oszczędność zależy od dochodu. Najwyższa, przy najniższej podstawie składek, to w 2026 roku ok. 17 600 PLN (1 926,76 PLN pełnych składek minus 456,18 PLN, razy 12 miesięcy). Wniosek elektronicznie przez PUE ZUS do 31 stycznia każdego roku.
 
-Dlaczego pomijane: wielu JDG płaci pełny ZUS bo nie wie o uldze albo myśli że nie kwalifikuje się (próg 120k to bardzo dużo dla mikrofirm).
+Dlaczego pomijane: wiele jednoosobowych firm płaci pełny ZUS, bo nie wie o uldze albo myśli, że się nie kwalifikuje (limit to 120 000 PLN przychodu rocznie).
 
 ## 9. Wakacje składkowe (1 miesiąc wolny od ZUS)
 
-Mikroprzedsiębiorca (do 9 pracowników, przychód do 2 mln EUR) może raz w roku wybrać miesiąc, w którym państwo opłaca za niego składki społeczne ZUS. Oszczędność: ~1 600 PLN jednorazowo.
+Mikroprzedsiębiorca (do 10 ubezpieczonych razem z Tobą, przychód do 2 mln EUR) może raz w roku wybrać miesiąc, w którym państwo opłaca za niego składki społeczne ZUS. Oszczędność: do ~1 927 PLN jednorazowo (pełny ZUS w 2026).
 
 WAŻNE: wniosek RWS składa się w miesiącu POPRZEDZAJĄCYM (np. dla grudnia - w listopadzie). To najczęstszy błąd.
 
@@ -199,42 +200,42 @@ Wymóg: PUE ZUS, podpis przez profil zaufany. Składkę zdrowotną opłacasz nor
 
 Dlaczego pomijane: program stosunkowo nowy (od 2024) i wymaga zaplanowania z miesięcznym wyprzedzeniem.
 
-## 10. Czyste Powietrze - do 135 000 PLN
+## 10. Czyste Powietrze - do 170 100 PLN
 
-Największy program termomodernizacji w Europie. 3 poziomy dofinansowania (zależne od dochodu):
+3 poziomy dofinansowania (zależne od dochodu). Najwyższe kwoty dotyczą gruntowej pompy ciepła razem z ociepleniem:
 
- • Podstawowy: do 66 000 PLN (40% kosztów) - dochód roczny do 135 000 PLN
- • Podwyższony: do 99 000 PLN (70%) - dochód do 2 250 PLN/os. (wieloosob.) lub 3 150 PLN (jednoosob.)
- • Najwyższy: do 135 000 PLN (100%) - najbiedniejsze rodziny
+ • Podstawowy: do 68 040 PLN (40% kosztów) - dochód roczny do 135 000 PLN
+ • Podwyższony: do 119 070 PLN (70%) - dochód do 2 250 PLN/os. (wieloosob.) lub 3 150 PLN (jednoosob.)
+ • Najwyższy: do 170 100 PLN (100%) - najbiedniejsze rodziny
 
-Co obejmuje: wymiana źródła ciepła (pompa ciepła, biomasa, podłączenie sieci ciepłowniczej) + ocieplenie + okna + mikroinstalacja PV.
+Co obejmuje: wymiana źródła ciepła (pompa ciepła, biomasa, podłączenie sieci ciepłowniczej) + ocieplenie + okna. Fotowoltaiki program nie obejmuje.
 
-OD 2025: WYKLUCZONE kotły gazowe i olejowe. Tylko pompy ciepła z listy ZUM (lista zweryfikowanych urządzeń).
+OD 2025: WYKLUCZONE kotły gazowe i olejowe. Pompy ciepła oraz kotły na pellet i drewno muszą być na liście ZUM (lista zweryfikowanych urządzeń).
 
 Wniosek przez czystepowietrze.gov.pl. Najpierw audyt energetyczny (też refundowany).
 
-Dlaczego pomijane: ludzie myślą że to "dla biedaków", a faktycznie poziom podstawowy obejmuje dochód do 135 000 PLN - czyli klasę średnią.
+Dlaczego pomijane: ludzie myślą, że to "dla biedaków", a faktycznie poziom podstawowy obejmuje dochód do 135 000 PLN - czyli klasę średnią.
 
-## Jak sprawdzić co Ci się należy w 2 minuty
+## Jak w 2 minuty sprawdzić, co Ci się należy
 
-Zamiast czytać 133 opisów świadczeń i sprawdzać kryteria, wystarczy wypełnić nasz formularz (10 pytań, anonimowo):
+Zamiast czytać 133 opisy świadczeń i sprawdzać kryteria, wystarczy wypełnić nasz formularz (kilkanaście krótkich pytań, bez konta):
 
 [Sprawdź teraz na stronie głównej →](/)
 
 System przelicza Twoje dane (wiek, dochód, dzieci, zatrudnienie, województwo) z bazą 133 świadczeń i pokazuje co PEWNIE Ci przysługuje + co MOŻLIWE (warto sprawdzić).
 
-Bez logowania, bez PESEL, dane przetwarzane w pamięci serwera i kasowane po analizie. Możesz też założyć konto żeby Asystent AI śledził dla Ciebie zmiany w przepisach i wysyłał alert e-mail przy nowych świadczeniach.
+Bez logowania i bez PESEL. Odpowiedzi nie zapisujemy. Czyta je też model AI Google, ale bez stopnia niepełnosprawności i ciąży.
 
 ## Źródła
 
-Wszystkie kwoty i regulacje zweryfikowane na 23 maja 2026 z oficjalnych źródeł:
+Wpis z 24 maja 2026. Kwoty i terminy poprawione 26 grudnia 2026 według oficjalnych źródeł:
 
- • gov.pl, zus.pl, nfz.gov.pl, pfron.org.pl, krus.gov.pl, arimr.gov.pl
+ • gov.pl, zus.pl, nfz.gov.pl, pfron.gov.pl, gov.pl/web/krus, gov.pl/web/arimr
  • podatki.gov.pl (Ministerstwo Finansów)
  • czystepowietrze.gov.pl (NFOŚiGW)
  • biznes.gov.pl
 
-Aktualizacja bazy: 2-3x miesięcznie. Następna planowana: 15 czerwca 2026.`,
+Data sprawdzenia jest przy każdym świadczeniu w bazie.`,
   },
 ];
 

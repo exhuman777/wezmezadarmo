@@ -1,5 +1,5 @@
 - arimr.gov.pl
-- krus.gov.pl
+- gov.pl/web/krus
 - geoportal.arimr.gov.pl
 - imgw.pl
 - rcb.gov.pl

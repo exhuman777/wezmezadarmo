@@ -4,7 +4,7 @@
 > Agenci obsługujący obywateli (kalkulator świadczeń): https://www.wezmezadarmo.com/llm.md
 > Ludzie: https://www.wezmezadarmo.com/dla-firm, przewodnik: https://tukamil.com/wezmezadarmo/
 
-Stan od 7.11.2026. Darmowy, prywatny serwis tuKamil (https://tukamil.com), nie rządowy.
+Stan na 26.12.2026. Darmowy, prywatny serwis tuKamil (https://tukamil.com), nie rządowy.
 
 ---
 
@@ -18,7 +18,7 @@ Stan od 7.11.2026. Darmowy, prywatny serwis tuKamil (https://tukamil.com), nie r
   - Kredyt dual-use z BGK: https://www.wezmezadarmo.com/blog/kredyt-dual-use-bgk-2026.md
   - Dig.IT z ARP: https://www.wezmezadarmo.com/blog/digit-arp-dotacja-na-cyfryzacje-2026.md
 - Asystent AI: https://www.wezmezadarmo.com/agent (3 pytania dziennie).
-- Wnioski ZUS z PDF: https://www.wezmezadarmo.com/wnioski
+- Wnioski ZUS krok po kroku: https://www.wezmezadarmo.com/wnioski (Z-15, ZAS-53, EMP z kartą PDF do przepisania na druk; PEL, ERSU, Z-3 z tekstem do skopiowania)
 
 ## Gdzie pada e-mail i telefon (tylko firmy)
 
@@ -46,31 +46,29 @@ Kont, logowania, paneli firmowych i newslettera. Adresy /dotacje/panel, /panel, 
 - /api/public/bdl-gus?gmina=Lublin: dane gminy z GUS
 - GET /api/aktualnosci: publiczne aktualności z RSS instytucji
 
-Endpointy POST (/api/verify, /api/chat, /api/form-assist, /api/form-chat, /api/pdf) działają ze strony bez klucza. Z innych domen wymagają nagłówka X-API-Key albo Authorization: Bearer; klucz jest bezpłatny, prośba przez formularz na https://www.wezmezadarmo.com/dla-firm#kontakt. Opis pól i odpowiedzi: https://www.wezmezadarmo.com/llm.md
+Endpointy POST (/api/verify, /api/chat, /api/form-chat, /api/pdf) działają ze strony bez klucza. Z innych domen wymagają nagłówka X-API-Key albo Authorization: Bearer; klucz jest bezpłatny, prośba przez formularz na https://www.wezmezadarmo.com/dla-firm#kontakt. Opis pól i odpowiedzi: https://www.wezmezadarmo.com/llm.md
 
-### POST /api/form-assist
+### POST /api/form-chat
 
-Wypełnia pole formularza na podstawie opisu sytuacji.
+Odpowiada na pytania przy wypełnianiu wniosku ZUS. Odpowiedź to strumień zwykłego tekstu, 3 pytania dziennie na IP.
 
 ```json
 {
-  "formType": "zus-z15a",
-  "field": "nip_pracodawcy",
-  "context": "Firma Sp. z o.o., NIP 1234567890",
-  "userMessage": "Podaj NIP pracodawcy"
+  "formType": "zus-z3",
+  "messages": [{ "role": "user", "content": "Kiedy pracodawca składa Z-3?" }]
 }
 ```
 
-Typy formularzy: `zus-z15a`, `zus-z15b`, `zus-z3`, `zus-pel`, `zus-erpo`, `zus-ersu`, `zus-zas53`, `nlnet`.
+Typy formularzy: `zus-z15`, `zus-zas53`, `zus-emp`, `zus-pel`, `zus-ersu`, `zus-z3`.
 
 ### POST /api/pdf
 
-Generuje wypełniony PDF do pobrania. Agent przekazuje plik człowiekowi do sprawdzenia, podpisu i złożenia.
+Robi PDF do pobrania: dla `zus-z15`, `zus-zas53` i `zus-emp` kartę z danymi do przepisania na druk albo do eZUS, dla `zus-pel` wypełniony druk PEL. Agent przekazuje plik człowiekowi do sprawdzenia, podpisu i złożenia.
 
 ```json
 {
-  "formType": "zus-z15a",
-  "data": { "imie": "Jan", "nazwisko": "Kowalski", "nip": "1234567890" }
+  "formType": "zus-z15",
+  "data": { "imie": "Jan", "nazwisko": "Kowalski" }
 }
 ```
 
@@ -101,17 +99,17 @@ Generuje wypełniony PDF do pobrania. Agent przekazuje plik człowiekowi do spra
 
 ```
 wezmezadarmo.com/
-  /dla-firm/                          -- strona dla firm i JDG
-  /dla-firm/narzedzia/                -- lista narzędzi
-  /dla-firm/narzedzia/kpir, /jpk      -- opisy przeglądów, przycisk prosto do narzędzia
-  /narzedzia/kpir/kpir/, /narzedzia/jpk/ -- przeglądy w przeglądarce, bez formularza
-  /dla-firm/narzedzia/dofinansowania  -- sprawdzenie po NIP (e-mail i telefon, link z maila)
-  /dotacje/                           -- wyszukiwarka programów, bez konta
-  /blog/                              -- artykuły, wersje .md pod /blog/<slug>.md
-  /aktualnosci/                       -- komunikaty instytucji z RSS
-  /automatyzacje/                     -- informacje o automatyzacjach (KSeF, faktury)
-  /wnioski/                           -- wnioski ZUS z PDF
-  /llm.md, /agents.md, /llms.txt, /llms-full.txt -- pliki dla agentów
+  /dla-firm/: strona dla firm i JDG
+  /dla-firm/narzedzia/: lista narzędzi
+  /dla-firm/narzedzia/kpir, /jpk: opisy przeglądów, przycisk prosto do narzędzia
+  /narzedzia/kpir/kpir/, /narzedzia/jpk/: przeglądy w przeglądarce, bez formularza
+  /dla-firm/narzedzia/dofinansowania: sprawdzenie po NIP (e-mail i telefon, link z maila)
+  /dotacje/: wyszukiwarka programów, bez konta
+  /blog/: artykuły, wersje .md pod /blog/<slug>.md
+  /aktualnosci/: komunikaty instytucji z RSS
+  /automatyzacje/: informacje o automatyzacjach (KSeF, faktury)
+  /wnioski/: wnioski ZUS krok po kroku
+  /llm.md, /agents.md, /llms.txt, /llms-full.txt: pliki dla agentów
 ```
 
 ## Licencja

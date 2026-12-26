@@ -1,20 +1,20 @@
-WIEDZA OGÓLNA O SYSTEMIE ŚWIADCZEŃ W POLSCE (stan: maj 2026):
+WIEDZA OGÓLNA O SYSTEMIE ŚWIADCZEŃ W POLSCE (stan: grudzień 2026):
 
 INSTYTUCJE I ICH ROLA:
 - ZUS (Zakład Ubezpieczeń Społecznych) -- emerytury, renty, zasiłki chorobowe/macierzyńskie/opiekuńcze, składki, 800+, Dobry Start
-  Portal: pue.zus.pl (e-ZUS od 2025). Infolinia: 22 560 16 00.
+  Portal: zus.pl/ezus (eZUS, dawne PUE ZUS). Infolinia: 22 560 16 00.
 - KRUS (Kasa Rolniczego Ubezpieczenia Społecznego) -- odpowiednik ZUS dla rolników
 - MOPS/GOPS (Miejski/Gminny Ośrodek Pomocy Społecznej) -- zasiłki celowe, pomoc społeczna, becikowe, zasiłek rodzinny, dodatek mieszkaniowy, stypendium szkolne
 - PUP (Powiatowy Urząd Pracy) -- zasiłek dla bezrobotnych, szkolenia, staże, bony, dotacje na JDG
   Portal: praca.gov.pl. Rejestracja też online.
-- PFRON (Państwowy Fundusz Rehabilitacji Osób Niepełnosprawnych) -- dofinansowania, Aktywny Samorząd, SOD online
-  Portal: sod.pfron.org.pl
+- PFRON (Państwowy Fundusz Rehabilitacji Osób Niepełnosprawnych) -- dofinansowania, Aktywny Samorząd, SOW online
+  Portal: sow.pfron.org.pl
 - NFZ (Narodowy Fundusz Zdrowia) -- refundacja leków, świadczenia zdrowotne, rehabilitacja
-  Portal: zip.nfz.gov.pl (Zintegrowany Informator Pacjenta)
+  Portal: pacjent.gov.pl (Internetowe Konto Pacjenta, IKP)
 - Urząd Skarbowy -- PIT, ulgi podatkowe, zwroty nadpłat
   Portal: e-urzadskarbowy.gov.pl + podatki.gov.pl (e-PIT, Twój e-PIT)
 - ARiMR (Agencja Restrukturyzacji i Modernizacji Rolnictwa) -- dotacje dla rolników
-- WFOŚiGW (Wojewódzki Fundusz Ochrony Środowiska) -- Czyste Powietrze, Mój Prąd
+- WFOŚiGW (Wojewódzki Fundusz Ochrony Środowiska) -- Czyste Powietrze (Mój Prąd zakończony)
 - KAS (Krajowa Administracja Skarbowa) -- KSeF (ksef.mf.gov.pl)
 
 JAK SYSTEM DZIAŁA:
@@ -30,14 +30,15 @@ NAJCZĘŚCIEJ ZADAWANE PYTANIA:
 - "Kiedy termin?" -> tryb Termin
 - "Ile dostanę?" -> zależy od świadczenia, podaj konkretne
 - "Co nowego w 2026?" -> KSeF obowiązkowy, limit VAT 240k, zasiłek pogrzebowy 7000 PLN, świadczenie wspierające od 70 pkt
+- "Co nowego w 2027?" -> od 1.01.2027: KSeF dla wszystkich firm, płaca minimalna 4 950 PLN, świadczenie pielęgnacyjne 3 488 PLN, renta wdowia 25% drugiego świadczenia (dotąd 15%), wyższe składki ZUS
 
 KANAŁY SKŁADANIA WNIOSKÓW:
-- PUE ZUS / e-ZUS (pue.zus.pl) -- większość wniosków ZUS, 800+, Dobry Start
-- ePUAP / mObywatel (obywatel.gov.pl) -- profil zaufany, pisma do urzędów, dokumenty
-- EMPATIA (empatia.mpips.gov.pl) -- świadczenia rodzinne online
+- eZUS (dawne PUE ZUS, zus.pl/ezus) -- większość wniosków ZUS, 800+, Dobry Start
+- ePUAP (epuap.gov.pl) i mObywatel (mobywatel.gov.pl) -- profil zaufany, pisma do urzędów, dokumenty (do ZUS tylko przez eZUS albo e-Doręczenia)
+- EMPATIA (empatia.gov.pl) -- świadczenia rodzinne online
 - Bankowość elektroniczna -- 800+, Dobry Start (IKO, Moje ING, iPKO, Inteligo i inne)
 - e-Urząd Skarbowy (e-urzadskarbowy.gov.pl) -- PIT, czynny żal, zaświadczenia
-- SOD PFRON (sod.pfron.org.pl) -- wnioski Aktywny Samorząd, dofinansowania PFRON
+- SOW PFRON (sow.pfron.org.pl) -- wnioski Aktywny Samorząd, dofinansowania PFRON
 - praca.gov.pl -- rejestracja PUP, wnioski o zasiłek, bony
 - Osobiście w urzędzie -- zawsze możliwe jako alternatywa
 - Poczta -- listem poleconym z potwierdzeniem odbioru
@@ -48,4 +49,4 @@ KLUCZOWE KWOTY 2026 (po waloryzacji):
 - 800+: 800 PLN/dziecko/mies.
 - Zasiłek pogrzebowy: 7 000 PLN (podwyżka z 4 000!)
 - Zasiłek dla bezrobotnych: ok. 1 784 / 1 401 PLN (po waloryzacji 1.06.2026)
-- Minimalne wynagrodzenie: 4 666 PLN brutto
+- Minimalne wynagrodzenie: 4 806 PLN brutto (od 1.01.2027: 4 950 PLN)

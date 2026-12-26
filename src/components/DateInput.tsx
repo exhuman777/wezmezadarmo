@@ -9,6 +9,9 @@ interface DateInputProps {
   className?: string;
   style?: React.CSSProperties;
   required?: boolean;
+  id?: string;
+  opisId?: string;
+  bledne?: boolean;
 }
 
 export function formatDate(raw: string): string {
@@ -18,7 +21,7 @@ export function formatDate(raw: string): string {
   return `${digits.slice(0, 2)}.${digits.slice(2, 4)}.${digits.slice(4)}`;
 }
 
-export function DateInput({ value, onChange, placeholder = 'DD.MM.RRRR', className, style, required }: DateInputProps) {
+export function DateInput({ value, onChange, placeholder = 'DD.MM.RRRR', className, style, required, id, opisId, bledne }: DateInputProps) {
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     onChange(formatDate(e.target.value));
   }
@@ -40,6 +43,9 @@ export function DateInput({ value, onChange, placeholder = 'DD.MM.RRRR', classNa
 
   return (
     <input
+      id={id}
+      aria-describedby={opisId}
+      aria-invalid={bledne || undefined}
       type="text"
       inputMode="numeric"
       value={value}

@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { parseRcbRss } from '@/lib/sources/imgw';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { fetchWarnings, parseRcbRss } from '@/lib/sources/imgw';
 
 const SAMPLE_RSS = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
@@ -35,5 +35,22 @@ describe('parseRcbRss', () => {
   it('handles CDATA in description', () => {
     const rss = `<rss><channel><item><title>T</title><link>L</link><pubDate>D</pubDate><description><![CDATA[Tekst z <b>HTML</b>]]></description></item></channel></rss>`;
     expect(parseRcbRss(rss)[0].description).toContain('Tekst z');
+  });
+});
+
+describe('fetchWarnings', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const imgwOdpowiada = (status: number, tresc: unknown) => vi.stubGlobal('fetch', async () => Response.json(tresc, { status }));
+
+  it('brak ostrzeżeń to pusta lista', async () => {
+    imgwOdpowiada(404, { status: false });
+    expect(await fetchWarnings()).toEqual([]);
+    imgwOdpowiada(200, { status: false });
+    expect(await fetchWarnings()).toEqual([]);
+  });
+
+  it('awaria IMGW to błąd, a nie „brak ostrzeżeń”', async () => {
+    imgwOdpowiada(503, {});
+    await expect(fetchWarnings()).rejects.toThrow('503');
   });
 });

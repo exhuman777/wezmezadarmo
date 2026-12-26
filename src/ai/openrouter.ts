@@ -40,7 +40,7 @@ function getClient(): OpenAI {
 }
 
 export const MODELS = {
-  // Main chat + dotacje B2B + NLnet grant writing -- needs coherent multi-step reasoning
+  // Main chat + dotacje B2B -- needs coherent multi-step reasoning
   conversation: 'google/gemini-2.5-flash',
   // Simple 1-4 sentence tasks: ZUS form Q&A, ZUS justification generation
   lite: 'google/gemini-2.5-flash-lite',

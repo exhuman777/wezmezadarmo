@@ -91,4 +91,16 @@ describe('edge cases from spec', () => {
     const sw = results.find(r => r.benefit.id === 'swiadczenie-wspierajace');
     expect(sw).toBeDefined();
   });
+
+  it('wiek ALBO orzeczenie: opieka w miejscu zamieszkania od 75 lat albo ze stopniem umiarkowanym lub znacznym', () => {
+    const wymagane = matchBenefits({ ...base, wiek: 75 }).filter(r => r.benefit.wymagania.wiekLubOrzeczenie).map(r => r.benefit.id);
+    expect(wymagane.length).toBeGreaterThan(0);
+    for (const id of wymagane) {
+      const jest = (profil: Partial<UserProfile>) => matchBenefits({ ...base, ...profil }).some(r => r.benefit.id === id);
+      expect(jest({ wiek: 40 }), id).toBe(false);
+      expect(jest({ wiek: 40, niepelnosprawnosc: 'lekki' }), id).toBe(false);
+      expect(jest({ wiek: 40, niepelnosprawnosc: 'umiarkowany' }), id).toBe(true);
+      expect(jest({ wiek: 40, niepelnosprawnosc: 'znaczny' }), id).toBe(true);
+    }
+  });
 });

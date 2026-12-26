@@ -5,9 +5,9 @@ import { jsonLd } from '@/lib/seo';
 
 const KROKI = [
   { n: 1, tytul: 'Otwórz Geoportal ARiMR', opis: 'Wejdź na geoportal.arimr.gov.pl - publiczny serwis Agencji Restrukturyzacji i Modernizacji Rolnictwa.' },
-  { n: 2, tytul: 'Zaloguj się (opcjonalnie)', opis: 'Profil zaufany (login.gov.pl) odblokowuje dodatkowe warstwy: kontrole agro, dopłaty bezpośrednie, historię działek.' },
+  { n: 2, tytul: 'Uruchom przeglądarkę map', opis: 'Kliknij „Uruchom” przy „Przeglądarka map ARiMR”. Od grudnia 2025 dane są publiczne: bez logowania i bez wniosku.' },
   { n: 3, tytul: 'Znajdź działkę', opis: 'Wpisz numer ewidencyjny, adres lub przesuń mapę do swojej działki. Możesz też wkleić koordynaty.' },
-  { n: 4, tytul: 'Sprawdź warstwy', opis: 'Granice działek, użytki rolne, obszary ONW, Natura 2000, ortofotomapa.' },
+  { n: 4, tytul: 'Sprawdź warstwy', opis: 'Działki referencyjne, maksymalny kwalifikujący się obszar (MKO), trwałe użytki zielone (TUZ), deklarowane uprawy, obszary ONW, rezerwaty i parki.' },
 ];
 
 export default function DzialkiPage() {
@@ -38,7 +38,7 @@ export default function DzialkiPage() {
       </div>
       <h1 style={{ fontSize: 26, fontWeight: 700, marginBottom: 6, color: 'var(--ink-900)' }}>Mapy działek rolnych</h1>
       <p style={{ fontSize: 13, color: 'var(--ink-500)', marginBottom: 24, lineHeight: 1.6 }}>
-        Geoportal ARiMR to oficjalne narzędzie do sprawdzania granic działek, kontroli agrotechnicznych i dopłat bezpośrednich.
+        Geoportal ARiMR to oficjalne narzędzie do sprawdzania granic działek referencyjnych, powierzchni do dopłat (MKO) i zgłoszonych upraw.
         Wymaga przejścia do zewnętrznego portalu - integracja iframe nie jest możliwa (X-Frame-Options).
       </p>
 

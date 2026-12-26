@@ -27,7 +27,7 @@ const SOURCE_META: Record<string, { name: string; color: string }> = {
   gus:      { name: 'GUS',         color: '#004B8D' },
   nbp:      { name: 'NBP',         color: '#CC0000' },
   uokik:    { name: 'UOKiK',       color: '#1B5E20' },
-  fundusze: { name: 'Fundusze EU', color: '#6A0DAD' },
+  fundusze: { name: 'Fundusze UE', color: '#6A0DAD' },
   ezdrowie: { name: 'e-Zdrowie',   color: '#00695C' },
   sejm:     { name: 'Sejm RP',     color: '#8B0000' },
   arimr:    { name: 'ARiMR',       color: '#4E342E' },

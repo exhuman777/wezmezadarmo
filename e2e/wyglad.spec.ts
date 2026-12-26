@@ -7,7 +7,7 @@ import { test, expect, type Page } from '@playwright/test';
 // miękko i smooth doświadcza tej strony”): dozwolone też pasek postępu czytania (.tkp-postep), wjazd treści
 // (.tkp-wjazd) i nocna diorama w hero (canvas[data-scena], rysowana w JS, bez animacji CSS).
 // Przy prefers-reduced-motion żadnego ruchu. Gra działa w osobnej ramce, więc jej nie liczymy.
-const STRONY = ['/', '/swiadczenia', '/wnioski', '/dla-firm', '/dla-firm/narzedzia', '/dotacje', '/aktualnosci', '/press', '/statystyki', '/centrum-obywatela', '/centrum-obywatela/polska-cyfrowa', '/nfz', '/o-projekcie', '/automatyzacje', '/blog', '/blog/najwieksze-dotacje-dla-firm-2026', '/agent'];
+const STRONY = ['/', '/swiadczenia', '/wnioski', '/wnioski/zus-z15', '/dla-firm', '/dla-firm/narzedzia', '/dotacje', '/aktualnosci', '/press', '/statystyki', '/centrum-obywatela', '/centrum-obywatela/polska-cyfrowa', '/nfz', '/o-projekcie', '/automatyzacje', '/blog', '/blog/najwieksze-dotacje-dla-firm-2026', '/agent'];
 
 const WLASCIWOSCI_RUCHU = new Set(['opacity', 'transform']);
 // miejsca, w których wolno ruszać animacją CSS (wszędzie indziej animacje są wyłączone w globals.css)

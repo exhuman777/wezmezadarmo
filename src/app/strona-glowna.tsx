@@ -22,7 +22,7 @@ const PALETA_SCENY = { tlo: '#f6f0e4', papier: '#fffdf8', tusz: '#2b2420', szary
 /** „Więcej na stronie”: adres, nazwa, jedno zdanie. */
 const LINKI_GLOWNEJ: [string, string, string][] = [
   ['/swiadczenia', 'Baza świadczeń', 'Kwoty, warunki i źródła.'],
-  ['/wnioski', 'Wnioski ZUS z pomocą AI', 'Wypełnisz i pobierzesz PDF.'],
+  ['/wnioski', 'Wnioski ZUS z pomocą AI', 'Przygotujesz dane do wniosku.'],
   ['/dla-firm', 'Dla firm i JDG', 'Dotacje, ulgi i automatyzacje.'],
   ['/dotacje', 'Dotacje dla firm', 'Wyszukiwarka programów bez konta.'],
   ['/blog/najwieksze-dotacje-dla-firm-2026', '10 największych dotacji dla firm', 'Nabory z listopada 2026 według budżetu.'],
@@ -248,7 +248,7 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
         welcomeText += '\n\nMasz pytanie? Napisz je tutaj. Jestem asystentem AI, nie urzędnikiem. Odpowiadam też na podstawie Twoich odpowiedzi z kalkulatora, ale nie widzę tych o niepełnosprawności i ciąży. Nie podawaj PESEL ani danych kontaktowych.';
       } else {
         welcomeText = 'Nie znalazłem świadczeń pasujących do Twojego profilu.\n\n';
-        welcomeText += `Sprawdziłem ${liczbaSwiadczen} świadczeń, ulg i dotacji. Opisz swoją sytuację, a sprawdzę, czy czegoś nie przeoczyłem. Nie podawaj PESEL ani danych kontaktowych.`;
+        welcomeText += `Sprawdziłem całą bazę świadczeń, ulg i dotacji (pozycji: ${liczbaSwiadczen}). Opisz swoją sytuację, a sprawdzę, czy czegoś nie przeoczyłem. Nie podawaj PESEL ani danych kontaktowych.`;
       }
 
       setMessages([{
@@ -401,7 +401,7 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
               </figure>
             </div>
             <dl className="tkp-parametry liczniki" aria-label="Co jest w bazie">
-              <div><dt>Baza</dt><dd><Licznik wartosc={liczbaSwiadczen} /> świadczeń, ulg i dotacji</dd></div>
+              <div><dt>Baza</dt><dd><Licznik wartosc={liczbaSwiadczen} /> świadczenia, ulgi i dotacje</dd></div>
               <div><dt>Firmy</dt><dd><Licznik wartosc={liczbaProgramow} /> programów</dd></div>
               <div><dt>Konto</dt><dd>bez konta</dd></div>
               <div><dt>Odpowiedzi</dt><dd>nie są zapisywane</dd></div>
@@ -415,7 +415,7 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
           <div className="tkp-wrap">
             <h2 className="tkp-wjazd">Jak to działa</h2>
             <ol className="tkp-kroki tkp-wjazd" aria-label="Jak to działa">
-              <li><b>Podaj wiek i odpowiedz na kilka pytań.</b><span>Bez konta, odpowiedzi nie są zapisywane.</span></li>
+              <li><b>Podaj wiek i odpowiedz na kilkanaście pytań.</b><span>Bez konta, odpowiedzi nie są zapisywane.</span></li>
               <li><b>Zobacz, co Ci się należy i ile.</b><span>Informacja orientacyjna, nie decyzja urzędowa.</span></li>
               <li><b>Wyślij wynik bliskim.</b><span>Ktoś z bliskich może nie wiedzieć, co mu przysługuje.</span></li>
             </ol>
