@@ -300,7 +300,7 @@ export const STRONY: Strona[] = [
   {
     sciezka: '/polityka-prywatnosci', nazwa: 'Polityka prywatności', grupa: 'informacje',
     tytul: 'Polityka prywatności',
-    opis: 'Polityka prywatności wezmezadarmo.com: bez kont, jakie dane zbieramy i po co, zgody na kontakt e-mailem, telefonem i przez asystenta AI oraz Twoje prawa.',
+    opis: 'Polityka prywatności wezmezadarmo.com: jakie dane zbieramy i po co, co dostaje model AI, dane o zdrowiu, zgody na kontakt, cookies i Twoje prawa.',
     slowa: ['polityka prywatności', 'RODO', 'dane osobowe', 'prywatność kalkulatora', 'PESEL bezpieczeństwo', 'administrator danych', 'pliki cookie', 'AI Act'],
     zmiana: 'yearly', priorytet: 0.4,
   },

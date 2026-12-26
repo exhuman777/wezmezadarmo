@@ -53,7 +53,7 @@ export default function OProjekciePage() {
         <h2>Prywatność</h2>
         <ul className="lista">
           <li>Kalkulator nie pyta o PESEL i nie zapisuje Twoich odpowiedzi.</li>
-          <li>PESEL jest potrzebny tylko do wniosku ZUS i zostaje w Twojej przeglądarce.</li>
+          <li>PESEL jest potrzebny tylko do wniosku ZUS: serwer składa PDF w pamięci, a szkic zostaje w karcie przeglądarki do jej zamknięcia.</li>
           <li>Nie ma kont ani logowania. E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP, każda zgoda na kontakt jest osobna i domyślnie odznaczona. Danych nie sprzedajemy.</li>
           <li>Asystent AI odpowiada z bazy świadczeń i podaje źródła. To program, więc ważne rzeczy sprawdź w urzędzie.</li>
         </ul>

@@ -234,7 +234,7 @@ Asystent odpowiada z bazy świadczeń i danych urzędów. Czat działa na stroni
 
 Pytanie można przekazać w adresie: ${SITE_URL}/agent?q=jakie%20ulgi%20mam%20jako%20JDG
 
-Asystent ma charakter informacyjny i nie składa wniosków za Ciebie. Działa na modelu Google Gemini przez OpenRouter, pytania nie służą do trenowania modeli.
+Asystent ma charakter informacyjny i nie składa wniosków za Ciebie. Działa na modelu Google Gemini przez Vercel AI Gateway albo OpenRouter. Co dostaje model, opisuje polityka prywatności.
 
 ${STOPKA_MD}`,
 

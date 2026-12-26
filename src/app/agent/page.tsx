@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { CzatPubliczny } from './CzatPubliczny';
 
 const CECHY = [
-  { label: 'Bez konta', desc: 'Pytasz od razu, bez logowania. Nic nie zapisujemy, rozmowa znika po zamknięciu karty.' },
+  { label: 'Bez konta', desc: 'Pytasz od razu, bez logowania. Rozmowy nie zapisujemy, znika po zamknięciu karty.' },
   { label: '133 świadczenia', desc: 'Pokazuje te, które pasują, z linkiem do źródła.' },
   { label: 'Dane na żywo', desc: 'Kurs w NBP, kolejka w NFZ, NIP na Białej Liście VAT, powietrze z GIOŚ.' },
   { label: 'Komunikaty urzędów', desc: 'Cytuje komunikaty ZUS, PFRON, GUS, Sejmu i ministerstw, z linkiem.' },
@@ -49,7 +49,7 @@ export default function AgentLanding() {
           {CECHY.map(c => <li key={c.label}><b>{c.label}.</b> {c.desc}</li>)}
         </ul>
         <p className="mala" style={{ marginTop: 16 }}>
-          Asystent ma charakter informacyjny i nie składa wniosków za Ciebie. Działa na modelu Google Gemini przez OpenRouter, pytania nie służą do trenowania modeli.
+          Asystent ma charakter informacyjny i nie składa wniosków za Ciebie. Działa na modelu Google Gemini przez Vercel AI Gateway albo OpenRouter. Co dostaje model, opisuje polityka prywatności.
         </p>
       </section>
     </main>

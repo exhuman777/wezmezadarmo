@@ -48,7 +48,7 @@ export function FormChatWidget({ formType }: Props) {
       // welcome message
       setMessages([{
         role: 'assistant',
-        content: `Cześć! Jestem asystentem do formularza ${formLabel}. Zadaj mi pytanie. Odpowiem konkretnie.`,
+        content: `Cześć! Jestem asystentem do formularza ${formLabel}. Zadaj mi pytanie. Odpowiem konkretnie. Odpowiada model AI Google, więc nie podawaj PESEL ani danych osób.`,
       }]);
     }
   }, [open, formLabel, messages.length]);

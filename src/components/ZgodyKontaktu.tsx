@@ -35,6 +35,7 @@ export function ZgodyKontaktu({ telefon, wartosci, onChange, prefiks, trescEmail
           <span>{z.id === 'email' && trescEmail ? trescEmail : z.tresc} <Link href="/polityka-prywatnosci#zgody" style={{ textDecoration: 'underline', color: 'inherit' }}>Polityka prywatności</Link>.</span>
         </label>
       ))}
+      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>Zasady usługi: <Link href="/regulamin" style={{ textDecoration: 'underline', color: 'inherit' }}>Regulamin</Link>.</p>
     </fieldset>
   );
 }
