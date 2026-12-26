@@ -64,6 +64,50 @@ test.describe('Kalkulator świadczeń (strona główna)', () => {
     expect(schowek).toMatch(/^Sprawdzam na wezmezadarmo\.com: (może|mogą) mi przysługiwać \d+ świadcze\S+\. Sprawdź, co należy się Tobie\. Bez konta i za darmo\. https:\/\/www\.wezmezadarmo\.com\/\?ref=wynik$/);
   });
 
+  test('stopień niepełnosprawności i ciąża nie wychodzą do asystenta AI, a wynik dalej je uwzględnia', async ({ page }) => {
+    let doCzatu = '';
+    await page.route('**/api/chat', async (route) => {
+      doCzatu = route.request().postData() ?? '';
+      await route.fulfill({ status: 200, contentType: 'text/event-stream', body: 'data: {"content":"Odpowiedź testowa"}\n\ndata: [DONE]\n\n' });
+    });
+    await page.goto('/');
+    await page.getByPlaceholder('np. 34').fill('34');
+    await page.getByRole('button', { name: 'Kobieta' }).click();
+    await page.getByRole('checkbox', { name: /Korzystając z serwisu/i }).check();
+    await page.getByRole('button', { name: /Sprawdź co Ci się należy/i }).click();
+    for (let i = 0; i < 12; i++) {
+      const licznik = page.getByText(/Pytanie \d+ z \d+/i).first();
+      if (!(await licznik.isVisible().catch(() => false))) break;
+      const przed = await licznik.innerText();
+      const pytanie = await page.locator('h2.wzd-pytanie').innerText();
+      const oZdrowiu = /niepełnosprawności|w ciąży/.test(pytanie);
+      if (oZdrowiu) await expect(page.getByTestId('uwaga-pytania')).toContainText('nie wysyłamy ich do AI i nie zapisujemy');
+      const odpowiedz = !oZdrowiu ? /^A\s/ : /niepełnosprawności/.test(pytanie) ? /Znaczny stopień/ : /Tak/;
+      await page.getByRole('button', { name: odpowiedz }).first().click();
+      await expect(licznik).not.toHaveText(przed, { timeout: 5_000 }).catch(() => undefined);
+    }
+    // wynik uwzględnia odpowiedzi o zdrowiu
+    await expect(page.getByTestId('wynik-podsumowanie')).toBeVisible({ timeout: 30_000 });
+    // przy świadczeniu zależnym od zdrowia nie ma „Zapytaj AI”, a gotowe pytania nie zawierają jego nazwy
+    await expect(page.getByRole('button', { name: 'Zapytaj AI' })).toBeVisible();
+    await page.getByRole('button', { name: /Ulga rehabilitacyjna/ }).first().click();
+    await expect(page.getByTestId('bez-ai')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Zapytaj AI' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Czat AI' }).click();
+    await expect(page.getByText(/nie widzę tych o niepełnosprawności i ciąży/)).toBeVisible();
+    await expect(page.getByRole('button', { name: /mi przysługuje\?$/ })).toHaveText(['Co mi przysługuje?']);
+    await page.getByRole('button', { name: 'Jakie dokumenty?' }).click();
+    await expect(page.getByText('Odpowiedź testowa')).toBeVisible();
+    expect(doCzatu).not.toMatch(/ulga.rehabilitacyjna/i);
+    const wyslane = JSON.parse(doCzatu) as { focusedBenefitId: string | null; profile: Record<string, unknown>; verifiedResults: { benefit: { id: string } }[] };
+    expect(wyslane.focusedBenefitId).toBeNull();
+    expect(wyslane.profile.wiek).toBe(34);
+    expect(wyslane.profile).not.toHaveProperty('niepelnosprawnosc');
+    expect(wyslane.profile).not.toHaveProperty('ciaza');
+    expect(wyslane.verifiedResults.length).toBeGreaterThan(0);
+    expect(wyslane.verifiedResults.map((w) => w.benefit.id)).not.toContain('ulga-rehabilitacyjna');
+  });
+
   test('przycisk „Zacznij” prowadzi do pierwszego pola', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');

@@ -7,6 +7,7 @@ import { ChatFallbackPrompt } from './ChatFallbackPrompt';
 import { MatchResult, BenefitCategory } from '@/engine/types';
 import { WynikPodsumowanie } from './WynikPodsumowanie';
 import { getAllBenefits } from '@/engine/benefits';
+import { swiadczenieZdrowotne } from '@/ai/daneZdrowia';
 
 const CATEGORY_LABELS: Record<BenefitCategory, string> = {
   RODZINA: 'Rodzina i dzieci',
@@ -290,7 +291,7 @@ export function ChatWindow({
         {/* Suggested questions */}
         {messages.length <= 1 && (
           <div style={{ padding: '0 14px 8px', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {(selectedBenefit
+            {(selectedBenefit && !swiadczenieZdrowotne(selectedBenefit.id)
               ? [`Czy ${selectedBenefit.nazwa} mi przysługuje?`, 'Jakie dokumenty?', 'Jak złożyć wniosek?']
               : SUGGESTED_QUESTIONS
             ).map((q, i) => (
@@ -613,7 +614,7 @@ export function ChatWindow({
                       Pełny przewodnik
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </button>
-                    <button onClick={() => openChatForBenefit(selectedBenefit.id)} style={{
+                    {!swiadczenieZdrowotne(selectedBenefit.id) && <button onClick={() => openChatForBenefit(selectedBenefit.id)} style={{
                       height: 44, padding: '0 18px', fontSize: 14,
                       background: 'transparent',
                       border: '1px solid var(--color-border)',
@@ -628,8 +629,13 @@ export function ChatWindow({
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                       Zapytaj AI
-                    </button>
+                    </button>}
                   </div>
+                  {swiadczenieZdrowotne(selectedBenefit.id) && (
+                    <p data-testid="bez-ai" style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--color-text-3)', margin: '-10px 0 20px', maxWidth: 600 }}>
+                      To świadczenie zależy od danych o zdrowiu, więc nie przekazujemy go asystentowi AI. Dokumenty i kroki masz niżej oraz w pełnym przewodniku.
+                    </p>
+                  )}
 
                   {/* Dotted divider */}
                   <div style={{ borderTop: '2px dotted var(--color-border)', margin: '0 0 20px' }} />

@@ -13,6 +13,7 @@ import { UserProfile, MatchResult } from '@/engine/types';
 import { checkRateLimitDurable } from '@/lib/rateLimit';
 import { checkApiKey, unauthorizedResponse, optionsResponse, CORS_HEADERS } from '@/lib/apiAuth';
 import { oczyscWiadomosci } from '@/lib/ai/wiadomosci';
+import { profilDlaAi, type ProfilDlaAi } from '@/ai/daneZdrowia';
 
 export async function OPTIONS() {
   return optionsResponse();
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
     // konczyc sie kodem 500. Bledny JSON / brak wiadomosci -> 400.
     let body: {
       messages?: { role: 'user' | 'assistant'; content: string }[];
-      profile?: UserProfile | null;
+      profile?: UserProfile | ProfilDlaAi | null;
       verifiedResults?: MatchResult[] | null;
       focusedBenefitId?: string | null;
     };
@@ -92,8 +93,8 @@ export async function POST(request: NextRequest) {
     const agentContext: AgentContext = {
       profile: null,
       profileType: 'private',
-      matchedBenefits: verifiedResults ?? null,
-      userProfile: profile ?? null,
+      matchedBenefits: Array.isArray(verifiedResults) ? verifiedResults : null,
+      userProfile: profile ? profilDlaAi(profile) : null, // bez danych o zdrowiu
       focusedBenefitId: focusedBenefitId ?? null,
     };
 

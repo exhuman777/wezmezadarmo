@@ -3,6 +3,7 @@ import path from 'path';
 import type { AgentId, AgentConfig, AgentContext, PrefetchSource } from './types';
 import type { UserProfile, MatchResult } from '@/engine/types';
 import { BENEFIT_KNOWLEDGE } from '@/ai/benefitKnowledge';
+import { wynikiDlaAi, type ProfilDlaAi } from '@/ai/daneZdrowia';
 
 const agentsDir = path.join(process.cwd(), 'src', 'agents');
 
@@ -106,10 +107,10 @@ function buildRuntimeContext(ctx: AgentContext): string | null {
     blocks.push(buildRawProfileBlock(ctx.profile, ctx.profileType));
   }
 
-  // --- Dopasowane swiadczenia ---
-  if (ctx.matchedBenefits && ctx.matchedBenefits.length > 0) {
-    blocks.push(buildBenefitsBlock(ctx.matchedBenefits, ctx.focusedBenefitId));
-  }
+  // --- Dopasowane swiadczenia (bez zaleznych od danych o zdrowiu; wskazanie takiego swiadczenia jest pomijane) ---
+  const doAi = wynikiDlaAi(ctx.matchedBenefits ?? []);
+  if (doAi.length > 0) blocks.push(buildBenefitsBlock(doAi, ctx.focusedBenefitId));
+  if (ctx.userProfile || ctx.matchedBenefits) blocks.push(UWAGA_ZDROWIE);
 
   // --- Swieze aktualnosci RSS ---
   if (ctx.recentRssItems && ctx.recentRssItems.length > 0) {
@@ -128,6 +129,11 @@ function buildRuntimeContext(ctx: AgentContext): string | null {
 
   return blocks.length > 0 ? blocks.join('\n\n') : null;
 }
+
+/** Stala uwaga, taka sama dla kazdej osoby: sama jej obecnosc nic nie mowi o odpowiedziach. */
+const UWAGA_ZDROWIE = `DANE O ZDROWIU:
+Nie dostajesz odpowiedzi o stopniu niepelnosprawnosci i ciazy ani swiadczen, ktore od nich zaleza. Uzytkownik widzi je na swojej liscie wynikow, wiec moze miec ich wiecej niz ta lista.
+Nie zgaduj tych danych i nie pros o nie. Gdy pytanie dotyczy takich swiadczen, opisz ogolne warunki i odeslij do listy wynikow na stronie albo do /swiadczenia.`;
 
 /**
  * Blok swiezych aktualnosci RSS -- top 10-15 ostatnich items z cache.
@@ -171,7 +177,7 @@ function buildRssSubscriptionBlock(sub: import('./types').RssSubscriptionContext
 /**
  * Profil z typed UserProfile (public chat, po konwersji).
  */
-function buildUserProfileBlock(p: UserProfile): string {
+function buildUserProfileBlock(p: ProfilDlaAi): string {
   const fields = [
     `Wiek: ${p.wiek}`,
     `Plec: ${p.plec === 'K' ? 'kobieta' : 'mezczyzna'}`,
@@ -181,10 +187,8 @@ function buildUserProfileBlock(p: UserProfile): string {
     p.dochodMiesiecznie && `Dochod miesiecznie: ${p.dochodMiesiecznie} PLN`,
     p.dochodNaOsobe && `Dochod na osobe: ${p.dochodNaOsobe} PLN`,
     p.zatrudnienie && `Zatrudnienie: ${p.zatrudnienie}`,
-    p.niepelnosprawnosc && p.niepelnosprawnosc !== 'brak' && `Niepelnosprawnosc: ${p.niepelnosprawnosc}`,
     p.wlasnosc && `Mieszkanie: ${p.wlasnosc}`,
     p.wojewodztwo && `Wojewodztwo: ${p.wojewodztwo}`,
-    p.ciaza && 'W ciazy: tak',
     p.student && 'Student: tak',
     p.emeryt && 'Emeryt: tak',
     p.rolnik && 'Rolnik (KRUS): tak',
@@ -209,10 +213,8 @@ function buildRawProfileBlock(p: Record<string, unknown>, type: 'jdg' | 'private
       p.dochod_miesiecznie && `Dochod miesiecznie: ${p.dochod_miesiecznie} PLN`,
       p.dochod_na_osobe && `Dochod na osobe: ${p.dochod_na_osobe} PLN`,
       p.zatrudnienie && `Zatrudnienie: ${p.zatrudnienie}`,
-      p.niepelnosprawnosc && p.niepelnosprawnosc !== 'brak' && `Niepelnosprawnosc: ${p.niepelnosprawnosc}`,
       p.wlasnosc && `Mieszkanie: ${p.wlasnosc}`,
       p.wojewodztwo && `Wojewodztwo: ${p.wojewodztwo}`,
-      p.ciaza && 'W ciazy: tak',
       p.student && 'Student: tak',
       p.emeryt && 'Emeryt: tak',
       p.rolnik && 'Rolnik (KRUS): tak',

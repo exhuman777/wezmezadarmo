@@ -111,9 +111,11 @@ Dopasowuje profil użytkownika do bazy 133 świadczeń.
 }
 ```
 
+Wynik liczy silnik reguł. Model AI dostaje do sprawdzenia profil bez pól `niepelnosprawnosc` i `ciaza` oraz bez świadczeń, które od nich zależą.
+
 ### POST /api/chat
 
-Czat z AI w kontekście profilu i wyników. SSE stream.
+Czat z AI w kontekście profilu i wyników (bez danych o zdrowiu, jak wyżej). SSE stream.
 
 **Request:**
 ```json
@@ -319,7 +321,7 @@ Profil rolnika: ustaw `rolnik: true` w UserProfile.
 WAŻNE: Użytkownik pobiera i składa PDF samodzielnie. System nie wysyła wniosków.
 ```
 
-### Scenariusz 3: Czat z pełnym kontekstem
+### Scenariusz 3: Czat z kontekstem
 
 ```
 POST /api/chat z:
@@ -327,7 +329,7 @@ POST /api/chat z:
 - profile: profil użytkownika
 - verifiedResults: wyniki z /api/verify
 
-AI otrzymuje pełny kontekst i odpowiada na pytania o konkretne świadczenia.
+AI otrzymuje profil i wyniki bez danych o zdrowiu i odpowiada na pytania o konkretne świadczenia. `focusedBenefitId` wskazuje świadczenie, o które pytasz; świadczenie zależne od niepełnosprawności albo ciąży jest pomijane.
 ```
 
 ### Scenariusz 4: Agent firmowy -- dotacje i monitoring
