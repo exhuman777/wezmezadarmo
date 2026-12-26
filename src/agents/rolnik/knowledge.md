@@ -134,6 +134,6 @@ JAK UBIEGAĆ SIĘ O ZASIŁEK CHOROBOWY KRUS:
 - Jednorazowe odszkodowanie za wypadek przy pracy rolniczej
 - Emerytura rolnicza KRUS: część składkowa + część uzupełniająca
 - Renta rolnicza z tytułu niezdolności do pracy w gospodarstwie
-- Zasiłek macierzyński KRUS: jednorazowy, dla ubezpieczonych KRUS
+- Zasiłek macierzyński KRUS: 1000 PLN/mies. przez 52 tygodnie (do 71 przy wieloraczkach), dla ubezpieczonych emerytalno-rentowo w KRUS, wniosek SR-24A w ciągu 3 miesięcy od porodu
 - Renta rodzinna KRUS: po śmierci ubezpieczonego rolnika
 - Domownicy w KRUS: osoby pomagające stale w gospodarstwie

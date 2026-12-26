@@ -174,8 +174,8 @@ Pojazdy wprowadzone do ewidencji od 1.01.2026:
 - Wspólne rozliczenie małżonków: korzystne przy dużej różnicy dochodów
 - Ulga prorodzinna: 1 112 PLN -- 2 700+ PLN/dziecko/rok (progi dochodowe na 1. dziecko)
 - Ulga na start (JDG): brak składek społecznych 6 mies.
-- Mały ZUS Plus: składki od przychodu (JDG do 120 000 PLN)
-- Ulga na robotyzację: 50% kosztów robotyzacji od podstawy opodatkowania (ostatni rok: 2026!)
+- Mały ZUS Plus: składki społeczne od dochodu z poprzedniego roku (przychód do 120 000 PLN)
+- Ulga na robotyzację: 50% kosztów robotyzacji od podstawy opodatkowania (koszty z lat 2022-2036, przy ryczałcie nie działa)
 
 === ZMIANY W PRAWIE PODATKOWYM 2026 ===
 

@@ -22,6 +22,8 @@ const OSOBY: UserProfile[] = [
   { ...BAZOWY, zatrudnienie: 'rolnik', rolnik: true, bezrobotnyZarejestrowany: false },
   { ...BAZOWY, wiek: 77, liczbaDzieci: 0, wiekDzieci: [], zatrudnienie: 'emeryt', emeryt: true, bezrobotnyZarejestrowany: false },
   { ...BAZOWY, plec: 'M', wiek: 20, zatrudnienie: 'student', student: true, bezrobotnyZarejestrowany: false },
+  // niemowlę: świadczenie rodzicielskie jest w wyniku także bez ciąży
+  { ...BAZOWY, liczbaDzieci: 2, wiekDzieci: [0, 17] },
   { ...BAZOWY, plec: 'M', zatrudnienie: 'dzialalnosc', prowadzDzialalnosc: true, bezrobotnyZarejestrowany: false },
 ];
 const ODPOWIEDZI = ['brak', 'lekki', 'umiarkowany', 'znaczny'].flatMap(niepelnosprawnosc =>
@@ -47,9 +49,11 @@ describe('dane o zdrowiu nie idą do modelu AI', () => {
   });
 
   it('każde świadczenie z warunkiem zdrowotnym jest rozpoznane', () => {
-    const zWarunkiem = BENEFITS.filter(b => b.wymagania.niepelnosprawnosc?.length || b.wymagania.ciaza);
+    const zWarunkiem = BENEFITS.filter(b => b.wymagania.niepelnosprawnosc?.length || b.wymagania.ciaza || b.wymagania.ciazaLubNiemowle);
     expect(zWarunkiem.length).toBeGreaterThan(10);
     for (const b of zWarunkiem) expect(swiadczenieZdrowotne(b.id)).toBe(true);
+    // kosiniakowe: ciąża albo niemowlę, „Za życiem”: ciężka choroba dziecka
+    for (const id of ['kosiniakowe', 'za-zyciem']) expect(swiadczenieZdrowotne(id)).toBe(true);
     expect(swiadczenieZdrowotne('800-plus')).toBe(false);
     expect(swiadczenieZdrowotne(null)).toBe(false);
   });

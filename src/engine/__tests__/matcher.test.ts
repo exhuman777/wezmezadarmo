@@ -50,7 +50,8 @@ describe('matchBenefits', () => {
     });
     const ulga = results.find(r => r.benefit.id === 'ulga-na-start');
     expect(ulga).toBeDefined();
-    expect(ulga!.status).toBe('PRZYSLUGUJE');
+    expect(ulga!.status).toBe('MOZLIWE');
+    expect(ulga!.warnings[0]).toMatch(/^Sprawdź warunek: /);
   });
 
   it('matches ulga-dla-mlodych for person under 26', () => {

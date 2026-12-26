@@ -177,17 +177,18 @@ Generuje PDF wniosku z wstrzykniętymi danymi (XFA injection do formularzy ZUS).
 | wiek | number | Wiek w latach | 18-100 |
 | plec | "K" lub "M" | Płeć | "K" = kobieta, "M" = mężczyzna |
 | stanCywilny | string | Stan cywilny | "wolny", "malzenstwo", "rozwiedziony", "wdowiec" |
-| liczbaDzieci | number | Liczba dzieci poniżej 18 lat | 0, 1, 2, 3+ |
-| wiekDzieci | number[] | Wiek każdego dziecka | [3, 7, 15] |
+| liczbaDzieci | number | Liczba dzieci poniżej 18 lat | 0, 1, 2, 3, 4+ |
+| wiekDzieci | number[] | Wiek każdego dziecka; od niego zależą m.in. becikowe (0) i Aktywny Rodzic (1-2) | [3, 7, 15] |
+| wychowaneCzworo | boolean? | Czy wychował/a co najmniej czworo dzieci, także dorosłych (Mama 4+: kobiety od 60, mężczyźni od 65 lat) | true/false |
 | dochodMiesiecznie | number | Miesięczny dochód netto gospodarstwa (PLN) | 1500-20000 |
 | dochodNaOsobe | number | Dochód netto na osobę (PLN) | oblicz: dochodMiesiecznie / liczbaOsob |
-| zatrudnienie | string | Status zatrudnienia | "umowa_o_prace", "dzialalnosc", "umowa_zlecenie", "bezrobotny", "emeryt" |
+| zatrudnienie | string | Status zatrudnienia | "umowa_o_prace", "dzialalnosc", "umowa_zlecenie", "bezrobotny", "emeryt", "rolnik" |
 | niepelnosprawnosc | string | Orzeczenie o niepełnosprawności | "brak", "lekki", "umiarkowany", "znaczny" |
 | wlasnosc | string | Sytuacja mieszkaniowa | "mieszkanie", "dom", "wynajem", "rodzina" |
 | wojewodztwo | string | Województwo | "mazowieckie", "malopolskie", "slaskie", "wielkopolskie", "dolnoslaskie", "inne" |
 | prowadzDzialalnosc | boolean | Czy prowadzi działalność gospodarczą | true/false |
 | pierwszaDzialalnosc | boolean | Czy to pierwsza działalność | true/false |
-| dataDzialalnosci | string? | Data rejestracji działalności (ISO) | "2023-01-15" |
+| dataDzialalnosci | string? | Data rejestracji działalności (ISO); od niej zależą Ulga na Start i preferencyjny ZUS | "2023-01-15" |
 | pkd | string[]? | Kody PKD działalności | ["62.01", "73.11"] |
 | ciaza | boolean? | Ciąża w gospodarstwie domowym | true/false |
 | student | boolean? | Czy jest studentem | true/false |

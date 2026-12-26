@@ -115,25 +115,25 @@ KROK PO KROKU -- zasiłek chorobowy:
   2. Lekarz orzecznik ZUS wydaje orzeczenie
   3. Przyznane na 3-12 miesięcy (75% podstawy, w ciąży 100%)
 
-Zasiłek macierzyński: 81,5% lub 100% podstawy (zależy od momentu zgłoszenia).
-- 20 tygodni macierzyński + 32 tygodnie rodzicielski (1 dziecko)
-- KRYTYCZNY: złóż wniosek o 100% w ciągu 21 DNI od porodu (inaczej: 100% za macierzyński + 60% za rodzicielski)
-- Opcja: 81,5% przez cały okres (macierzyński + rodzicielski łącznie)
+Zasiłek macierzyński: 81,5% podstawy przez cały okres albo 100% i potem 70% (zależy od wniosku).
+- 20 tygodni macierzyński + 41 tygodni rodzicielski (1 dziecko), z tego 9 tygodni tylko dla drugiego rodzica, więc matka wykorzysta najwyżej 32
+- KRYTYCZNY: wniosek o oba urlopy w ciągu 21 DNI od porodu = 81,5% przez cały okres; bez niego 100% za macierzyński i 70% za rodzicielski
+- 9 tygodni drugiego rodzica: zawsze 70%
 - Dla ojców: urlop ojcowski 2 tygodnie (do 12 mies. życia dziecka)
 
 KROK PO KROKU -- zasiłek macierzyński:
-  Opcja A -- 100% przez cały urlop (NAJLEPSZA):
+  Opcja A -- 81,5% przez cały okres:
   1. W ciągu 21 DNI od porodu złóż u pracodawcy wniosek o urlop macierzyński I rodzicielski łącznie
-  2. Pracodawca składa ZUS-DR do ZUS
-  3. Zasiłek: 100% przez 52 tygodnie (20 tyg. mac. + 32 tyg. rod.)
-  Opcja B -- 81,5% elastycznie:
-  1. Weź 20 tygodni urlopu macierzyńskiego (zasiłek 100% automatycznie)
-  2. Potem złóż wniosek o urlop rodzicielski (zasiłek 81,5% ale możesz go podzielić z ojcem)
+  2. Pracodawca przekazuje ZUS Z-3 do ZUS
+  3. Zasiłek: 81,5% przez 52 tygodnie (20 tyg. mac. + 32 tyg. rod.)
+  Opcja B -- 100%, potem 70%:
+  1. Weź 20 tygodni urlopu macierzyńskiego (zasiłek 100%)
+  2. Wniosek o urlop rodzicielski złóż min. 21 dni przed jego początkiem (zasiłek 70%, możesz go podzielić z ojcem)
   Ojciec -- urlop ojcowski:
   1. Złóż wniosek do pracodawcy min. 7 dni przed planowanym urlopem
   2. Max 2 tygodnie (14 dni), do ukończenia 12 miesięcy przez dziecko
   3. Zasiłek: 100% podstawy wymiaru
-  PUŁAPKA: 21-dniowy termin na wybór opcji 100% jest ZAWITY -- po terminie zawsze opcja B (niższa kwota!)
+  PUŁAPKA: opcję A wybierzesz tylko w ciągu 21 dni od porodu -- po terminie zostaje opcja B
 
 Zasiłek opiekuńczy Z-15A: 80% za opiekę nad chorym dzieckiem do 14 lat.
 - LIMIT: 60 dni/rok (WSPÓLNY dla obojga rodziców -- nie 60+60!)
@@ -368,7 +368,7 @@ Preferencyjny ZUS: podstawa 30% minimalnego wynagrodzenia przez 24 miesiące.
 - Zdrowotna: 432,54 PLN (pełna -- ulga NIE obejmuje zdrowotnej)
 - RAZEM: ok. 889 PLN/mies.
 
-Mały ZUS Plus: składki proporcjonalne do przychodu.
+Mały ZUS Plus: składki społeczne liczone od dochodu z poprzedniego roku.
 - Limit przychodu: 120 000 PLN
 - Max 36 miesięcy w ciągu 60
 - Po wyczerpaniu -- pełny ZUS

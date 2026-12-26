@@ -152,8 +152,9 @@ Okresy:
 - 9 tygodni urlopu rodzicielskiego jest NIEPRZENOSZALNE na drugiego rodzica (obowiązuje od 2023)
 
 Wysokość:
-- 81.5% podstawy za cały czas (jeśli wniosek złożono do 21 dni po porodzie)
-- 100% przez pierwsze 6 tyg. + 60% przez pozostały czas (jeśli wniosek po terminie)
+- 81,5% podstawy za cały czas (jeśli wniosek o oba urlopy złożono do 21 dni po porodzie)
+- 100% za urlop macierzyński i 70% za rodzicielski (bez takiego wniosku)
+- 70% za 9 tygodni rodzicielskiego tylko dla drugiego rodzica
 `,
     faq: `
 P: Ojciec dziecka może wziąć urlop macierzyński?
@@ -266,31 +267,32 @@ O: Przyznawana na czas określony lub nieokreślony -- zależy od orzeczenia. Tr
   'mama-4-plus': {
     formularzOpis: `
 Formularz ZUS ERSU -- wniosek o rodzicielskie świadczenie uzupełniające ("Mama 4+").
-Składa się w oddziale ZUS lub przez PUE ZUS.
+Składa się w oddziale ZUS, a przy ubezpieczeniu rolniczym w KRUS.
 
 Część I -- dane wnioskodawcy: imię, nazwisko, PESEL, adres, konto bankowe
 Część II -- informacja o dzieciach: liczba wychowanych dzieci, imiona, nazwiska, daty urodzenia, czy dzieci żyją
 Część III -- historia zatrudnienia: czy wnioskodawca ma jakiekolwiek prawo do emerytury/renty z ZUS lub KRUS
 Część IV -- dokumenty dołączane:
-- Akty urodzenia każdego z 4 (lub więcej) dzieci
+- Numery PESEL dzieci (akt urodzenia tylko zagraniczny, gdy dziecka nie ma w polskim rejestrze stanu cywilnego)
+- Oświadczenie o sytuacji osobistej, rodzinnej, majątkowej i materialnej (ZUS ERU)
 - Jeśli dzieci już dorosłe: może być potrzebne potwierdzenie, że to wnioskodawca je wychowywał
 - Jeśli ojciec wnioskuje: akt zgonu matki lub wyrok sądu potwierdzający opiekę
 
-WAŻNE: świadczenie UZUPEŁNIA emeryturę/rentę do kwoty minimalnej (1780,96 PLN brutto), nie zastępuje.
+WAŻNE: świadczenie UZUPEŁNIA emeryturę/rentę do kwoty minimalnej (1978,49 PLN brutto od marca 2026), nie zastępuje.
 Jeśli masz już emeryturę powyżej minimalnej -- nie dostaniesz nic.
 `,
     szczegolyKwalifikacji: `
 Warunki:
-- Matka: urodziła i wychowała co najmniej 4 dzieci
-- Ojciec: wychowywał co najmniej 4 dzieci (matka dzieci nie żyje lub porzuciła dzieci)
+- Matka: urodziła i wychowała albo wychowała co najmniej 4 dzieci
+- Ojciec: wychował co najmniej 4 dzieci, tylko gdy matka zmarła, porzuciła dzieci albo długo ich nie wychowywała
 - Wiek: kobieta 60+, mężczyzna 65+
 - Brak prawa do emerytury lub renty w wysokości co najmniej minimalnej emerytury
 
-Kwota 2026: uzupełnienie do 1780,96 PLN brutto miesięcznie.
-Jeśli masz emeryturę 1200 PLN -- dostaniesz dopełnienie 580,96 PLN.
-Jeśli masz emeryturę 1900 PLN -- świadczenie ci nie przysługuje.
+Kwota 2026: uzupełnienie do 1978,49 PLN brutto miesięcznie.
+Jeśli masz emeryturę 1200 PLN -- dostaniesz dopełnienie 778,49 PLN.
+Jeśli masz emeryturę 2000 PLN -- świadczenie ci nie przysługuje.
 
-Świadczenie jest NIEZALEŻNE od stażu pracy.
+Świadczenie jest uznaniowe: Prezes ZUS (KRUS) może odmówić, nawet gdy warunki są spełnione.
 `,
     zrodlo: 'https://www.zus.pl/swiadczenia/rodzicielskie-swiadczenie-uzupelniajace -- pobrano 2026-05-13',
   },
@@ -463,7 +465,7 @@ KOSINIAKOWE vs. ZASIŁEK MACIERZYŃSKI:
 JEŚLI masz umowę zlecenie BEZ dobrowolnego ubezpieczenia chorobowego -- masz prawo do kosiniakowego.
 JEŚLI masz umowę zlecenie Z dobrowolnym ubezpieczeniem chorobowym -- masz prawo do zasiłku macierzyńskiego (większe pieniądze).
 
-Kosiniakowe nie przysługuje osobom pobierającym zasiłek dla bezrobotnych.
+Matka, która pobiera zasiłek dla bezrobotnych, dostaje różnicę między 1000 PLN a tym zasiłkiem, więc przy pełnym zasiłku może wyjść zero.
 `,
     zrodlo: 'https://www.gov.pl/web/rodzina/swiadczenie-rodzicielskie -- pobrano 2026-05-13',
   },
@@ -798,35 +800,28 @@ Jesli zloze wniosek po terminie (korekta PIT): 1,5% przepada na budzet.
 
   'ulga-termomodernizacyjna': {
     formularzOpis: `
-Formularz PIT/O -- zalacznik do PIT-36 lub PIT-37.
-Czesc B.1 -- Ulga termomodernizacyjna:
-- Kwota wydatkow na termomodernizacje (maksymalnie 53.000 PLN na podatnika)
-- Typ wydatkow: ocieplenie, wymiana okien, nowe zrodlo ciepla (pompa ciepla, kociol gazowy, etc.), panele fotowoltaiczne
+Formularz PIT/O, załącznik do PIT-36, PIT-37, PIT-36L albo PIT-28 (ryczałt).
+Wpisujesz kwotę wydatków na termomodernizację, najwyżej 53 000 PLN na podatnika.
 
-DOKUMENTY DO ZACHOWANIA (nie dolacza sie do PIT, ale trzeba miec na wezwanie US):
-- Faktury VAT od wykonawcow (musza zawierac NIP wykonawcy, opis roboty)
-- Umowy z wykonawcami
+DOKUMENTY DO ZACHOWANIA (nie dołącza się ich do PIT, ale urząd może o nie poprosić):
+- Faktury od czynnego podatnika VAT
 
-UWAGA: trzeba byc WLASCICIELEM lub WSPOLWLASCICIELEM budynku jednorodzinnego.
-Najem lub spoldzielcze lokatorskie prawo do lokalu: ulga NIE przyslugi.
+Trzeba być WŁAŚCICIELEM albo WSPÓŁWŁAŚCICIELEM domu jednorodzinnego (także w zabudowie szeregowej i bliźniaczej).
+Mieszkanie w bloku i najem: ulga nie przysługuje.
 `,
     szczegolyKwalifikacji: `
-Limit: 53.000 PLN na podatnika (jezeli malzenstwo rozlicza sie wspolnie, kazdy ma limit 53.000 PLN = 106.000 PLN lacznie).
+Limit: 53 000 PLN na podatnika na wszystkie takie inwestycje łącznie (małżonkowie razem do 106 000 PLN).
 
-Mozna odliczac wydatki na:
-- Ocieplenie scian, stropow, dachow
-- Wymiane okien, drzwi zewnetrznych
-- Nowe zrodlo ciepla (pompa ciepla, kociol gazowy/olejowy klasy 5, kociol na pelet klasy 5, ogrzewanie elektryczne)
-- Panele fotowoltaiczne
-- Wentylacja mechaniczna z odzyskiem ciepla
+Można odliczyć m.in.: ocieplenie, wymianę okien, drzwi i bram garażowych, pompę ciepła, kocioł na biomasę,
+przyłącze do sieci ciepłowniczej, panele fotowoltaiczne, magazyn energii, kolektory słoneczne, wentylację z odzyskiem ciepła.
 
-NIE mozna odliczac:
-- Remontu (tynkowanie, malowanie) bez zwiazku z termomodernizacja
-- Kotlow weglowych (nawet nowych)
+NIE można odliczyć: kotłów gazowych i olejowych (od 2025 r.), kotłów węglowych, klimatyzatora,
+remontu bez związku z termomodernizacją oraz części zapłaconej z dotacji.
 
-Ulga moze byc rozliczana przez kilka lat, jesli nie zmiesci sie w jednym roku (nie ma terminu wyczerpania).
+Inwestycję trzeba zakończyć w ciągu 3 lat od końca roku pierwszego wydatku.
+Czego nie odliczysz od razu, odliczysz w kolejnych latach, najdłużej przez 6 lat od końca roku pierwszego wydatku.
 `,
-    zrodlo: 'https://www.podatki.gov.pl/pit/ulgi-odliczenia-i-zwolnienia/ulga-termomodernizacyjna/ -- pobrano 2026-05-13',
+    zrodlo: 'https://www.podatki.gov.pl/ulgi-i-odliczenia/ulga-termomodernizacyjna-pit-kto-i-ile-moze-odliczyc -- sprawdzono 2026-12-26',
   },
 
   'ulga-rehabilitacyjna': {
@@ -907,11 +902,10 @@ Mozna miec jednoczesnie IKE i IKZE (i PPK i PPE).
     formularzOpis: `
 ULGA NA START -- brak osobnego formularza, dziala automatycznie przez pierwsze 6 miesiecy dzialalnosci.
 
-Przy rejestracji DG w CEIDG: domyslnie stosuje sie ulge na start.
-Rejestracja ubezpieczenia: tylko ZUS ZZA (ubezpieczenie zdrowotne), BEZ spolecznych.
+Rejestracja ubezpieczenia: tylko ZUS ZZA (ubezpieczenie zdrowotne, kod od 05 40) w ciagu 7 dni od startu firmy, BEZ spolecznych.
 
 PRZY PRZEJSCIU NA PREFERENCYJNY ZUS (po 6 mies.):
-- Formularz ZUS ZUA -- zgloszenie do ubezpieczen spolecznych na preferencyjnych skladkach
+- Najpierw wyrejestrowanie ZUS ZWUA (kod od 05 40), potem formularz ZUS ZUA (kod od 05 70) -- zgloszenie do ubezpieczen spolecznych na preferencyjnych skladkach
 - Termin: w ciagu 7 dni od zakonczenia 6-miesecznego okresu ulgi na start
 
 UWAGA: dlugosc okresu ulgi na start liczy sie w MIESIACACH od dnia rozpoczecia dzialalnosci, nie od rejestracji w CEIDG.
@@ -947,15 +941,11 @@ Dodatkowo ZUS DRA -- deklaracja rozliczeniowa: skladana co miesiac do 20. dnia k
     szczegolyKwalifikacji: `
 PREFERENCYJNY ZUS -- przez 24 miesiace (po 6 mies. ulgi na start LUB od razu po zarejestrowaniu DG jesli nie korzystalo sie z ulgi na start):
 
-Podstawa wymiaru 2026: 1272 PLN (30% minimalnego wynagrodzenia)
-Skladki przyblizone (2026):
-- Emerytalna 19,52%: 248,39 PLN
-- Rentowa 8%: 101,76 PLN
-- Chorobowa 2,45% (dobrowolna): 31,16 PLN
-- Wypadkowa 1,67%: 21,24 PLN
+Podstawa wymiaru 2026: 1441,80 PLN (30% minimalnego wynagrodzenia), od 1 stycznia 2027: 1485 PLN
+Skladki spoleczne razem z chorobowa (2026): ok. 456 PLN/mies.
 - Zdrowotna: 9% dochodu (min. 432,54 PLN od lutego 2026)
 
-Po 24 mies.: pelny ZUS (podstawa = 60% przecietnego wynagrodzenia, ok. 2547 PLN w 2026 --> skladki ~1400 PLN/mies).
+Po 24 mies.: pelny ZUS (podstawa 5652 PLN w 2026, skladki spoleczne z chorobowa ok. 1927 PLN/mies.).
 Mozliwosci dalej: Maly ZUS Plus (jesli przychod do 120.000 PLN rocznie).
 `,
     zrodlo: 'https://www.biznes.gov.pl/pl/portal/00126 -- pobrano 2026-05-13',
@@ -963,31 +953,24 @@ Mozliwosci dalej: Maly ZUS Plus (jesli przychod do 120.000 PLN rocznie).
 
   'maly-zus-plus': {
     formularzOpis: `
-Formularz ZUS DRA czesc II lub ZUS RCA czesc II -- deklaracja przy skladaniu miesiecznej rozliczenia.
-Rejestracja: formularz ZUS ZUA z kodem tytulu ubezpieczenia 05 90 (Maly ZUS Plus).
+Zgłoszenie: ZUS ZWUA i ZUS ZUA z kodem od 05 90 albo 05 92, potem ZUS DRA część II z przychodem i dochodem.
 
-TERMIN REJESTRACJI: w ciagu 7 dni od 1 lutego (Maly ZUS Plus mozna stosowac od 1 stycznia, ale zgloszenie musi byc do 8 lutego).
-Mozna tez przystapic po zakonczeniu preferencyjnego ZUS.
+TERMIN: do 31 stycznia danego roku. Kto spełni warunki w trakcie roku (np. po preferencyjnym ZUS), zgłasza się w ciągu 7 dni.
 
-DOKUMENTY:
-- Ewidencja przychodow za poprzedni rok (lub KPiR)
-- Obliczenie podstawy: (roczny przychod / 365 * 30 * 0.5), min. 1272 PLN, max. 60% przecietnego wynagrodzenia
+DOKUMENTY: przychód i dochód firmy z poprzedniego roku kalendarzowego.
 `,
     szczegolyKwalifikacji: `
-Warunek: roczny przychod z DG za poprzedni rok nie wiekszy niz 120.000 PLN.
+Warunek: w poprzednim roku firma działała co najmniej 60 dni i miała przychód do 120 000 PLN.
 
-MALY ZUS PLUS -- podstawa wymiaru:
-= (roczny przychod / liczba dni DG) x 30 x 0.5
-Przyklad: przychod 60.000 PLN, pelny rok (365 dni):
-= (60.000/365) x 30 x 0.5 = 2465 PLN podstawa
-Skladki od 2465 PLN (nizsze niz pelny ZUS, wyzsze niz preferencyjny).
+PODSTAWA SKŁADEK SPOŁECZNYCH: połowa przeciętnego miesięcznego DOCHODU z poprzedniego roku, w 2026 r. od 1441,80 PLN do 5652 PLN.
+Przychód służy tylko do sprawdzenia limitu 120 000 PLN (przy ryczałcie za dochód uznaje się 50% przychodu).
 
-Limit: max 5 lat stosowania Malego ZUS Plus (niekoniecznie kolejnych).
-Jesli w jednym roku przychod przekroczy 120.000 PLN -- w nastepnym wychodzi sie z Malego ZUS Plus.
+Limit: 36 miesięcy w ciągu 60 miesięcy prowadzenia firmy. Od 2026 r. wszyscy liczą limit od nowa.
 
-Uwaga: Maly ZUS Plus nie dotyczy skladki zdrowotnej (ona jest od dochodu, osobno).
+Nie skorzysta osoba, która robi dla byłego pracodawcy to samo, co na etacie w tym lub zeszłym roku, i osoba na karcie podatkowej ze zwolnieniem z VAT.
+Mały ZUS Plus nie dotyczy składki zdrowotnej (liczy się ją osobno).
 `,
-    zrodlo: 'https://www.zus.pl/firmy/przedsiebiorco-to-ciebie-dotyczy/maly-zus-plus -- pobrano 2026-05-13',
+    zrodlo: 'https://www.biznes.gov.pl/pl/portal/00284 -- sprawdzono 2026-12-26',
   },
 
   'emerytura-rolnicza': {
@@ -1220,29 +1203,24 @@ UWAGA: rolnik pobierajacy zasilek macierzynski z KRUS NIE MOZE jednoczesnie pobi
 
   'wakacje-skladkowe': {
     formularzOpis: `
-Wakacje skladkowe (przerwa w skladkach ZUS dla samozatrudnionych) -- wniosek przez PUE ZUS lub CEIDG.
-Kod tytulu ubezpieczenia pozostaje taki sam, skladana deklaracja ZUS DRA z zerowym skladkami.
+Wniosek RWS przez PUE ZUS (eZUS).
 
-TERMIN WNIOSKU: do konca miesiaca POPRZEDZAJACEGO miesiac wakacji.
-Przyklad: jesli chcesz "wakacje" we wrzesniu -- wniosek do 31 sierpnia.
-
-POLA: data miesiaca ulgi, potwierdzenie ze DG jest aktywna i spelnia warunki.
+TERMIN: w miesiącu POPRZEDZAJĄCYM wybrany miesiąc zwolnienia. Wniosek złożony w wybranym miesiącu jest spóźniony.
+Przykład: wakacje we wrześniu, wniosek od 1 do 31 sierpnia.
 `,
     szczegolyKwalifikacji: `
-Kto moze skorzystac z wakacji skladkowych:
-- Osoby prowadzace DG i oplacajace wlasne skladki ZUS (nie pracodawcy)
-- Przychod za poprzedni rok nie przekroczyl 2 milionow PLN
-- DG nie jest zawieszona
+Kto może skorzystać:
+- Firma zgłasza do ubezpieczeń najwyżej 10 osób razem z właścicielem (w miesiącu przed wnioskiem)
+- Przychód do 2 mln EUR w co najmniej jednym z dwóch ostatnich lat
+- W miesiącu przed wnioskiem opłacasz z firmy składki społeczne (sama Ulga na Start nie wystarczy)
+- Od początku zeszłego roku nie robisz dla byłego pracodawcy tego samego, co na etacie
 
 Zasady:
-- RAZ w roku mozna "zawiesic" skladki spoleczne na 1 miesiac (lipiec, sierpien, wrzesien lub grudzien -- wybierasz)
-- W tym miesiacu NIE placi sie: emerytalnej, rentowej, wypadkowej, chorobowej
-- Placi sie nadal: skladke zdrowotna (9% dochodu, min. 432,54 PLN od lutego 2026)
-- Za miesiac przerwy: brak ubezpieczenia chorobowego (nie mozna isc na chorobowe)
-
-Wakacje skladkowe SUMUJA sie z innymi ulgami (mozna byc na Malym ZUS Plus i jednoczesnie skorzystac z wakacji).
+- RAZ w roku kalendarzowym, dowolnie wybrany miesiąc
+- W tym miesiącu nie płacisz składek społecznych za siebie, składkę zdrowotną płacisz normalnie
+- Oszczędność w 2026: ok. 1927 PLN przy pełnym ZUS, ok. 456 PLN przy preferencyjnym
 `,
-    zrodlo: 'https://www.zus.pl/firmy/wakacje-od-zus -- pobrano 2026-05-13',
+    zrodlo: 'https://www.zus.pl/-/zwolnienie-z-opłacania-składek-zus-wakacje-składkowe -- sprawdzono 2026-12-26',
   },
 
   'opieka-75-plus': {
@@ -1921,14 +1899,13 @@ Staz liczony u TEGO pracodawcy (nie calkowity staz pracy w zyciu)
 
 MAKSIMUM:
 - 15-krotnosc minimalnego wynagrodzenia
-- W 2026 r.: 15 x 4806 PLN = 72 090 PLN brutto
+- W 2026 r.: 15 x 4806 PLN = 72 090 PLN brutto, od 1 stycznia 2027: 15 x 4950 PLN = 74 250 PLN (liczy sie dzien rozwiazania umowy)
 
 KIEDY WYPLACANA:
-- W dniu rozwiazania stosunku pracy lub przy ostatniej wyplacie wynagrodzenia
+- Przy rozwiazaniu umowy, bez wniosku pracownika
 
 ODPRAWA A OPODATKOWANIE:
 - Odprawa jest opodatkowana PIT (wlaczana do dochodu)
-- Podlega tez skladkom ZUS (inaczej niz odprawa emerytalna)
 `,
     faq: `
 P: Pracodawca powiedzial ze jestem zwolniony "za porozumieniem stron". Czy dostane odprawa?
@@ -1941,7 +1918,7 @@ P: Firma ma 15 pracownikow. Czy moge dostac odprawa?
 O: NIE. Odprawa z tej ustawy przysluguje tylko przy firmach zatrudniajacych minimum 20 pracownikow.
 
 P: Pracodawca nie chce wyplacic odprawy. Co robic?
-O: Zloz skarge do Panstwowej Inspekcji Pracy (pip.gov.pl) -- bezplatna i mozliwa anonimowo. Alternatywnie: pozew do sadu pracy -- koszt to 30 PLN lub zero przy niskich zarobkach.
+O: Zloz skarge do Panstwowej Inspekcji Pracy (pip.gov.pl) -- bezplatna, a inspekcja nie ujawni pracodawcy, kto ja zlozyl, bez Twojej pisemnej zgody. Alternatywnie: pozew do sadu pracy.
 
 P: Czy odprawa wlicza sie do dochodu przy innych swiadczeniach?
 O: TAK, odprawa jest opodatkowanym przychodem ze stosunku pracy i wlicza sie do dochodu.

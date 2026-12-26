@@ -145,6 +145,7 @@ export function ChatWindow({
       if (!b) continue;
       lines.push('', `## ${b.nazwa}`, '');
       lines.push(`**Status:** ${r.status === 'PRZYSLUGUJE' ? 'Pewne' : 'Możliwe'}`);
+      if (b.warunekDodatkowy) lines.push(`**Sprawdź warunek:** ${b.warunekDodatkowy}`);
       lines.push(`**Kwota:** ${b.kwota}`);
       lines.push(`**Termin:** ${b.wniosek.terminRealizacji}`);
       if (b.wniosek.formularz) lines.push(`**Formularz:** ${b.wniosek.formularz}`);
@@ -176,7 +177,7 @@ export function ChatWindow({
       if (!b) return '';
       const sc = r.status === 'PRZYSLUGUJE' ? 'status-pewne' : 'status-mozliwe';
       const st = r.status === 'PRZYSLUGUJE' ? 'PEWNE' : 'MOŻLIWE';
-      return `<div class="benefit"><h2>${b.nazwa}</h2><span class="${sc}">${st}</span> <span class="kwota">${b.kwota}</span><h3>Dokumenty</h3><ul>${b.wniosek.dokumenty.map(d => `<li>${d}</li>`).join('')}</ul><h3>Kroki</h3><ol>${b.wniosek.kroki.map(k => `<li>${k}</li>`).join('')}</ol>${b.wniosek.pulapki.length > 0 ? `<h3>Uwagi</h3><ul>${b.wniosek.pulapki.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}<div class="source">Źródło: <a href="${b.zrodloUrl}">${b.zrodloNazwa}</a></div></div>`;
+      return `<div class="benefit"><h2>${b.nazwa}</h2><span class="${sc}">${st}</span> <span class="kwota">${b.kwota}</span>${b.warunekDodatkowy ? `<p>Sprawdź warunek: ${b.warunekDodatkowy}</p>` : ''}<h3>Dokumenty</h3><ul>${b.wniosek.dokumenty.map(d => `<li>${d}</li>`).join('')}</ul><h3>Kroki</h3><ol>${b.wniosek.kroki.map(k => `<li>${k}</li>`).join('')}</ol>${b.wniosek.pulapki.length > 0 ? `<h3>Uwagi</h3><ul>${b.wniosek.pulapki.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}<div class="source">Źródło: <a href="${b.zrodloUrl}">${b.zrodloNazwa}</a></div></div>`;
     }).join('');
 
     const html = `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><title>Moje świadczenia</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:0 auto;padding:20px 32px;color:#111;font-size:14px}h1{font-size:22px;margin-bottom:4px}.meta{font-size:12px;color:#666;margin-bottom:24px}.benefit{margin-bottom:32px;page-break-inside:avoid;border-top:1px solid #e0e0e0;padding-top:20px}h2{font-size:17px;margin:0 0 8px}h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#555;margin:12px 0 6px}ul,ol{margin:0;padding-left:20px;line-height:1.6}.status-pewne{display:inline-block;font-size:11px;font-weight:600;color:#2d6b2a;background:#e3ecdc;padding:2px 10px;border-radius: 2px}.status-mozliwe{display:inline-block;font-size:11px;font-weight:600;color:#a05a1a;background:#fdebd0;padding:2px 10px;border-radius: 2px}.kwota{font-size:14px;font-weight:500;margin-left:8px}.source{font-size:11px;color:#999;margin-top:10px}.source a{color:#999}@media print{body{padding:0}}</style></head><body><h1>Moje świadczenia i ulgi</h1><div class="meta">wezmezadarmo.com | ${new Date().toLocaleDateString('pl-PL')} | ${results.length} świadczeń<br>Informacja orientacyjna, nie decyzja urzędowa.</div>${benefitsHtml}</body></html>`;

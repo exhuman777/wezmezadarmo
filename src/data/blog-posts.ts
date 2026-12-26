@@ -181,9 +181,9 @@ Dlaczego pomijane: nowość od 2025, wiele osób nie wie że może wnioskować.
 
 ## 8. Mały ZUS Plus (dla JDG) - oszczędność ~15 000 PLN rocznie
 
-Możliwość opłacania niższych składek społecznych ZUS proporcjonalnie do przychodu. Próg: przychód roczny do 120 000 PLN.
+Możliwość opłacania niższych składek społecznych ZUS, liczonych od dochodu z poprzedniego roku. Próg: przychód roczny do 120 000 PLN.
 
-OD 2026 nowa zasada: 36 miesięcy obniżonych składek w każdym 60-miesięcznym okresie (czyli 3 lata wolniej, potem 2 lata pełnego ZUS, powrót do ulgi).
+OD 2026 nowa zasada: 36 miesięcy obniżonych składek w każdym 60-miesięcznym okresie prowadzenia firmy. Po wykorzystaniu limitu ulga wraca w następnym takim okresie.
 
 Roczna oszczędność dla mikroprzedsiębiorcy: ~12 000 - 18 000 PLN. Wniosek elektronicznie przez PUE ZUS do 31 stycznia każdego roku.
 

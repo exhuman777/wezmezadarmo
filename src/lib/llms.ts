@@ -47,7 +47,7 @@ const INNE_I_SUBDOMENY: Link[] = [
 const KANALY: Partial<Record<ApplicationChannel, string>> = {
   PUE_ZUS: 'PUE ZUS (eZUS)', ePUAP: 'ePUAP', EMPATIA: 'portal Emp@tia', BANK: 'bankowość internetowa', MOPS: 'MOPS lub GOPS',
   URZAD_GMINY: 'urząd gminy', POZ: 'przychodnia POZ', URZAD_SKARBOWY: 'urząd skarbowy (PIT)', PUP: 'powiatowy urząd pracy',
-  UCZELNIA: 'uczelnia', WFOSIGW: 'WFOŚiGW', ONLINE: 'online', ARiMR: 'ARiMR',
+  UCZELNIA: 'uczelnia', WFOSIGW: 'WFOŚiGW', ONLINE: 'online', ARiMR: 'ARiMR', ZUS: 'oddział ZUS', PRACODAWCA: 'pracodawca',
 };
 
 function liczba(n: number, formy: [string, string, string]): string {

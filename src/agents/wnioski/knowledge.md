@@ -73,7 +73,7 @@ Cel: świadczenie dla rodziców 4+ dzieci
 Warunki: urodzenie i wychowanie min. 4 dzieci + wiek emerytalny (K:60, M:65)
 Kwota: 1 978,49 PLN brutto (równowartość najniższej emerytury po waloryzacji 2026)
 Tata 4+: tylko jeśli matka zmarła, porzuciła dzieci lub zaprzestała wychowywania
-Dokumenty: akty urodzenia dzieci, oświadczenie o wychowywaniu, dokumenty potwierdzające sytuację ojca (jeśli dotyczy)
+Dokumenty: numery PESEL dzieci (akt urodzenia tylko zagraniczny), oświadczenie o wychowywaniu, dokumenty potwierdzające sytuację ojca (jeśli dotyczy)
 PDF: NIE (oświadczenie tekstowe)
 
 === ZUS Z-3 (Zaświadczenie płatnika) ===
@@ -137,7 +137,7 @@ Dokumenty:
 - Numer konta bankowego
 Pułapki:
 - Wyklucza się z zasiłkiem macierzyńskim (ZUS)
-- Nie przysługuje jeśli pobrałeś zasiłek dla bezrobotnych za ten sam okres
+- Matka z zasiłkiem dla bezrobotnych dostaje tylko różnicę między 1 000 PLN a tym zasiłkiem (może wyjść zero)
 PDF: TAK (formularz gminy, różni się między gminami)
 
 === PUP -- Jednorazowe środki na podjęcie JDG ===
