@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/pro/pro.css" />
         {/* Pasek zgody + Google Analytics 4 w Consent Mode v2 (zgoda.js, kopia z ~/Projekty/Produkty/zgoda-cookies):
-            bez zgody tag Google się nie wczytuje (zgoda.js 1.4, tryb podstawowy); decyzja w localStorage `zgoda-cookies-v1`, ponowne otwarcie linkiem data-zgoda-zmien w stopce. */}
+            bez zgody tag Google się nie wczytuje (zgoda.js 1.4.1, tryb podstawowy); decyzja w localStorage `zgoda-cookies-v1`, ponowne otwarcie linkiem data-zgoda-zmien w stopce. */}
         <script src="/zgoda.js" data-ga="G-56JLCGE38M" data-polityka="/polityka-prywatnosci" async />
       </head>
       <body>
