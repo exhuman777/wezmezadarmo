@@ -4,6 +4,8 @@
  * Public, no auth.
  */
 
+import { swiezyFetch } from './swiezyFetch';
+
 const BASE = 'https://api.sejm.gov.pl/eli';
 
 export interface EliAct {
@@ -51,10 +53,9 @@ export async function fetchRecentChanges(opts?: { keywords?: string[]; limit?: n
   const limit = opts?.limit ?? 50;
   // Bieżący rok (wcześniej na sztywno 2026: od stycznia lista byłaby pusta)
   const year = new Date().getFullYear();
-  const res = await fetch(`${BASE}/acts/DU/${year}?limit=${limit}&offset=0`, {
+  const res = await swiezyFetch(`${BASE}/acts/DU/${year}?limit=${limit}&offset=0`, 1800, {
     signal: AbortSignal.timeout(10_000),
     headers: { Accept: 'application/json', 'User-Agent': 'wezmezadarmo/1.0' },
-    next: { revalidate: 1800 },
   });
   if (!res.ok) throw new Error(`ELI API error: ${res.status}`);
   const data = await res.json();

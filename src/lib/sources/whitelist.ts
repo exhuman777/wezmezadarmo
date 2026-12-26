@@ -5,6 +5,8 @@
  * Use cases: pre-payment verification for B2B invoices > 15k PLN (mandatory).
  */
 
+import { swiezyFetch } from './swiezyFetch';
+
 const BASE = 'https://wl-api.mf.gov.pl/api';
 
 export interface WhitelistSubject {
@@ -44,10 +46,9 @@ export async function searchByNip(nip: string, dateIso?: string): Promise<Whitel
   const cleanNip = nip.replace(/\D/g, '');
   if (cleanNip.length !== 10) throw new WhitelistInvalidNipError('LENGTH');
 
-  const res = await fetch(`${BASE}/search/nip/${cleanNip}?date=${date}`, {
+  const res = await swiezyFetch(`${BASE}/search/nip/${cleanNip}?date=${date}`, 21600, {
     signal: AbortSignal.timeout(10_000),
     headers: { Accept: 'application/json' },
-    next: { revalidate: 21600 },
   });
 
   // 400 = niepoprawny NIP (zla suma kontrolna), 404 = nie znaleziono
@@ -67,10 +68,9 @@ export async function checkAccount(nip: string, account: string, dateIso?: strin
   const date = dateIso ?? new Date().toISOString().slice(0, 10);
   const cleanNip = nip.replace(/\D/g, '');
   const cleanAccount = account.replace(/\D/g, '');
-  const res = await fetch(`${BASE}/check/nip/${cleanNip}/bank-account/${cleanAccount}?date=${date}`, {
+  const res = await swiezyFetch(`${BASE}/check/nip/${cleanNip}/bank-account/${cleanAccount}?date=${date}`, 21600, {
     signal: AbortSignal.timeout(10_000),
     headers: { Accept: 'application/json' },
-    next: { revalidate: 21600 },
   });
   if (!res.ok) throw new Error(`Whitelist check error: ${res.status}`);
   const data = await res.json();

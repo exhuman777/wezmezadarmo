@@ -102,6 +102,7 @@ API:
 - `/api/aktualnosci/` -- publiczne aktualności RSS (`/api/aktualnosci/feeds` firm: 410)
 - `/api/dotacje/` -- wyłączone (410) poza cronem daily-scrape
 - `/api/ceidg/` -- integracja z rejestrem firm CEIDG
+- dane bieżące w `src/lib/sources/` (GIOŚ, IMGW, NBP, biała lista VAT, kolejki NFZ, ELI) pobiera `swiezyFetch` (`swiezyFetch.ts`), nie `next: { revalidate }`, bo tamta pamięć oddaje po przerwie stary wynik
 - `/api/agent/` -- wyłączone (410)
 - `/api/digest/` -- wyłączone (410), digest kont nie wychodzi
 - `/api/narzedzia/lead` i `/api/narzedzia/potwierdz` -- formularz NIP (walidacja `src/lib/narzedzia/walidacja.ts`: e-mail bez plusa i domen jednorazowych, telefon PL, zgody) i link z maila (Resend; tryb testowy `NARZEDZIA_TRYB_TESTOWY=1` zwraca `linkTestowy`)

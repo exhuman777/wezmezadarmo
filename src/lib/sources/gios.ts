@@ -4,6 +4,8 @@
  * NOTE: v1 API uses Polish field names in response (Lista stacji pomiarowych, AqIndex, etc.)
  */
 
+import { swiezyFetch } from './swiezyFetch';
+
 const BASE = 'https://api.gios.gov.pl/pjp-api/v1/rest';
 
 export interface GiosStation {
@@ -101,10 +103,9 @@ function pollutantLevel(aqi: RawAqi, indicator: string): string | null {
 
 export async function getAirIndex(stationId: number): Promise<GiosAqi> {
   // GIOŚ v1 zwraca application/ld+json -- Accept: application/json daje 406
-  const res = await fetch(`${BASE}/aqindex/getIndex/${stationId}`, {
+  const res = await swiezyFetch(`${BASE}/aqindex/getIndex/${stationId}`, 1800, {
     signal: AbortSignal.timeout(10_000),
     headers: { Accept: 'application/ld+json' },
-    next: { revalidate: 1800 },
   });
   if (!res.ok) throw new Error(`GIOS AQI error: ${res.status}`);
   const data = await res.json() as Record<string, unknown>;
@@ -151,8 +152,10 @@ export async function findNearestStations(lat: number, lon: number, count: numbe
     .slice(0, Math.max(1, count));
 }
 
-/** Czy odczyt GIOS zawiera jakiekolwiek realne dane (indeks lub wskaznik). */
-export function aqiHasData(aqi: GiosAqi): boolean {
+/** Czy odczyt GIOS zawiera realne dane (indeks lub wskaznik) nie starsze niz okolo dobe. */
+export function aqiHasData(aqi: GiosAqi, teraz: number = Date.now()): boolean {
+  const pomiar = Date.parse(`${aqi.calcDate.replace(' ', 'T')}Z`); // czas polski czytany jako UTC: blad do 2 h
+  if (Number.isFinite(pomiar) && teraz - pomiar > 26 * 60 * 60 * 1000) return false;
   return !!(aqi.overall || aqi.pm10 || aqi.pm25 || aqi.no2 || aqi.so2 || aqi.o3);
 }
 

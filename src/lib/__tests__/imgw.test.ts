@@ -1,5 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { fetchWarnings, parseRcbRss } from '@/lib/sources/imgw';
+import { wyczyscSwiezyFetch } from '@/lib/sources/swiezyFetch';
 
 const SAMPLE_RSS = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
@@ -17,6 +18,8 @@ const SAMPLE_RSS = `<?xml version="1.0" encoding="UTF-8"?>
 <description>Burze z opadami gradu.</description>
 </item>
 </channel></rss>`;
+
+afterEach(() => wyczyscSwiezyFetch());
 
 describe('parseRcbRss', () => {
   it('parses items with title, link, pubDate, description', () => {
