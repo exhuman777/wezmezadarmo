@@ -67,7 +67,7 @@ export default function KursyPage() {
           </select>
           <span style={{ fontSize: 16, color: 'var(--ink-500)' }}>=</span>
           <div style={{ fontSize: 22, fontWeight: 700, color: '#2b7353', fontFamily: 'var(--f-mono)' }}>
-            {result ? `${result} PLN` : '—'}
+            {result ? `${result} PLN` : '-'}
           </div>
         </div>
       </div>

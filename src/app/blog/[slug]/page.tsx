@@ -167,7 +167,7 @@ export default async function BlogPost({ params }: Props) {
       ) : (
         <section className="prosta-blok">
           <h2>Sprawdź, co Tobie się należy</h2>
-          <p className="pod">Kilka pytań, bez logowania i bez PESEL.</p>
+          <p className="pod">Kilkanaście pytań, bez logowania i bez PESEL.</p>
           <div className="przyciski">
             <Link href="/#kalkulator" className="btn btn-rdza btn-lg">Sprawdź za darmo</Link>
           </div>

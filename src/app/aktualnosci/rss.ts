@@ -74,7 +74,7 @@ export const FEEDS: FeedMeta[] = [
   },
   {
     id: 'fundusze',
-    name: 'Fundusze EU',
+    name: 'Fundusze UE',
     fullName: 'Fundusze Europejskie',
     // Strona HTML (bez RSS), pobierana przez GitHub Action do rss_cache (scripts/fetch-rss-cache.mjs)
     url: 'https://funduszeeuropejskie.gov.pl/aktualnosci',

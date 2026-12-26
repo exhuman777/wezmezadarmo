@@ -3,20 +3,20 @@ import Link from 'next/link';
 // Metadane i WebPage w layout.tsx (rejestr src/lib/strony.ts).
 
 const ULGI = [
-  { grupa: 'Dziecko do 4 lat', ulga: '100%', warunek: 'Bez wykupywania biletu, na rękach opiekuna' },
-  { grupa: 'Dziecko 4-6 lat', ulga: '78%', warunek: 'Bilet ulgowy bez dokumentów' },
-  { grupa: 'Uczeń do 24 lat', ulga: '37%', warunek: 'Legitymacja szkolna; bilety jednorazowe i miesięczne' },
-  { grupa: 'Uczeń - bilety miesięczne (szkoła ↔ dom)', ulga: '49%', warunek: 'Legitymacja szkolna + bilet miesięczny imienny' },
+  { grupa: 'Dziecko do 4 lat', ulga: '100%', warunek: 'Bilet za 0 zł, ale trzeba go pobrać; dokument z wiekiem dziecka' },
+  { grupa: 'Dziecko od 4 lat do zerówki', ulga: '37%', warunek: 'Bilety jednorazowe; dokument z wiekiem dziecka' },
+  { grupa: 'Uczeń do 24 lat', ulga: '37%', warunek: 'Legitymacja szkolna; bilety jednorazowe' },
+  { grupa: 'Uczeń - bilety miesięczne', ulga: '49%', warunek: 'Legitymacja szkolna + bilet miesięczny imienny' },
   { grupa: 'Student do 26 lat', ulga: '51%', warunek: 'Legitymacja studencka; jednorazowe i miesięczne' },
-  { grupa: 'Senior 60+', ulga: '30%', warunek: 'Bilet jednorazowy 2 klasy Intercity/EIC/EIP/TLK; dokument tożsamości' },
-  { grupa: 'Emeryt/rencista (renta z tytułu niezdolności)', ulga: '37%', warunek: 'Legitymacja emeryta/rencisty; 2 jednorazowe bilety/rok' },
-  { grupa: 'Karta Dużej Rodziny - rodzic', ulga: '37%', warunek: 'KDR + bilet jednorazowy' },
-  { grupa: 'Karta Dużej Rodziny - dziecko', ulga: '49%', warunek: 'KDR + bilet jednorazowy' },
-  { grupa: 'Niepełnosprawny - znaczny stopień + opiekun', ulga: '49%/95%', warunek: 'Niepełnosprawny 49%, opiekun 95% (jednorazowy)' },
-  { grupa: 'Niewidomy + przewodnik', ulga: '37%/95%', warunek: 'Niewidomy 37%, przewodnik 95%' },
-  { grupa: 'Dziecko niepełnosprawne + opiekun', ulga: '78%/95%', warunek: 'Dziecko 78%, opiekun 95%; do nauki / na rehabilitację' },
-  { grupa: 'Kombatant', ulga: '37% / 51%', warunek: 'Legitymacja kombatanta; jednorazowe/miesięczne' },
-  { grupa: 'Żołnierz zasadniczej służby wojskowej', ulga: '78%', warunek: 'Książeczka wojskowa' },
+  { grupa: 'Senior 60+', ulga: '30%', warunek: 'Bilet Seniora w PKP Intercity (oferta przewoźnika), 1. i 2. klasa; dokument tożsamości' },
+  { grupa: 'Emeryt lub rencista', ulga: '37%', warunek: 'Dwa przejazdy w roku; zaświadczenie z organizacji emerytów i rencistów, np. PZERiI' },
+  { grupa: 'Karta Dużej Rodziny - rodzic lub jego małżonek', ulga: '37%', warunek: 'KDR + bilet jednorazowy' },
+  { grupa: 'Karta Dużej Rodziny - rodzic, bilet miesięczny', ulga: '49%', warunek: 'KDR + bilet miesięczny imienny; dzieci mają ulgę ucznia albo studenta' },
+  { grupa: 'Osoba ze znacznym stopniem niepełnosprawności + opiekun', ulga: '37-49% / 95%', warunek: '49% w pociągach osobowych, 37% w pozostałych; opiekun 95% (bilet jednorazowy)' },
+  { grupa: 'Niewidomy + przewodnik', ulga: '37-93% / 95%', warunek: 'Znaczny stopień: 93% w pociągach osobowych, 51% w pozostałych; umiarkowany: 37%; przewodnik 95%' },
+  { grupa: 'Dziecko niepełnosprawne + opiekun', ulga: '78%', warunek: 'Rodzic lub opiekun też 78%; tylko dojazd do szkoły, placówki, na leczenie albo turnus i z powrotem' },
+  { grupa: 'Kombatant (emeryt, rencista lub inwalida)', ulga: '51%', warunek: 'Bilety jednorazowe w 2. klasie; zaświadczenie z Urzędu do Spraw Kombatantów i Osób Represjonowanych' },
+  { grupa: 'Żołnierz niezawodowej służby wojskowej (np. WOT, dobrowolna zasadnicza)', ulga: '78%', warunek: 'Bilety jednorazowe; książeczka wojskowa z aktualnym wpisem' },
 ];
 
 const LINKI = [
@@ -42,7 +42,7 @@ export default function TransportPage() {
       </div>
       <h1 style={{ fontSize: 26, fontWeight: 700, marginBottom: 6, color: 'var(--ink-900)' }}>Ulgi PKP - kto ile płaci</h1>
       <p style={{ fontSize: 13, color: 'var(--ink-500)', marginBottom: 24, lineHeight: 1.6 }}>
-        Pełna tabela ulg ustawowych obowiązujących we wszystkich przewoźnikach kolejowych w Polsce (Intercity, Polregio, Koleje Mazowieckie i in.).
+        Najważniejsze ulgi ustawowe w pociągach, takie same u wszystkich przewoźników (PKP Intercity, Polregio, Koleje Mazowieckie i inni). Wyjątek: 30% dla osób 60+ to oferta PKP Intercity.
       </p>
 
       <div style={{ overflow: 'auto', marginBottom: 28, border: '1px solid var(--line)', borderRadius: 2, background: 'var(--white)' }}>
@@ -78,7 +78,7 @@ export default function TransportPage() {
       </div>
 
       <p style={{ marginTop: 24, fontSize: 11, color: 'var(--ink-400)' }}>
-        Źródło: Ustawa z 20.06.1992 o uprawnieniach do ulgowych przejazdów; portalpasazera.pl.
+        Źródło: ustawa z 20.06.1992 o uprawnieniach do ulgowych przejazdów środkami publicznego transportu zbiorowego, tabela ulg ustawowych i Bilet Seniora na intercity.pl. Sprawdzone 26.12.2026.
       </p>
     </main>
   );

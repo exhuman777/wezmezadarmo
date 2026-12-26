@@ -6,12 +6,12 @@ import { metadaneStrony } from '@/lib/strony';
 export const metadata: Metadata = metadaneStrony('/o-projekcie');
 
 const MODULY = [
-  { href: '/', nazwa: 'Kalkulator świadczeń', opis: 'Kilka pytań i lista świadczeń z ZUS, NFZ, PFRON, KRUS i MOPS, które mogą Ci przysługiwać.' },
+  { href: '/', nazwa: 'Kalkulator świadczeń', opis: 'Kilkanaście pytań i lista świadczeń z ZUS, NFZ, PFRON, KRUS i MOPS, które mogą Ci przysługiwać.' },
   { href: '/swiadczenia', nazwa: 'Baza 133 świadczeń', opis: 'Kwoty, warunki i źródło przy każdym świadczeniu.' },
-  { href: '/wnioski', nazwa: 'Wnioski ZUS z pomocą AI', opis: 'Wypełniasz formularz z podpowiedziami i pobierasz PDF.' },
+  { href: '/wnioski', nazwa: 'Wnioski ZUS z pomocą AI', opis: 'Odpowiadasz na pytania z druku i dostajesz dane do przepisania.' },
   { href: '/aktualnosci', nazwa: 'Aktualności', opis: 'Komunikaty urzędów i zmiany w prawie w jednym miejscu.' },
   { href: '/centrum-obywatela', nazwa: 'Centrum Obywatela', opis: 'Narzędzia z oficjalnych API: NFZ, NBP, GIOŚ, Biała Lista VAT, GUS i inne.' },
-  { href: '/statystyki', nazwa: 'Polska w liczbach', opis: 'Dane publiczne z GUS, NBP i NFZ.' },
+  { href: '/statystyki', nazwa: 'Polska w liczbach', opis: 'Dane z GUS i lista publicznych API.' },
   { href: '/dotacje', nazwa: 'Dotacje dla firm', opis: 'Wyszukiwarka programów bez konta i dopasowanie po NIP.' },
   { href: '/dla-firm/narzedzia', nazwa: 'Narzędzia dla firm', opis: 'Przegląd KPiR i JPK_V7 od razu, bez konta.' },
   { href: '/blog', nazwa: 'Blog', opis: 'Poradniki o świadczeniach i największych dotacjach dla firm.' },
@@ -19,7 +19,7 @@ const MODULY = [
 
 const ZRODLA = [
   'gov.pl', 'zus.pl', 'podatki.gov.pl', 'pfron.gov.pl', 'nfz.gov.pl', 'praca.gov.pl', 'nfosigw.gov.pl',
-  'krus.gov.pl', 'biznes.gov.pl', 'danepubliczne.imgw.pl', 'api.sejm.gov.pl', 'bdl.stat.gov.pl', 'geoportal.arimr.gov.pl', 'portalpasazera.pl',
+  'gov.pl/krus', 'biznes.gov.pl', 'danepubliczne.imgw.pl', 'api.sejm.gov.pl', 'bdl.stat.gov.pl', 'geoportal.arimr.gov.pl', 'portalpasazera.pl',
 ];
 
 export default function OProjekciePage() {
@@ -32,7 +32,7 @@ export default function OProjekciePage() {
         <p className="pod">
           Darmowa strona, która pomaga sprawdzić, jakie świadczenia, ulgi i dotacje mogą Ci przysługiwać. Projekt prywatny, nie rządowy i niekomercyjny.
         </p>
-        <p className="pod">Wszystko działa bez konta i logowania. E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP.</p>
+        <p className="pod">Wszystko działa bez konta i logowania. E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP, a sam e-mail w formularzu „Napisz do nas”.</p>
       </section>
 
       <section className="prosta-blok">
@@ -54,7 +54,7 @@ export default function OProjekciePage() {
         <ul className="lista">
           <li>Kalkulator nie pyta o PESEL i nie zapisuje Twoich odpowiedzi.</li>
           <li>PESEL jest potrzebny tylko do wniosku ZUS: serwer składa PDF w pamięci, a szkic zostaje w karcie przeglądarki do jej zamknięcia.</li>
-          <li>Nie ma kont ani logowania. E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP, każda zgoda na kontakt jest osobna i domyślnie odznaczona. Danych nie sprzedajemy.</li>
+          <li>Nie ma kont ani logowania. E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP, a sam e-mail w formularzu „Napisz do nas”. Każda zgoda na kontakt jest osobna i domyślnie odznaczona. Danych nie sprzedajemy.</li>
           <li>Asystent AI odpowiada z bazy świadczeń i podaje źródła. To program, więc ważne rzeczy sprawdź w urzędzie.</li>
         </ul>
       </section>

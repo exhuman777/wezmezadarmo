@@ -59,8 +59,8 @@ export default function BialaListaPage() {
       </div>
       <h1 style={{ fontSize: 26, fontWeight: 700, marginBottom: 6, color: 'var(--ink-900)' }}>Sprawdź kontrahenta po NIP</h1>
       <p style={{ fontSize: 13, color: 'var(--ink-500)', marginBottom: 24, lineHeight: 1.6 }}>
-        Wykaz podatników VAT Ministerstwa Finansów. Wymagana weryfikacja przy płatnościach B2B powyżej 15&thinsp;000 PLN -
-        brak sprawdzenia = solidarna odpowiedzialność za VAT kontrahenta.
+        Wykaz podatników VAT Ministerstwa Finansów. Sprawdź rachunek przed przelewem za transakcję
+        powyżej 15&thinsp;000 zł. Przelew na konto spoza wykazu oznacza solidarną odpowiedzialność za VAT sprzedawcy, chyba że w 7 dni złożysz ZAW-NR.
       </p>
 
       <form onSubmit={check} style={{ display: 'flex', gap: 8, marginBottom: 24, flexWrap: 'wrap' }}>

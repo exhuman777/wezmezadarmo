@@ -74,7 +74,7 @@ const FEEDS = [
   { id: 'nbp',      name: 'NBP',          url: 'https://www.nbp.pl/home.aspx?f=/aktualnosci/aktualnosci.html', audiences: ['wszyscy', 'firmy'],         parser: 'html-nbp' },
   { id: 'sejm',     name: 'Sejm',         url: 'https://www.sejm.gov.pl/sejm10.nsf/rss.xsp',                   audiences: ['wszyscy', 'jdg', 'firmy'],  parser: 'rss' },
   { id: 'uokik',    name: 'UOKiK',        url: 'https://uokik.gov.pl/aktualnosci',                             audiences: ['wszyscy', 'firmy'],         parser: 'html-uokik' },
-  { id: 'fundusze', name: 'Fundusze EU',  url: 'https://funduszeeuropejskie.gov.pl/aktualnosci',               audiences: ['jdg', 'firmy'],             parser: 'html-fundusze' },
+  { id: 'fundusze', name: 'Fundusze UE',  url: 'https://funduszeeuropejskie.gov.pl/aktualnosci',               audiences: ['jdg', 'firmy'],             parser: 'html-fundusze' },
   { id: 'ezdrowie', name: 'e-Zdrowie',    url: 'https://ezdrowie.gov.pl/portal/home/aktualnosci?isExtend=true', audiences: ['wszyscy'],                  parser: 'html-ezdrowie' },
   // ARiMR: arimr.gov.pl przekierowuje na gov.pl/web/arimr; aplikacja pobiera listę wiadomości bezpośrednio
   // (src/app/aktualnosci/rss.ts, format 'govpl'), więc tu już jej nie cache'ujemy.

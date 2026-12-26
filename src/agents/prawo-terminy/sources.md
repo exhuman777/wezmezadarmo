@@ -4,7 +4,7 @@
 - gov.pl/web/finanse
 - ksef.podatki.gov.pl
 - praca.gov.pl
-- pfron.org.pl
+- pfron.gov.pl
 - parp.gov.pl
 - czystepowietrze.gov.pl
 - arimr.gov.pl

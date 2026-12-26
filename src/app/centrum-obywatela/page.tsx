@@ -16,7 +16,7 @@ interface Tool {
 }
 
 const TOOLS: Tool[] = [
-  { href: '/nfz', icon: 'N', label: 'NFZ - kolejki i lekarze', desc: 'Czasy oczekiwania, najbliższy lekarz, refundacja leków', badge: 'na żywo', color: '#1B5E20',
+  { href: '/nfz', icon: 'N', label: 'NFZ - kolejki i lekarze', desc: 'Czasy oczekiwania i placówki z kontraktem NFZ', badge: 'na żywo', color: '#1B5E20',
     audiences: ['rolnik', 'senior', 'rodzina', 'student', 'wszyscy'] },
   { href: '/centrum-obywatela/kursy', icon: 'K', label: 'Kursy walut NBP', desc: 'Aktualne kursy + konwerter na PLN', badge: 'codziennie', color: '#CC0000',
     audiences: ['firma', 'student', 'wszyscy'] },
@@ -28,7 +28,7 @@ const TOOLS: Tool[] = [
     audiences: ['rolnik', 'senior', 'rodzina', 'wszyscy'] },
   { href: '/centrum-obywatela/prawo', icon: 'L', label: 'Zmiany w prawie (ELI/Sejm)', desc: 'Tracker ustaw i rozporządzeń o świadczeniach', badge: 'co 30 min', color: '#003874',
     audiences: ['senior', 'firma', 'student', 'wszyscy'] },
-  { href: '/centrum-obywatela/gus', icon: 'G', label: 'Dane gminy (BDL GUS)', desc: 'Ludność, bezrobocie, wynagrodzenia w Twojej gminie', badge: 'wyszukiwarka', color: '#004B8D',
+  { href: '/centrum-obywatela/gus', icon: 'G', label: 'Dane gminy (BDL GUS)', desc: 'Ludność gminy oraz bezrobocie i płace w powiecie', badge: 'wyszukiwarka', color: '#004B8D',
     audiences: ['rolnik', 'firma', 'wszyscy'] },
   { href: '/centrum-obywatela/dzialki', icon: 'D', label: 'Geoportal ARiMR', desc: 'Mapy działek rolnych, dopłaty bezpośrednie', badge: 'link + instrukcja', color: '#5d7c1f',
     audiences: ['rolnik'] },
@@ -103,7 +103,7 @@ const AUDIENCES: Audience[] = [
 ];
 
 const SOURCES = [
-  { name: 'api.nfz.gov.pl', purpose: 'kolejki, lekarze, refundacja' },
+  { name: 'api.nfz.gov.pl', purpose: 'kolejki i placówki z umową' },
   { name: 'api.nbp.pl', purpose: 'kursy walut Tabela A' },
   { name: 'api.gios.gov.pl', purpose: 'indeks powietrza PM10/PM2.5' },
   { name: 'wl-api.mf.gov.pl', purpose: 'Biała Lista VAT' },
@@ -111,7 +111,7 @@ const SOURCES = [
   { name: 'api.sejm.gov.pl/eli', purpose: 'zmiany w przepisach' },
   { name: 'bdl.stat.gov.pl', purpose: 'dane demograficzne GUS' },
   { name: 'geoportal.arimr.gov.pl', purpose: 'mapy działek rolnych' },
-  { name: 'portalpasazera.pl', purpose: 'rozkład i ulgi PKP' },
+  { name: 'portalpasazera.pl', purpose: 'rozkład jazdy pociągów' },
 ];
 
 export default function CentrumObywatelaPage() {

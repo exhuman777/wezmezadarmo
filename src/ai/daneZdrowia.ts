@@ -24,7 +24,7 @@ export function profilDlaAi(profil: UserProfile | ProfilDlaAi): ProfilDlaAi {
 function maWarunekZdrowotny(b: Benefit): boolean {
   const w = b.wymagania;
   // „Za życiem” nie zależy od odpowiedzi, ale już pytanie o nie mówi o ciężkiej chorobie dziecka
-  return Boolean(w?.niepelnosprawnosc?.length || w?.ciaza || w?.ciazaLubNiemowle || b.id === 'za-zyciem');
+  return Boolean(w?.niepelnosprawnosc?.length || w?.wiekLubOrzeczenie || w?.ciaza || w?.ciazaLubNiemowle || b.id === 'za-zyciem');
 }
 
 const ZALEZNE_OD_ZDROWIA = new Set(BENEFITS.filter(maWarunekZdrowotny).map(b => b.id));

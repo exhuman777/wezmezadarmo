@@ -1,23 +1,23 @@
-WIEDZA O SYSTEMIE NFZ I ZDROWIU (stan: maj 2026):
+WIEDZA O SYSTEMIE NFZ I ZDROWIU (stan: grudzień 2026):
 
 === NFZ (NARODOWY FUNDUSZ ZDROWIA) ===
 
-Portal: zip.nfz.gov.pl (Zintegrowany Informator Pacjenta)
+Portal: pacjent.gov.pl (Internetowe Konto Pacjenta, IKP; zastąpiło ZIP)
 Infolinia NFZ: 800 190 590 (bezpłatna)
 
 Rodzaje świadczeń NFZ:
 - POZ (Podstawowa Opieka Zdrowotna) -- lekarz rodzinny, pielęgniarka, położna. Bez skierowania.
-- AOS (Ambulatoryjna Opieka Specjalistyczna) -- specjaliści, wymaga skierowania z POZ (z wyjątkami: psychiatra, ginekolog, onkolog, dermatolog, stomatolog -- bez skierowania)
+- AOS (Ambulatoryjna Opieka Specjalistyczna) -- specjaliści, wymaga skierowania z POZ (bez skierowania: psychiatra, ginekolog i położnik, onkolog, wenerolog, dentysta, lekarz medycyny sportowej, psycholog, optometrysta; do dermatologa skierowanie jest potrzebne)
 - Leczenie szpitalne -- wymaga skierowania (z wyjątkiem SOR)
-- Rehabilitacja -- wymaga skierowania i orzeczenia
+- Rehabilitacja: wymaga skierowania, orzeczenie nie jest potrzebne
 
 REFUNDACJA LEKÓW:
-- Bezpłatne dla dzieci do 18 lat (lista B) -- od 2017
-- Bezpłatne dla kobiet w ciąży (lista W) -- od 2017
+- Bezpłatne dla dzieci do 18 lat (recepta z kodem DZ), od 1.09.2023
+- Bezpłatne dla kobiet w ciąży (recepta z kodem C), od 1.09.2020
 - Bezpłatne dla seniorów 65+ (lista S) -- od 1.09.2023 (wcześniej 75+, od 2016)
-- Dla pozostałych: dopłata ryczałtowa (3,20 PLN), 30% lub 50% ceny limitu
+- Dla pozostałych: dopłata ryczałtowa (3,20 PLN), 30% lub 50% limitu finansowania
 - Lista refundacyjna aktualizowana co 3 miesiące
-- e-recepta: wystawiana przez lekarzy POZ i specjalistów NFZ
+- e-recepta: bezpłatne leki dla seniorów 65+ (S) i dzieci (DZ) może przepisać każda osoba uprawniona do wystawiania recept, także w gabinecie prywatnym (od 14.02.2025)
 
 KOLEJKI DO SPECJALISTÓW:
 - Tryb stabilny -- standardowe oczekiwanie
@@ -51,16 +51,16 @@ Woj. mazowieckie (poza Warszawą) -- silne zróżnicowanie między powiatami.
 - Refundacja leków (ogólna zasada -- j.w.)
 - Fizjoterapia / rehabilitacja ambulatoryjna
 - Rehabilitacja dzienna / lecznicza
-- Turnusy rehabilitacyjne (PFRON + NFZ)
+- Turnusy rehabilitacyjne (PFRON)
 - Fundusz Kompensacyjny Zdarzeń Medycznych
 - Dofinansowanie aparatów słuchowych (PFRON)
 - Dofinansowanie protez i wózków (PFRON)
-- Badania przesiewowe (noworodek, mammografia, cytologia, kolonoskopia)
+- Badania przesiewowe (noworodek, mammografia, test HPV HR zamiast klasycznej cytologii, kolonoskopia)
 
 SZCZEPIENIA (wybrane, refundowane NFZ):
 - Dzieci wg Programu Szczepień Ochronnych -- bezpłatne
-- Seniorzy 65+: grypa, pneumokoki -- refundowane
-- Ciąża: krztusiec (whooping cough) -- refundowany
+- Seniorzy 65+: bezpłatnie grypa i RSV, a przy zwiększonym ryzyku także pneumokoki i półpasiec (recepta z kodem S)
+- Ciąża: krztusiec bezpłatnie w przychodni POZ (od 15.10.2024)
 
 === JAKOŚĆ POWIETRZA (GIOŚ) ===
 
@@ -69,7 +69,7 @@ Dostęp w platformie: /centrum-obywatela/powietrze
 Backend: /api/public/gios?lat=&lon= (30 req/min/IP)
 
 Wskaźniki:
-- PM10 -- pył zawieszony (cząstki do 10 mikrometrów). Szkodliwy przy > 50 µg/m3 (norma dobowa WHO)
+- PM10 -- pył zawieszony (cząstki do 10 mikrometrów). Poziom dopuszczalny w Polsce: 50 µg/m3 na dobę (przekroczenie najwyżej 35 dni w roku), zalecenie WHO: 45 µg/m3
 - PM2.5 -- pył drobny (do 2,5 µm). Norma WHO: 15 µg/m3 dobowo. Penetruje głęboko do płuc.
 - SO2 -- dwutlenek siarki. Norma dobowa: 125 µg/m3
 - NO2 -- dwutlenek azotu. Norma roczna: 40 µg/m3
@@ -91,19 +91,19 @@ Powiązanie ze świadczeniami:
 === PROCEDURY NFZ KROK PO KROKU ===
 
 JAK WYBRAĆ/ZMIENIĆ LEKARZA POZ (lekarza rodzinnego):
-  1. Wejdź na zip.nfz.gov.pl lub udaj się do wybranej przychodni
+  1. Wejdź na pacjent.gov.pl (IKP) lub udaj się do wybranej przychodni
   2. Sprawdź czy przychodnia ma kontrakt z NFZ (na stronie NFZ lub telefonicznie)
   3. Wypełnij "Deklarację wyboru lekarza POZ" (formularz w przychodni lub online przez IKP)
-  4. Podpisz -- przychodzi w życie od razu
+  4. Podpisz, wybór działa od razu
   5. Możesz zmienić lekarza max 2 razy w roku bezpłatnie (3. zmiana = opłata 80 PLN)
-  IKP (Internetowe Konto Pacjenta): ikp.gov.pl -- tu widzisz wybory POZ, historię wizyt, e-recepty
+  IKP (Internetowe Konto Pacjenta): pacjent.gov.pl -- tu widzisz wybory POZ, historię wizyt, e-recepty
 
 JAK ZAPISAĆ SIĘ DO SPECJALISTY:
   1. Idź do lekarza POZ (rodzinnego) -- opisz problem
-  2. Poproś o SKIEROWANIE (bez skierowania do: psychiatra, ginekolog, onkolog, dermatolog, stomatolog, wenerologg)
-  3. Z skierowaniem zadzwoń lub idź do poradni specjalistycznej (AOS)
-  4. Zarejestruj się -- podaj datę wystawienia skierowania
-  5. Skierowanie ważne 30 dni na zapisanie się (ale data wizyty może być późniejsza)
+  2. Poproś o SKIEROWANIE (bez skierowania do: psychiatra, ginekolog i położnik, onkolog, wenerolog, dentysta, lekarz medycyny sportowej, psycholog, optometrysta)
+  3. Ze skierowaniem zadzwoń lub idź do poradni specjalistycznej (AOS)
+  4. Zarejestruj się, podaj datę wystawienia skierowania; na pierwszą wizytę u kardiologa, mammografię i test HPV HR także przez IKP lub aplikację mojeIKP; od 1.08.2026 dołączają pierwsze wizyty u angiologa lub chirurga naczyniowego, endokrynologa, nefrologa, neonatologa i lekarza chorób zakaźnych, wątroby, płuc oraz układu odpornościowego (przychodnie mają czas do 31.01.2027)
+  5. Skierowanie do specjalisty jest ważne, dopóki trwa przyczyna, z której je wystawiono (30 dni na rejestrację dotyczy zabiegów fizjoterapeutycznych)
   UWAGA: pilny tryb -- lekarz POZ musi wpisać "pilne" na skierowaniu -- krótsze kolejki
 
 JAK UZYSKAĆ REHABILITACJĘ Z NFZ:
@@ -113,7 +113,7 @@ JAK UZYSKAĆ REHABILITACJĘ Z NFZ:
   4. Zarejestruj się -- podajesz nr skierowania
   5. Czekaj na termin (kolejka 1-6 miesięcy dla rehabilitacji ambulatoryjnej, tryb pilny szybciej)
   Rodzaje rehabilitacji NFZ:
-  - Ambulatoryjna (poradnia) -- 5 dni/tydzień, do 10-80 zabiegów
+  - Ambulatoryjna (poradnia): do 5 zabiegów dziennie w 10-dniowym cyklu
   - Dzienna (ośrodek) -- 5 dni/tydzień, kilka godzin dziennie
   - Domowa -- dla osób nieporuszających się samodzielnie
   - Stacjonarna (szpital rehabilitacyjny) -- po przebytych poważnych urazach/operacjach
@@ -122,35 +122,35 @@ JAK UBIEGAĆ SIĘ O TURNUS REHABILITACYJNY (PFRON):
   1. Lekarz prowadzący wystawia wniosek o turnus (formularz PFRON)
   2. Złóż wniosek w PCPR (Powiatowe Centrum Pomocy Rodzinie) -- właściwe dla miejsca zamieszkania
   3. Dołącz: orzeczenie o niepełnosprawności, wniosek lekarza, dowód osobisty
-  4. PCPR rozpatruje w ciągu 30 dni od zakończenia przyjmowania wniosków (nabory ogłaszane przez PCPR)
-  5. Dofinansowanie: 25-30% przeciętnego wynagrodzenia z poprzedniego kwartału (opiekun 20%); przy II kw. 2026 ok. 2 308-2 770 PLN -- zależy od stopnia niepełnosprawności i dochodu
-  6. Wybierz ośrodek z listy PFRON (pfron.org.pl) -- musi być aktywny w systemie
-  7. Zawiadom PCPR o wyborze
-  8. Realizuj turnus (14-21 dni)
+  4. PCPR rozpatruje w ciągu 30 dni od złożenia kompletnego wniosku
+  5. Dofinansowanie od 1.12.2026: do 2 795,10 PLN (stopień znaczny i dzieci do 16 lat), 2 515,59 PLN (umiarkowany), 2 329,25 PLN (lekki), opiekun 1 863,40 PLN; próg dochodu 4 658,50 PLN na osobę, a 6 056,05 PLN, gdy gospodarujesz samotnie
+  6. Wybierz ośrodek i organizatora z rejestru na empatia.gov.pl (muszą mieć ważny wpis)
+  7. Zawiadom PCPR o wyborze w 30 dni od informacji o dofinansowaniu, najpóźniej 21 dni przed turnusem
+  8. Jedź na turnus (trwa co najmniej 14 dni)
 
 JAK UZYSKAĆ DOFINANSOWANIE APARATU SŁUCHOWEGO (PFRON):
   Ścieżka NFZ (refundacja):
   1. Audiolog lub laryngolog diagnozuje niedosłuch i wystawia zlecenie na zaopatrzenie
-  2. Zlecenienie potwierdza NFZ (punkt w przychodni lub online przez IKP)
+  2. Zlecenie potwierdza NFZ (punkt w przychodni lub online przez IKP)
   3. Kup aparat w sklepie medycznym lub saloniku słuchowym z umową z NFZ
-  4. Dofinansowanie NFZ: ok. 1 000-1 600 PLN (zależy od rodzaju)
+  4. Dofinansowanie NFZ: powyżej 26 lat limit 1 500 PLN na aparat, z czego 30% płacisz sam (NFZ do 1 050 PLN); do 26 lat limit 3 000 PLN na aparat
   Ścieżka PFRON (dodatkowe dofinansowanie):
   1. Złóż wniosek do PCPR z: orzeczeniem o niepełnosprawności, fakturą/ofertą cenową, dokumentacją audiologiczną
-  2. Dofinansowanie PFRON: do 100% zakupu minus udział NFZ, max 3 200-4 500 PLN
+  2. Dofinansowanie PFRON: do 100% udziału własnego w limicie NFZ, a gdy aparat kosztuje więcej niż limit, do 150% sumy limitu i udziału własnego
   3. Łącznie NFZ + PFRON może pokryć całość kosztów średniego aparatu
 
 JAK ZAREJESTROWAĆ SIĘ DO NFZ (osoby bez ubezpieczenia przez pracodawcę):
-  JDG / samozatrudnieni: ubezpieczenie zdrowotne obowiązkowe przez ZUS (składka = 9% dochodu, min 432,54 PLN)
+  JDG / samozatrudnieni: ubezpieczenie zdrowotne obowiązkowe przez ZUS (skala: 9% dochodu, liniowy: 4,9%, min. 432,54 PLN; ryczałt w 2026: 498,35, 830,58 albo 1 495,04 PLN zależnie od przychodu)
   Bezrobotni zarejestrowani w PUP: PUP zgłasza do ZUS automatycznie
-  Studenci: uczelnia zgłasza do ZUS; po 26 roku życia -- samodzielnie lub przez rodziców
-  Osoby bez dochodów (niezatrudnione): mogą ubezpieczyć się dobrowolnie przez ZUS (ZUS ZZA) lub przez urząd gminy (dla najuboższych)
-  Jak sprawdzić status ubezpieczenia: zip.nfz.gov.pl -> Zaloguj się profilem zaufanym -> "Ubezpieczenie"
+  Studenci: do 26 lat zgłasza rodzic; gdy nie może albo po 26. urodzinach, zgłasza uczelnia na wniosek studenta
+  Osoby bez dochodów (niezatrudnione): mogą ubezpieczyć się dobrowolnie (najpierw umowa z oddziałem NFZ, potem ZUS ZZA w ZUS) lub przez urząd gminy (dla najuboższych)
+  Jak sprawdzić status ubezpieczenia: pacjent.gov.pl, zaloguj się do Internetowego Konta Pacjenta (IKP)
 
 NAGŁE ZACHOROWANIE -- co wybrać:
   - SOR (Szpitalny Oddział Ratunkowy): zagrożenie życia, urazy, nagłe stany -- BEZ skierowania, działa 24/7
   - NiŚOZ (Nocna i Świąteczna Opieka Zdrowotna): poza godzinami POZ (18:00-8:00, weekendy) -- BEZ skierowania, dla stanów nagłych ale nie zagrożenia życia
   - Pogotowie (112 lub 999): zagrożenie życia -- TYLKO gdy konieczny transport lub reanimacja
-  - Telegram: NIE dzwoń na pogotowie przy niskim gorączce -- idź do NiŚOZ lub POZ
+  - Uwaga: NIE dzwoń na pogotowie przy niskiej gorączce, idź do NiŚOZ lub POZ
 
 === SZCZEGÓŁY LIVE API NFZ (dla rozumienia kontekstu) ===
 

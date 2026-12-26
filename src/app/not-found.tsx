@@ -26,7 +26,7 @@ export default function NotFound() {
             { href: '/swiadczenia', label: 'Baza 133 świadczeń', desc: 'Przeglądaj wszystkie' },
             { href: '/nfz', label: 'Wyszukiwarka NFZ', desc: 'Kolejki, lekarze' },
             { href: '/centrum-obywatela', label: 'Centrum Obywatela', desc: '11 publicznych narzędzi' },
-            { href: '/wnioski', label: 'Kreator wniosków ZUS', desc: 'Z-15a, ERPO, ZAS-53...' },
+            { href: '/wnioski', label: 'Kreator wniosków ZUS', desc: 'Z-15, ZAS-53, emerytura...' },
             { href: '/aktualnosci', label: 'Aktualności urzędowe', desc: 'RSS z 8 instytucji' },
           ].map(item => (
             <Link key={item.href} href={item.href} style={{

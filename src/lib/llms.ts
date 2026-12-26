@@ -155,7 +155,7 @@ wezmezadarmo pomaga sprawdzić, jakie świadczenia, ulgi i dotacje mogą Ci przy
 ## Jak działa kalkulator
 
 1. Podajesz wiek i płeć, a jeśli prowadzisz firmę, opcjonalnie NIP.
-2. Odpowiadasz na kilka pytań: stan cywilny, dzieci, dochód gospodarstwa, zatrudnienie, orzeczenie o niepełnosprawności, mieszkanie i województwo.
+2. Odpowiadasz na kilkanaście pytań: stan cywilny, liczba i wiek dzieci, dochód gospodarstwa, zatrudnienie, orzeczenie o niepełnosprawności, mieszkanie, województwo, ciąża w gospodarstwie, studia, ubezpieczenie w KRUS i rejestracja w urzędzie pracy.
 3. Silnik porównuje odpowiedzi z bazą ${liczba(n, ['aktywnego świadczenia', 'aktywnych świadczeń', 'aktywnych świadczeń'])} i pokazuje te, które pewnie albo możliwie Ci przysługują.
 4. Przy każdym świadczeniu widzisz kwotę, warunki, kroki wniosku i link do źródła urzędowego.
 
@@ -197,14 +197,14 @@ ${STOPKA_MD}`;
 
   '/wnioski': () => `${naglowek(strona('/wnioski'))}
 
-AI tłumaczy każde pole i podpowiada treść. Pobierasz gotowy PDF do podpisania i złożenia. Dane zostają w Twojej przeglądarce, a serwis nie składa wniosków za Ciebie.
+Odpowiadasz na pytania z druku, a na końcu masz dane gotowe do przepisania. O szczegóły pytasz asystenta AI. Szkic zostaje w karcie przeglądarki, a serwis nie składa wniosków za Ciebie.
 
 ## Jak to działa
 
 1. Wybierasz formularz. Konto nie jest potrzebne.
-2. AI proponuje treść pól na podstawie kontekstu wniosku, a Ty czytasz i potwierdzasz.
-3. Dane zostają w Twojej przeglądarce, więc przy kolejnym wniosku pola wypełnią się same.
-4. Pobierasz PDF z danymi, instrukcją złożenia i wskazówkami. Drukujesz, podpisujesz i składasz.
+2. Wpisujesz dane, a asystent AI odpowiada na pytania o wniosek. Danych z pól nie dostaje.
+3. Szkic zostaje w tej karcie przeglądarki i znika po jej zamknięciu. Na serwer dane trafiają tylko na chwilę, gdy pobierasz PDF.
+4. Dostajesz dane w kolejności z druku: jako PDF (Z-15, ZAS-53, EMP) albo tekst. Przepisujesz je na druk z zus.pl albo do wniosku w eZUS.
 
 ## Formularze
 
@@ -221,7 +221,7 @@ Asystent odpowiada z bazy świadczeń i danych urzędów. Czat działa na stroni
 - Pokazuje świadczenia, które pasują, z linkiem do źródła.
 - Sprawdza dane na żywo: kurs w NBP, kolejkę w NFZ, NIP na Białej Liście VAT, powietrze z GIOŚ.
 - Cytuje komunikaty ZUS, PFRON, GUS, Sejmu i ministerstw.
-- Podpowiada, co wpisać we wnioskach ZUS, i przygotowuje PDF.
+- Podpowiada, co wpisać we wnioskach ZUS.
 - Gdy czegoś nie ma w bazie, mówi to wprost i odsyła do urzędu.
 
 ## Przykładowe pytania
@@ -252,7 +252,7 @@ ${STOPKA_MD}`,
 
   '/aktualnosci': () => `${naglowek(strona('/aktualnosci'))}
 
-Agregator RSS odświeżany co 30 minut. Źródła: ZUS, GUS, NBP, UOKiK, Fundusze EU, e-Zdrowie, Sejm i ARiMR. Wpisy można filtrować: dla wszystkich, dla JDG, dla firm. Obok widżety na żywo: jakość powietrza GIOŚ, kursy NBP, ostrzeżenia i zmiany w prawie.
+Komunikaty urzędów odświeżane co najmniej 2 razy dziennie. Źródła: ZUS, GUS, NBP, UOKiK, Fundusze UE, e-Zdrowie, Sejm i ARiMR. Wpisy można filtrować: dla wszystkich, dla JDG, dla firm. Obok widżety na żywo: jakość powietrza GIOŚ, kursy NBP, ostrzeżenia i zmiany w prawie.
 
 Wszystkie wpisy czyta się bez konta.
 
@@ -260,13 +260,13 @@ ${STOPKA_MD}`,
 
   '/statystyki': () => `${naglowek(strona('/statystyki'))}
 
-Liczby z GUS, NBP i NFZ. Część pobiera się na żywo z oficjalnych API, przy każdej jest źródło.
+Liczby z GUS: koszt budowy mieszkania i wskaźniki rozwoju. Wskaźniki pobierają się na żywo z API, przy każdej liczbie jest źródło.
 
 ## Co jest na stronie
 
-- Cena 1 m² nowego mieszkania w 1. kwartale każdego roku od 2000 (źródło: stat.gov.pl, budownictwo).
+- Koszt budowy 1 m² mieszkania według GUS w 1. kwartale: 2000, 2005, 2010 i każdy rok od 2015 (źródło: stat.gov.pl, budownictwo). W 3. kwartale 2026: 8356 zł/m². Wskaźnik pokazuje nakłady inwestorów, nie ceny ofertowe mieszkań.
 - Wskaźniki Celów Zrównoważonego Rozwoju z API sdg.gov.pl, np. lekarze i pielęgniarki na 10 tys. mieszkańców.
-- Lista 15 publicznych API (GUS SDG, NBP, NFZ, BDL, REGON, CEIDG, TERYT, dane.gov.pl, KRS, Sejm, Eurostat i inne) z informacją, które działają bez klucza.
+- Lista 15 publicznych API (GUS SDG, NBP, NFZ, BDL, REGON, CEIDG, TERYT, dane.gov.pl, KRS, Sejm, Eurostat i inne) z opisem i linkiem.
 
 ${STOPKA_MD}`,
 
@@ -288,7 +288,7 @@ ${STOPKA_MD}`,
 
 ## Narzędzia dla firm za darmo
 
-Wgrywasz plik, a przeglądarka pokazuje, co sprawdzić przed wysyłką. Pliki zostają u Ciebie. KPiR i JPK_V7 działają od razu, bez konta i formularza. E-mail pada tylko przy sprawdzeniu firmy po NIP.
+Wgrywasz plik, a przeglądarka pokazuje, co sprawdzić przed wysyłką. Pliki zostają u Ciebie. KPiR i JPK_V7 działają od razu, bez konta i formularza. E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP.
 
 ${NARZEDZIA.map(n => `- [${n.nazwa}](${adres(n.email ? n.adres : n.cel)}): ${n.opis}`).join('\n')}
 
@@ -394,12 +394,12 @@ ${BEZ_KONTA}
 
 - Kalkulator nie pyta o PESEL i nie zapisuje Twoich odpowiedzi.
 - PESEL jest potrzebny tylko do wniosku ZUS: serwer składa PDF w pamięci, a szkic zostaje w karcie przeglądarki do jej zamknięcia.
-- Nie ma kont ani logowania. E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP, każda zgoda na kontakt jest osobna i domyślnie odznaczona. Danych nie sprzedajemy.
+- Nie ma kont ani logowania. E-mail i telefon podajesz tylko przy sprawdzeniu firmy po NIP, a sam e-mail w formularzu „Napisz do nas”. Każda zgoda na kontakt jest osobna i domyślnie odznaczona. Danych nie sprzedajemy.
 - Asystent AI odpowiada z bazy świadczeń i podaje źródła. Ważne rzeczy sprawdź w urzędzie.
 
 ## Skąd są dane
 
-Z oficjalnych stron i API instytucji publicznych: gov.pl, zus.pl, podatki.gov.pl, pfron.gov.pl, nfz.gov.pl, praca.gov.pl, nfosigw.gov.pl, krus.gov.pl, biznes.gov.pl, danepubliczne.imgw.pl, api.sejm.gov.pl, bdl.stat.gov.pl, geoportal.arimr.gov.pl, portalpasazera.pl. Przy każdym świadczeniu jest link do źródła.
+Z oficjalnych stron i API instytucji publicznych: gov.pl, zus.pl, podatki.gov.pl, pfron.gov.pl, nfz.gov.pl, praca.gov.pl, nfosigw.gov.pl, gov.pl/krus, biznes.gov.pl, danepubliczne.imgw.pl, api.sejm.gov.pl, bdl.stat.gov.pl, geoportal.arimr.gov.pl, portalpasazera.pl. Przy każdym świadczeniu jest link do źródła.
 
 ${STOPKA_MD}`,
 };
@@ -463,8 +463,8 @@ Dopasowanie świadczeń: POST ${SITE_URL}/api/verify (z innych domen wymaga kluc
 ## Dla agentów AI
 
 - [Pełna treść serwisu](${SITE_URL}/llms-full.txt): wszystkie strony z plików .md i pełne opisy świadczeń z dokumentami i krokami wniosku
-- [Przewodnik techniczny dla agentów: kalkulator i API świadczeń](${SITE_URL}/llm.md): endpointy /api/verify, /api/chat, /api/form-assist, /api/pdf i model danych
-- [Przewodnik dla agentów firmowych](${SITE_URL}/agents.md): dotacje, monitoring naborów, aktualności i wnioski dla firm
+- [Przewodnik techniczny dla agentów: kalkulator i API świadczeń](${SITE_URL}/llm.md): endpointy /api/verify, /api/chat, /api/form-chat, /api/pdf i model danych
+- [Przewodnik dla agentów firmowych](${SITE_URL}/agents.md): wyszukiwarka dotacji, sprawdzenie po NIP, aktualności i wnioski dla firm
 
 ## Narzędzia na subdomenach
 

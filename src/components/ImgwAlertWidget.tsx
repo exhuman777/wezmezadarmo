@@ -25,14 +25,14 @@ export function ImgwAlertWidget() {
   if (!loading && (!data || data.length === 0)) return null;
 
   return (
-    <section className="wid" aria-label="Ostrzeżenia RCB">
-      <p className="wid-glowa"><span>Ostrzeżenia · RCB</span><span>{data?.length ?? 0} aktywnych</span></p>
+    <section className="wid" aria-label="Ostrzeżenia IMGW">
+      <p className="wid-glowa"><span>Ostrzeżenia · IMGW</span><span>{data?.length ?? 0} aktywnych</span></p>
       {loading ? (
         <p className="wid-mala">Ładowanie...</p>
       ) : (
         <ul className="wid-lista">
-          {(data ?? []).slice(0, 3).map(w => (
-            <li key={w.link}>
+          {(data ?? []).slice(0, 3).map((w, i) => (
+            <li key={i}>
               <a href={w.link} target="_blank" rel="noopener noreferrer" className="wid-link">
                 {w.title}
                 {w.pubDate && (

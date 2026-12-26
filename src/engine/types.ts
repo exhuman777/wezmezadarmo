@@ -32,6 +32,8 @@ export interface BenefitRequirements {
   /** Formy pracy tylko z kalkulatora: umowa_o_prace, dzialalnosc, umowa_zlecenie, bezrobotny, emeryt, rolnik (src/lib/kalkulator.ts). */
   zatrudnienie?: string[];
   niepelnosprawnosc?: string[];
+  /** Wystarczy jedno z dwojga: podany wiek (osobno dla kobiety i mężczyzny) albo jeden ze stopni niepełnosprawności. */
+  wiekLubOrzeczenie?: { wiekK: number; wiekM: number; stopnie: string[] };
   wlasnosc?: string[];
   prowadzDzialalnosc?: boolean;
   pierwszaDzialalnosc?: boolean;

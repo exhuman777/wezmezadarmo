@@ -378,7 +378,7 @@ export function ChatWindow({
               { label: 'podatki.gov.pl', url: 'https://www.podatki.gov.pl' },
               { label: 'pfron.gov.pl', url: 'https://www.pfron.gov.pl' },
               { label: 'praca.gov.pl', url: 'https://www.praca.gov.pl' },
-              { label: 'krus.gov.pl', url: 'https://www.krus.gov.pl' },
+              { label: 'gov.pl/krus', url: 'https://www.gov.pl/web/krus' },
             ].map(s => (
               <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" className="mono" style={{ fontSize: 10, color: 'var(--color-accent)', textDecoration: 'none', letterSpacing: '0.02em' }}
                 onMouseEnter={e => e.currentTarget.style.textDecoration = 'underline'}

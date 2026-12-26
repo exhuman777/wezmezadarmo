@@ -21,7 +21,7 @@ export default async function AktualnosciPage() {
       <StronaJsonLd sciezka="/aktualnosci" />
 
       <section className="prosta-blok">
-        <p className="etykieta">Agregator RSS, odświeżany co 30 minut</p>
+        <p className="etykieta">Komunikaty urzędów, odświeżane co najmniej 2 razy dziennie</p>
         <h1>Aktualności z polskich instytucji</h1>
         <p className="pod">Komunikaty z {FEEDS.length} źródeł w jednym miejscu, bez odwiedzania osobnych stron.</p>
         <p className="mono mala" style={{ marginTop: 10 }}>
@@ -61,7 +61,7 @@ export default async function AktualnosciPage() {
       </section>
 
       <section className="prosta-blok">
-        <p className="mala">Treści pochodzą prosto z kanałów RSS instytucji publicznych.</p>
+        <p className="mala">Treści pochodzą prosto z kanałów RSS i stron instytucji publicznych.</p>
         <p className="mala" style={{ marginTop: 8 }}>
           <Link href="/" style={{ textDecoration: 'underline' }}>Strona główna</Link>
           {' · '}

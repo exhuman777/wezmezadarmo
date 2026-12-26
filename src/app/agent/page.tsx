@@ -7,7 +7,7 @@ const CECHY = [
   { label: '133 świadczenia', desc: 'Pokazuje te, które pasują, z linkiem do źródła.' },
   { label: 'Dane na żywo', desc: 'Kurs w NBP, kolejka w NFZ, NIP na Białej Liście VAT, powietrze z GIOŚ.' },
   { label: 'Komunikaty urzędów', desc: 'Cytuje komunikaty ZUS, PFRON, GUS, Sejmu i ministerstw, z linkiem.' },
-  { label: 'Wnioski ZUS', desc: 'Podpowiada, co wpisać w 7 formularzach, i przygotowuje PDF.' },
+  { label: 'Wnioski ZUS', desc: 'Podpowiada, co wpisać we wniosku o zasiłek, emeryturę albo pełnomocnictwo.' },
   { label: 'Bez zmyślania', desc: 'Gdy czegoś nie ma w bazie, mówi to wprost i odsyła do urzędu.' },
 ];
 

@@ -2,9 +2,9 @@
 - zus.pl
 - empatia.mpips.gov.pl
 - podatki.gov.pl
-- pfron.org.pl
+- pfron.gov.pl
 - praca.gov.pl
 - nfz.gov.pl
-- krus.gov.pl
+- gov.pl/web/krus
 - czystepowietrze.gov.pl
 - mojprad.gov.pl

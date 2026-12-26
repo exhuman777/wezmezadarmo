@@ -3,17 +3,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
+/** Odpowiedź /api/public/gios (funkcja shape w src/app/api/public/gios/route.ts). */
 interface AqiData {
-  station: { id: number; name: string; distanceKm?: number };
-  index: {
-    stCalcDate: string;
-    stIndexLevel: { indexLevelName: string } | null;
-    pm10IndexLevel: { indexLevelName: string } | null;
-    pm25IndexLevel: { indexLevelName: string } | null;
-    so2IndexLevel: { indexLevelName: string } | null;
-    no2IndexLevel: { indexLevelName: string } | null;
-    o3IndexLevel: { indexLevelName: string } | null;
-  };
+  stationName?: string;
+  distanceKm?: number;
+  measuredAt: string;
+  overall: string | null;
+  pollutants: Record<'pm10' | 'pm25' | 'so2' | 'no2' | 'o3', string | null>;
 }
 
 const LEVEL_COLOR: Record<string, string> = {
@@ -32,7 +28,7 @@ function Pill({ label, level }: { label: string; level: string | null }) {
       <div style={{ fontFamily: 'var(--f-mono)', fontSize: 10, color: 'var(--ink-400)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 6 }}>{label}</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <span style={{ width: 10, height: 10, borderRadius: '50%', background: color, flexShrink: 0 }} />
-        <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink-900)' }}>{level ?? '—'}</span>
+        <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink-900)' }}>{level ?? 'brak danych'}</span>
       </div>
     </div>
   );
@@ -100,19 +96,19 @@ export default function PowietrzePage() {
         <>
           <div style={{ padding: 18, background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 2, marginBottom: 16 }}>
             <div style={{ fontFamily: 'var(--f-mono)', fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--ink-400)', marginBottom: 6 }}>
-              Stacja pomiarowa {aqi.station.distanceKm != null && `· ${aqi.station.distanceKm} km od Ciebie`}
+              Stacja pomiarowa {aqi.distanceKm != null && `· ${String(aqi.distanceKm).replace('.', ',')} km stąd`}
             </div>
-            <div style={{ fontSize: 17, fontWeight: 600, color: 'var(--ink-900)' }}>{aqi.station.name}</div>
-            <div style={{ fontSize: 12, color: 'var(--ink-400)', marginTop: 4 }}>Pomiar: {new Date(aqi.index.stCalcDate).toLocaleString('pl-PL')}</div>
+            <div style={{ fontSize: 17, fontWeight: 600, color: 'var(--ink-900)' }}>{aqi.stationName}</div>
+            {aqi.measuredAt && <div style={{ fontSize: 12, color: 'var(--ink-400)', marginTop: 4 }}>Pomiar: {aqi.measuredAt}</div>}
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10 }}>
-            <Pill label="Indeks ogólny" level={aqi.index.stIndexLevel?.indexLevelName ?? null} />
-            <Pill label="PM10" level={aqi.index.pm10IndexLevel?.indexLevelName ?? null} />
-            <Pill label="PM2.5" level={aqi.index.pm25IndexLevel?.indexLevelName ?? null} />
-            <Pill label="SO₂" level={aqi.index.so2IndexLevel?.indexLevelName ?? null} />
-            <Pill label="NO₂" level={aqi.index.no2IndexLevel?.indexLevelName ?? null} />
-            <Pill label="O₃" level={aqi.index.o3IndexLevel?.indexLevelName ?? null} />
+            <Pill label="Indeks ogólny" level={aqi.overall} />
+            <Pill label="PM10" level={aqi.pollutants.pm10} />
+            <Pill label="PM2.5" level={aqi.pollutants.pm25} />
+            <Pill label="SO₂" level={aqi.pollutants.so2} />
+            <Pill label="NO₂" level={aqi.pollutants.no2} />
+            <Pill label="O₃" level={aqi.pollutants.o3} />
           </div>
         </>
       )}

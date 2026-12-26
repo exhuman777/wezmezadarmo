@@ -99,6 +99,7 @@ test.describe('zgody na kontakt', () => {
 
   test('polityka prywatności opisuje zgody i kontakt przez AI, bez numerów artykułów i danych właściciela', async ({ page }) => {
     await page.goto('/polityka-prywatnosci#zgody');
+    await expect(page.locator('#zgody')).toBeVisible();
     await expect(page.locator('#zgody')).toContainText('asystenta AI');
     await expect(page.locator('#ai')).toContainText('rozmawiasz z programem AI');
     const tekst = await page.locator('main, body').first().innerText();

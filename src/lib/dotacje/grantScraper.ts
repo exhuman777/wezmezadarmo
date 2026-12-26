@@ -41,7 +41,6 @@ const PROGRAM_KEYWORDS: Record<string, string[]> = {
   'arimir-restrukturyzacja': ['restrukturyzacja małych', 'małe gospodarstwa rolne', 'premia arimr'],
   'bgk-innowacyjne':         ['bgk pożyczki innowacje', 'bgk polska wschodnia', 'pożyczki na innowacje bgk'],
   'pofe-uslugi-rozwojowe':   ['usługi rozwojowe', 'pofe', 'baza usług rozwojowych', 'bur szkolenia'],
-  'samorzad-mazowsze':       ['mazowieckie mśp', 'miwp mazowsze', 'mjwpu', 'fundusze dla mazowsza'],
   'samorzad-malopolska':     ['małopolski bon szkoleniowy', 'mcp bon', 'małopolska mśp'],
   'samorzad-slask':          ['śląskie centrum przedsiębiorczości', 'scp dotacje', 'śląskie mśp'],
   'wup-szkolenia':           ['wup szkolenia', 'efs szkolenia regionalne', 'efs+ pracownicy wup'],

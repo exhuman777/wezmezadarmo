@@ -17,7 +17,7 @@ const SOURCES = [
   { id: 'nbp', name: 'NBP', desc: 'Kursy walut, stopy, polityka pieniężna' },
   { id: 'sejm', name: 'Sejm RP', desc: 'Nowe ustawy, przepisy' },
   { id: 'uokik', name: 'UOKiK', desc: 'Ochrona konsumentów, konkurencja' },
-  { id: 'fundusze', name: 'Fundusze EU', desc: 'Dotacje, KPO, granty' },
+  { id: 'fundusze', name: 'Fundusze UE', desc: 'Dotacje, KPO, granty' },
   { id: 'ezdrowie', name: 'e-Zdrowie', desc: 'NFZ, e-recepta, leczenie' },
   { id: 'arimr', name: 'ARiMR', desc: 'Rolnictwo, dopłaty' },
 ];

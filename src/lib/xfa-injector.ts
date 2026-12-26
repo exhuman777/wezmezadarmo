@@ -95,7 +95,10 @@ export async function fillFormByName(
     }
   }
 
-  form.flatten();
+  // Roboto zamiast domyślnej Helvetiki, bo ta nie ma polskich liter
+  doc.registerFontkit(fontkit);
+  form.updateFieldAppearances(await doc.embedFont(loadRobotoFont(), { subset: true }));
+  form.flatten({ updateFieldAppearances: false });
   return Buffer.from(await doc.save());
 }
 
@@ -134,9 +137,37 @@ export async function buildTextPdf(
     }
   };
 
+  /** Dzieli tekst na wiersze, które mieszczą się na stronie (także długie adresy bez spacji). */
+  const zawin = (text: string, size: number, maxW: number): string[] => {
+    const miesci = (s: string) => font.widthOfTextAtSize(s, size) <= maxW;
+    const wiersze: string[] = [];
+    let wiersz = '';
+    for (const slowo of text.split(' ')) {
+      const proba = wiersz ? `${wiersz} ${slowo}` : slowo;
+      if (miesci(proba)) {
+        wiersz = proba;
+        continue;
+      }
+      if (wiersz) wiersze.push(wiersz);
+      wiersz = '';
+      for (const znak of slowo) {
+        if (miesci(wiersz + znak)) wiersz += znak;
+        else {
+          wiersze.push(wiersz);
+          wiersz = znak;
+        }
+      }
+    }
+    if (wiersz) wiersze.push(wiersz);
+    return wiersze;
+  };
+
   // Title
-  page.drawText(title, { x: margin, y: cursorY, size: titleSize, font, color: rgb(0, 0, 0) });
-  cursorY -= lineH * 2;
+  for (const wiersz of zawin(title, titleSize, pageW - 2 * margin)) {
+    page.drawText(wiersz, { x: margin, y: cursorY, size: titleSize, font, color: rgb(0, 0, 0) });
+    cursorY -= lineH * 1.25;
+  }
+  cursorY -= lineH * 0.75;
 
   for (const section of sections) {
     ensureSpace(lineH * 3);
@@ -146,9 +177,11 @@ export async function buildTextPdf(
 
     for (const line of section.lines) {
       if (!line) continue;
-      ensureSpace(lineH);
-      page.drawText(line, { x: margin + 10, y: cursorY, size: bodySize, font, color: rgb(0, 0, 0) });
-      cursorY -= lineH;
+      for (const wiersz of zawin(line, bodySize, pageW - 2 * margin - 10)) {
+        ensureSpace(lineH);
+        page.drawText(wiersz, { x: margin + 10, y: cursorY, size: bodySize, font, color: rgb(0, 0, 0) });
+        cursorY -= lineH;
+      }
     }
     cursorY -= lineH * 0.5;
   }

@@ -19,7 +19,7 @@ export default function PogodaPage() {
     fetch('/api/public/imgw')
       .then(r => r.ok ? r.json() : Promise.reject(`HTTP ${r.status}`))
       .then(json => { setData(json.warnings ?? []); setLoading(false); })
-      .catch(e => { setError(String(e)); setLoading(false); });
+      .catch(() => { setError('Nie udało się pobrać ostrzeżeń z IMGW. Sprawdź je na meteo.imgw.pl.'); setLoading(false); });
   }, []);
 
   return (
@@ -51,8 +51,8 @@ export default function PogodaPage() {
 
       {data && data.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {data.map(w => (
-            <a key={w.link} href={w.link} target="_blank" rel="noopener noreferrer"
+          {data.map((w, i) => (
+            <a key={i} href={w.link} target="_blank" rel="noopener noreferrer"
               style={{ display: 'block', padding: 16, background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 2, textDecoration: 'none', color: 'inherit' }}>
               <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--ink-900)', marginBottom: 6, lineHeight: 1.4 }}>{w.title}</div>
               {w.description && (

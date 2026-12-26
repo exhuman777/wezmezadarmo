@@ -23,7 +23,7 @@ export default function RegulaminPage() {
           Regulamin
         </h1>
         <p className="text-[13px] text-text-3 mb-8">
-          Ostatnia aktualizacja: 7 listopada 2026 r.
+          Ostatnia aktualizacja: 26 grudnia 2026 r.
         </p>
 
         <div className="space-y-8 text-[14px] sm:text-[15px] leading-[1.7] text-text-2">
@@ -39,7 +39,7 @@ export default function RegulaminPage() {
             <P>2.2. Bez podawania danych kontaktowych działają:</P>
             <ul className="list-disc pl-6 space-y-1">
               <li>kalkulator świadczeń (/) i baza świadczeń z wyszukiwarką (/swiadczenia);</li>
-              <li>wnioski ZUS z gotowym PDF (/wnioski);</li>
+              <li>przygotowanie danych do wniosków ZUS (/wnioski);</li>
               <li>wyszukiwarka programów dotacji (/dotacje) i artykuły na blogu (/blog);</li>
               <li>asystent AI (/agent), do 3 pytań dziennie;</li>
               <li>aktualności (/aktualnosci), statystyki (/statystyki), Centrum Obywatela i wyszukiwarka NFZ;</li>

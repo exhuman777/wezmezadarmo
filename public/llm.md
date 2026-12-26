@@ -10,10 +10,10 @@
 
 Darmowy, prywatny serwis tuKamil (https://tukamil.com), nie rządowy. Przewodnik dla ludzi: https://tukamil.com/wezmezadarmo/
 
-- Kalkulator świadczeń (/): kilka pytań, dopasowanie do bazy 133 świadczeń, ulg i dotacji ze źródłami urzędowymi.
+- Kalkulator świadczeń (/): kilkanaście pytań, dopasowanie do bazy 133 świadczeń, ulg i dotacji ze źródłami urzędowymi.
 - Baza świadczeń (/swiadczenia): kwota, warunki, kroki wniosku i link do źródła przy każdym świadczeniu.
 - Asystent AI (/agent): czat na stronie, 3 pytania dziennie.
-- Wnioski ZUS (/wnioski): Z-15A, Z-15B, ZAS-53, ERPO, PEL, ERSU, Z-3, z PDF do podpisu.
+- Wnioski ZUS (/wnioski): Z-15 (zasiłek opiekuńczy), ZAS-53 (zasiłek chorobowy), EMP (emerytura) z kartą PDF, z której przepisujesz dane na druk albo do eZUS; PEL, ERSU i Z-3 z tekstem do skopiowania.
 - Narzędzia dla firm (/dla-firm/narzedzia): przegląd KPiR i JPK_V7 w przeglądarce, dofinansowania po NIP.
 - Dotacje (/dotacje): wyszukiwarka programów dofinansowań i artykuły o największych naborach.
 - Centrum Obywatela (/centrum-obywatela), Aktualności (/aktualnosci), Polska w liczbach (/statystyki), kolejki NFZ (/nfz).
@@ -50,7 +50,7 @@ Kalkulator nie zapisuje odpowiedzi. Pliki KPiR i JPK czyta tylko przeglądarka. 
 - /api/public/eli-sejm?q=fraza: akty prawne ELI Sejm
 - /api/public/bdl-gus?gmina=Lublin: dane gminy z GUS
 
-Endpointy POST poniżej (/api/verify, /api/chat, /api/form-assist, /api/pdf) działają ze strony bez klucza. Z innych domen wymagają nagłówka X-API-Key, klucz bezpłatny: poproś przez formularz na /dla-firm#kontakt albo „Napisz do nas”.
+Endpointy POST poniżej (/api/verify, /api/chat, /api/form-chat, /api/pdf) działają ze strony bez klucza. Z innych domen wymagają nagłówka X-API-Key, klucz bezpłatny: poproś przez formularz na /dla-firm#kontakt albo „Napisz do nas”.
 
 ## Inne aplikacje tuKamil
 
@@ -130,41 +130,42 @@ Czat z AI w kontekście profilu i wyników (bez danych o zdrowiu, jak wyżej). S
 
 **Rate limit:** 3 zapytania dziennie na IP. Brak limitu dla kluczy API.
 
-### POST /api/form-assist
+### POST /api/form-chat
 
-Wypełnia pola formularza ZUS na podstawie profilu i pytania.
+Odpowiada na pytania przy wypełnianiu wniosku (czat na stronach /wnioski).
 
 **Request:**
 ```json
 {
-  "formType": "zus-z15a",
-  "field": "data_urodzenia",
-  "userMessage": "Podaj datę urodzenia w formacie DD.MM.RRRR",
-  "profile": { ... }
+  "formType": "zus-z15",
+  "messages": [{ "role": "user", "content": "Co wpisać jako dane płatnika składek?" }]
 }
 ```
 
-**Response:**
-```json
-{
-  "value": "15.03.1989",
-  "explanation": "Data urodzenia z podanego profilu."
-}
-```
+Typy: `zus-z15`, `zus-zas53`, `zus-emp`, `zus-pel`, `zus-ersu`, `zus-z3`.
+
+**Response:** strumień zwykłego tekstu (text/plain; charset=utf-8).
+
+**Rate limit:** wspólny z /api/chat, 3 pytania dziennie na IP.
+
+Nie wysyłaj w pytaniach PESEL, numeru konta ani innych danych osoby: do odpowiedzi nie są potrzebne.
 
 ### POST /api/pdf
 
-Generuje PDF wniosku z wstrzykniętymi danymi (XFA injection do formularzy ZUS).
+Robi PDF z danych podanych w żądaniu. Nic nie jest zapisywane.
+
+- `zus-z15`, `zus-zas53`, `zus-emp`: karta z danymi w kolejności pól urzędowego druku. Kartę człowiek przepisuje na druk albo do wniosku w eZUS, sama karta nie jest wnioskiem.
+- `zus-pel`: wypełniony urzędowy druk PEL.
 
 **Request:**
 ```json
 {
-  "formType": "zus-z15a",
+  "formType": "zus-z15",
   "data": { "imie": "Anna", "nazwisko": "Kowalska", ... }
 }
 ```
 
-**Response:** PDF blob (application/pdf)
+**Response:** PDF (application/pdf)
 
 ---
 
@@ -235,25 +236,23 @@ Generuje PDF wniosku z wstrzykniętymi danymi (XFA injection do formularzy ZUS).
 
 ---
 
-## Kategorie świadczeń (stan z maja 2026; aktualna lista 133 świadczeń w 13 kategoriach: https://www.wezmezadarmo.com/swiadczenia.md)
+## Kategorie świadczeń (stan z grudnia 2026; aktualna lista 133 świadczeń w 13 kategoriach: https://www.wezmezadarmo.com/swiadczenia.md)
 
 | Kategoria | Liczba | Opis | Przykładowe świadczenia |
 |-----------|--------|------|-------------------------|
-| PRACA | 15 | Wsparcie zatrudnienia | Zasiłek dla bezrobotnych, szkolenia z PUP, bon na zasiedlenie |
-| KRUS | 11 | Świadczenia dla rolników | Emerytura rolnicza, renta KRUS, zasiłek macierzyński KRUS |
-| ZUS | 11 | Świadczenia ZUS | Zasiłek chorobowy, macierzyński, ojcowski, opiekuńczy |
-| RODZINA | 10 | Świadczenia rodzinne | 800+, becikowe, rodzinny kapitał opiekuńczy |
-| ZDROWIE | 10 | Opieka zdrowotna, leki | Refundacja leków, rehabilitacja NFZ, bon na okulary |
-| POMOC_SPOLECZNA | 10 | Pomoc społeczna | Zasiłek stały, celowy, pomoc rzeczowa z MOPS |
-| SENIOR | 8 | Świadczenia dla seniorów | 13. emerytura, 14. emerytura, bon senioralny |
-| PODATKI | 8 | Ulgi podatkowe | Ulga na dziecko, ulga rehabilitacyjna, ulga termomodernizacyjna |
-| EDUKACJA | 7 | Wsparcie edukacyjne | Stypendium socjalne, Erasmus+, wsparcie dla studentów |
-| BIZNES | 6 | Wsparcie przedsiębiorców | Dofinansowanie z PUP, ulgi ZUS dla nowej firmy |
-| EKOLOGIA | 6 | Dotacje ekologiczne | Czyste Powietrze, Mój Prąd, dofinansowanie fotowoltaiki |
-| NIEPELNOSPRAWNOSC | 5 | Wsparcie osób z niepełnosprawnością | Świadczenie pielęgnacyjne, PFRON, ulga na samochód |
+| PRACA | 19 | Wsparcie zatrudnienia | Zasiłek dla bezrobotnych, szkolenia z PUP, bon na zasiedlenie |
+| ZUS | 18 | Świadczenia ZUS | Zasiłek chorobowy, macierzyński, ojcowski, opiekuńczy |
+| RODZINA | 13 | Świadczenia rodzinne | 800+, becikowe, Aktywny Rodzic |
+| ZDROWIE | 16 | Badania profilaktyczne, refundacje NFZ | Program Moje Zdrowie, mammografia, refundacja okularów NFZ |
+| POMOC_SPOLECZNA | 11 | Pomoc społeczna | Zasiłek stały, celowy, pomoc rzeczowa z MOPS |
+| SENIOR | 13 | Świadczenia dla seniorów | Bezpłatne leki 65+, świadczenie pielęgnacyjne, emerytura rolnicza KRUS |
+| PODATKI | 12 | Ulgi podatkowe | Ulga na IKZE, ulga rehabilitacyjna, ulga termomodernizacyjna |
+| EDUKACJA | 7 | Wsparcie edukacyjne | Stypendium socjalne, stypendium szkolne, kredyt studencki |
+| BIZNES | 6 | Wsparcie przedsiębiorców | Ulgi ZUS dla nowej firmy, Mały ZUS Plus, wakacje składkowe |
+| EKOLOGIA | 6 | Dotacje ekologiczne | Czyste Powietrze, Moje Ciepło, Mój Prąd (zakończony) |
+| NIEPELNOSPRAWNOSC | 6 | Wsparcie osób z niepełnosprawnością | Świadczenie wspierające, PFRON Aktywny Samorząd, turnusy rehabilitacyjne |
 | MIESZKANIE | 4 | Pomoc mieszkaniowa | Dodatek mieszkaniowy, Fundusz Wsparcia Kredytobiorców |
-| INNE | 4 | Pozostałe świadczenia | Karta Dużej Rodziny, Karta Polaka |
-| ENERGIA | 2 | Pomoc energetyczna | Bon ciepłowniczy, bon energetyczny (zakończony) |
+| ENERGIA | 2 | Pomoc energetyczna | Bon ciepłowniczy (zakończony), bon energetyczny (zakończony) |
 
 ---
 
@@ -263,16 +262,16 @@ Profil rolnika: ustaw `rolnik: true` w UserProfile.
 
 | ID | Nazwa | Kwota |
 |----|-------|-------|
-| emerytura-rolnicza | Emerytura rolnicza KRUS | 1978-2243 PLN/mies. |
-| renta-rolnicza | Renta rolnicza (niezdolność do pracy) | 1978 PLN/mies. |
+| emerytura-rolnicza | Emerytura rolnicza KRUS | 1978,49-2270,31 PLN/mies. |
+| renta-rolnicza | Renta rolnicza (niezdolność do pracy) | od 1978,49 PLN/mies. |
 | zasilek-macierzynski-krus | Zasiłek macierzyński KRUS | 1000 PLN/mies. (52-71 tyg.) |
-| zasilek-chorobowy-krus | Zasiłek chorobowy KRUS | 25 PLN/dzień (od 31. dnia) |
+| zasilek-chorobowy-krus | Zasiłek chorobowy KRUS | 25 PLN/dzień (gdy choroba trwa co najmniej 30 dni) |
 | odszkodowanie-krus | Jednorazowe odszkodowanie KRUS | 1431 PLN/1% uszczerbku |
-| zasilek-opiekunczy-krus | Zasiłek opiekuńczy KRUS | 59,35 PLN/dzień (do 60 dni/rok) |
-| dodatek-pielegnacyjny-krus | Dodatek pielęgnacyjny KRUS | 348,22 PLN/mies. |
+| zasilek-opiekunczy-krus | Zasiłek opiekuńczy KRUS (tylko w szczególnych sytuacjach) | nie przysługuje na stałe, tylko z przepisów szczególnych (np. po powodzi) |
+| dodatek-pielegnacyjny-krus | Dodatek pielęgnacyjny KRUS | 366,68 PLN/mies. |
 | zwrot-akcyzy-paliwa-rolniczego | Zwrot akcyzy paliwa rolniczego | 1,48 PLN/litr, limit 162,80 PLN/ha |
-| premia-dla-mlodego-rolnika | Premia dla młodego rolnika | 200 000-300 000 PLN jednorazowo |
-| doplaty-bezposrednie-arimr | Dopłaty bezpośrednie ARiMR | ~494 PLN/ha + ekoschematy |
+| premia-dla-mlodego-rolnika | Premia dla młodego rolnika | nabór zakończony (w 2026: 200 000 PLN lub 300 000 PLN z produkcją zwierzęcą) |
+| doplaty-bezposrednie-arimr | Dopłaty bezpośrednie ARiMR | 455,51 PLN/ha podstawowych (małe gospodarstwa 983,02 PLN/ha) + ekoschematy |
 | doplaty-do-ubezpieczen-upraw | Dofinansowanie ubezpieczeń upraw | 65% składki ubezpieczeniowej |
 
 ---
@@ -281,7 +280,7 @@ Profil rolnika: ustaw `rolnik: true` w UserProfile.
 
 | Kod | Znaczenie |
 |-----|-----------|
-| PUE_ZUS | Portal Usług Elektronicznych ZUS (zus.pl) |
+| PUE_ZUS | eZUS, dawniej Platforma Usług Elektronicznych ZUS (zus.pl) |
 | ePUAP | Elektroniczna Platforma Administracji Publicznej |
 | EMPATIA | System EMPATIA (MPiPS) |
 | BANK | Bank (bezpośrednio) |
@@ -314,12 +313,11 @@ Profil rolnika: ustaw `rolnik: true` w UserProfile.
 ### Scenariusz 2: Asystowanie przy wypełnianiu wniosku ZUS
 
 ```
-1. Użytkownik wybiera typ wniosku (/wnioski/zus-z15a itp.)
-2. POST /api/form-assist z typem formularza i pytaniem o pole
-3. AI zwraca gotową wartość pola na podstawie profilu
-4. Użytkownik zatwierdza pole po polu
-5. POST /api/pdf z wypełnionymi danymi -> gotowy PDF do pobrania
-WAŻNE: Użytkownik pobiera i składa PDF samodzielnie. System nie wysyła wniosków.
+1. Użytkownik wybiera typ wniosku (/wnioski/zus-z15 itp.)
+2. Pytania o pola: POST /api/form-chat z typem formularza i pytaniem
+3. Użytkownik podaje dane i je sprawdza
+4. POST /api/pdf z danymi -> karta PDF do przepisania na druk ZUS albo do eZUS
+WAŻNE: Użytkownik sam podpisuje i składa wniosek. System nie wysyła wniosków.
 ```
 
 ### Scenariusz 3: Czat z kontekstem
@@ -370,11 +368,11 @@ curl -X POST https://wezmezadarmo.com/api/verify \
         "kwota": "800 PLN miesięcznie na dziecko",
         "wniosek": {
           "kanal": ["PUE_ZUS", "BANK", "EMPATIA"],
-          "formularz": "SW-1",
+          "formularz": "SW-R (rodzic), SW-O (opiekun)",
           "dokumenty": ["PESEL dziecka", "Numer konta bankowego"],
           "kroki": [
-            "Zaloguj się do PUE ZUS lub aplikacji bankowej",
-            "Wypełnij wniosek SW-1",
+            "Zaloguj się do eZUS (dawniej PUE ZUS) lub aplikacji bankowej",
+            "Wypełnij wniosek SW-R (opiekun: SW-O)",
             "Dołącz numer konta bankowego",
             "Wyślij wniosek online",
             "Oczekuj na decyzję (do 30 dni)"
@@ -402,7 +400,7 @@ curl -X POST https://wezmezadarmo.com/api/verify \
 5. **Status MOŻLIWE** -- wymaga weryfikacji przez urząd. Nie gwarantuj przyznania
 6. **Ważność danych** -- `dataWaznosci` informuje do kiedy dane są aktualne
 7. **Agenci nie składają wniosków** -- system przygotowuje, człowiek zatwierdza i składa
-8. **Wnioski ZUS** -- pełna lista typów: zus-z15a, zus-z15b, zus-z3, zus-pel, zus-erpo, zus-ersu, zus-zas53
+8. **Wnioski ZUS** -- pełna lista typów: zus-z15, zus-zas53, zus-emp, zus-pel, zus-ersu, zus-z3. Od 24.10.2026 druk Z-15 zastąpił Z-15a i Z-15b
 
 ---
 
@@ -411,11 +409,11 @@ curl -X POST https://wezmezadarmo.com/api/verify \
 ```
 wezmezadarmo.com/
   /                    -- kalkulator świadczeń (133 świadczenia, dla obywateli)
-  /wnioski/            -- AI-asystowane wypełnianie wniosków ZUS + PDF
-  /aktualnosci/        -- monitoring RSS rządowych i branżowych (publiczny + firmowy)
+  /wnioski/            -- wnioski ZUS krok po kroku z pomocą AI, karta PDF
+  /aktualnosci/        -- monitoring RSS rządowych i branżowych (publiczny)
   /automatyzacje/      -- AI automatyzacje dla firm (KSeF, faktury, custom workflows)
   /dotacje/            -- wyszukiwarka programów dofinansowań, bez konta
-  /dla-firm/narzedzia/ -- przegląd KPiR i JPK_V7 bez konta, dofinansowania po NIP (jedyny e-mail)
+  /dla-firm/narzedzia/ -- przegląd KPiR i JPK_V7 bez konta, dofinansowania po NIP (e-mail i telefon)
   /blog/               -- poradniki, wersje .md wpisów pod /blog/<slug>.md
   /dla-firm/           -- landing page dla firm i JDG
   /llm.md              -- ten plik (kalkulator świadczeń API)
@@ -428,6 +426,6 @@ wezmezadarmo.com/
 
 ## Prawa autorskie i licencja
 
-Dane pochodzą z publicznych źródeł rządowych (gov.pl, zus.pl, pfron.org.pl, itd.).
+Dane pochodzą z publicznych źródeł rządowych (gov.pl, zus.pl, pfron.gov.pl i innych).
 Narzędzie udostępniane bezpłatnie jako projekt społeczny.
 Autor: tuKamil | wezmezadarmo.com | 2026

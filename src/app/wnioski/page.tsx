@@ -2,8 +2,16 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { StronaJsonLd } from '@/components/JsonLd';
 import { metadaneStrony } from '@/lib/strony';
+import { getBenefitById } from '@/engine/benefits';
 
 export const metadata: Metadata = metadaneStrony('/wnioski');
+
+/** Kwoty tylko z bazy świadczeń: poprawka w bazie poprawia też tę stronę. */
+function kwotaZBazy(id: string): string {
+  const swiadczenie = getBenefitById(id);
+  if (!swiadczenie) throw new Error(`Brak świadczenia w bazie: ${id}`);
+  return swiadczenie.kwota;
+}
 
 interface Form {
   slug: string;
@@ -14,6 +22,8 @@ interface Form {
   deadline?: string;
   deadlineUrgent?: boolean;
   description: string;
+  /** Napis na przycisku, domyślnie „Przygotuj wniosek”. */
+  przycisk?: string;
 }
 
 interface Category {
@@ -30,28 +40,20 @@ const CATEGORIES: Category[] = [
     icon: '01',
     forms: [
       {
-        slug: 'zus-z15a',
-        symbol: 'Z-15a',
-        name: 'Zasiłek opiekuńczy: opieka nad chorym dzieckiem',
+        slug: 'zus-z15',
+        symbol: 'Z-15',
+        name: 'Zasiłek opiekuńczy: chore dziecko albo inny członek rodziny',
         institution: 'ZUS / pracodawca',
-        amount: '80% wynagrodzenia',
-        description: 'Przysługuje gdy nie możesz pracować bo opiekujesz się chorym dzieckiem do 14 lat lub gdy zamknięto żłobek/przedszkole/szkołę.',
-      },
-      {
-        slug: 'zus-z15b',
-        symbol: 'Z-15b',
-        name: 'Zasiłek opiekuńczy: opieka nad chorym dorosłym',
-        institution: 'ZUS / pracodawca',
-        amount: '80% wynagrodzenia',
-        description: 'Przysługuje gdy opiekujesz się chorym małżonkiem, rodzicem lub innym dorosłym członkiem rodziny powyżej 14 lat.',
+        amount: '80% podstawy',
+        description: 'Gdy nie pracujesz, bo opiekujesz się chorym dzieckiem albo innym członkiem rodziny, albo nagle zamknięto żłobek, przedszkole lub szkołę. Od 24 października 2026 jeden druk zamiast Z-15A i Z-15B.',
       },
       {
         slug: 'zus-zas53',
         symbol: 'ZAS-53',
         name: 'Zasiłek chorobowy: wniosek bezpośrednio do ZUS',
         institution: 'ZUS',
-        amount: '80% wynagrodzenia (100% w ciąży)',
-        description: 'Gdy pracodawca nie wypłaca zasiłku chorobowego lub jesteś osobą prowadzącą działalność.',
+        amount: '80% podstawy (100% w ciąży)',
+        description: 'Gdy prowadzisz firmę albo chorujesz po ustaniu zatrudnienia. Za pracownika i zleceniobiorcę dokumenty przekazuje pracodawca.',
       },
       {
         slug: 'zus-z3',
@@ -62,12 +64,12 @@ const CATEGORIES: Category[] = [
         description: 'Zaświadczenie wypełnia pracodawca. Ten kreator pomaga sprawdzić dokument i przygotować pismo do działu kadr.',
       },
       {
-        slug: 'zus-erpo',
-        symbol: 'ERPO',
+        slug: 'zus-emp',
+        symbol: 'EMP',
         name: 'Wniosek o emeryturę',
         institution: 'ZUS',
         amount: 'indywidualnie',
-        description: 'Kreator przygotowuje dane do wniosku ERPO. Można złożyć online przez PUE ZUS z profilem zaufanym.',
+        description: 'Dane i lista dokumentów do wniosku EMP. Druk ERPO, często mylony z tym wnioskiem, służy tylko do przeliczenia emerytury.',
       },
       {
         slug: 'zus-pel',
@@ -82,7 +84,7 @@ const CATEGORIES: Category[] = [
         symbol: 'ERSU + ERU',
         name: 'Mama 4+ / Tata 4+: rodzicielskie świadczenie uzupełniające',
         institution: 'ZUS',
-        amount: '1901 PLN / mies.',
+        amount: kwotaZBazy('mama-4-plus'),
         description: 'Dla rodziców 4+ dzieci którzy zrezygnowali z pracy by wychowywać dzieci i nie mają prawa do emerytury lub mają ją poniżej minimum.',
       },
     ],
@@ -94,12 +96,12 @@ const CATEGORIES: Category[] = [
     forms: [
       {
         slug: 'nlnet',
-        name: 'NLnet NGI Zero Commons Fund',
-        institution: 'NLnet Foundation / UE Horizon Europe',
+        name: 'Grant NLnet: lista pytań z formularza',
+        institution: 'NLnet Foundation',
         amount: 'do 50 000 EUR',
-        deadline: '1 czerwca 2026, nabór zamknięty',
-        deadlineUrgent: false,
-        description: 'Grant dla projektów open-source z impaktem społecznym. Dla civic tech, narzędzi AI, infrastruktury cyfrowej. Bez wymogu spółki, solo-founder OK.',
+        deadline: '3. dzień każdego nieparzystego miesiąca, najbliższe 3 stycznia i 3 marca 2027',
+        description: 'Dla projektów na otwartej licencji. NLnet nie pozwala pisać wniosków z pomocą AI, dlatego tu jest tylko lista pytań i zasady.',
+        przycisk: 'Zobacz pytania',
       },
     ],
   },
@@ -113,32 +115,29 @@ interface RoadmapItem {
 }
 
 const ROADMAP: RoadmapItem[] = [
-  { category: 'ZUS', symbol: 'ERN', name: 'Renta z tytułu niezdolności do pracy', amount: 'od 1901 PLN' },
-  { category: 'ZUS', symbol: 'ESUN', name: 'Świadczenie uzupełniające dla niezdolnych do samodzielnej egzystencji', amount: 'do 1901 PLN' },
-  { category: 'PFRON', name: 'Aktywny Samorząd Moduł I - wózek elektryczny, proteza', amount: 'do 10 000 PLN' },
-  { category: 'PFRON', name: 'Aktywny Samorząd Moduł II - dofinansowanie do studiów', amount: 'do 1100 PLN/mies.' },
-  { category: 'PFRON', name: 'Dofinansowanie do turnusu rehabilitacyjnego', amount: 'do 2079 PLN' },
-  { category: 'MOPS', name: 'Świadczenie 800+ (już składane przez PUE ZUS)', amount: '800 PLN/mies. na dziecko' },
-  { category: 'MOPS', name: 'Becikowe (gmina/MOPS)', amount: '1000 PLN' },
-  { category: 'MOPS', name: 'Dobry Start 300+', amount: '300 PLN/rok na dziecko' },
-  { category: 'MOPS', name: 'Zasiłek stały i okresowy', amount: 'zasiłek stały do 1229 PLN/mies.' },
-  { category: 'MOPS', name: 'Dodatek mieszkaniowy', amount: 'zależnie od gminy' },
-  { category: 'PUP', name: 'Jednorazowe środki na podjęcie działalności', amount: 'do 55 398 PLN' },
-  { category: 'PUP', name: 'Bon na kształcenie ustawiczne', amount: 'do 9 233 PLN' },
-  { category: 'PUP', name: 'Bon na zasiedlenie', amount: 'do 18 466 PLN' },
-  { category: 'PUP', name: 'Wniosek o staż z urzędu pracy', amount: 'stypendium 2854 PLN/mies.' },
-  { category: 'NFZ', name: 'Refundacja okularów i soczewek kontaktowych', amount: '50-700 PLN' },
-  { category: 'NFZ', name: 'Dofinansowanie aparatu słuchowego', amount: 'do 2700 PLN / 5 lat' },
-  { category: 'Granty', name: 'NCBiR STEP Ścieżka A', amount: 'do 18 mln PLN' },
-  { category: 'Granty', name: 'EIC Accelerator', amount: 'do 2,5 mln EUR' },
-  { category: 'Granty', name: 'PARP Startup Booster Tech Impact', amount: 'do 400 000 PLN' },
+  { category: 'ZUS', symbol: 'ERN', name: 'Renta z tytułu niezdolności do pracy', amount: kwotaZBazy('renta-niezdolnosc-pracy') },
+  { category: 'ZUS', symbol: 'ESUN', name: 'Świadczenie uzupełniające dla niezdolnych do samodzielnej egzystencji', amount: kwotaZBazy('swiadczenie-uzupelniajace-500') },
+  { category: 'PFRON', name: 'Aktywny samorząd: moduł I i moduł II', amount: kwotaZBazy('pfron-aktywny-samorzad') },
+  { category: 'PFRON', name: 'Dofinansowanie do turnusu rehabilitacyjnego', amount: kwotaZBazy('turnusy-rehabilitacyjne') },
+  { category: 'ZUS', name: 'Świadczenie 800+ (wniosek składa się przez eZUS)', amount: kwotaZBazy('800-plus') },
+  { category: 'MOPS', name: 'Becikowe (gmina albo MOPS)', amount: kwotaZBazy('becikowe') },
+  { category: 'ZUS', name: 'Dobry Start 300+', amount: kwotaZBazy('dobry-start') },
+  { category: 'MOPS', name: 'Zasiłek stały', amount: kwotaZBazy('zasilek-staly-mops') },
+  { category: 'MOPS', name: 'Zasiłek okresowy', amount: kwotaZBazy('zasilek-okresowy-mops') },
+  { category: 'Gmina', name: 'Dodatek mieszkaniowy', amount: kwotaZBazy('dodatek-mieszkaniowy') },
+  { category: 'PUP', name: 'Jednorazowe środki na podjęcie działalności', amount: kwotaZBazy('dotacja-dzialalnosc-gospodarcza') },
+  { category: 'PUP', name: 'Bon na kształcenie ustawiczne', amount: kwotaZBazy('bon-szkoleniowy') },
+  { category: 'PUP', name: 'Bon na zasiedlenie', amount: kwotaZBazy('bon-na-zasiedlenie') },
+  { category: 'PUP', name: 'Wniosek o staż z urzędu pracy', amount: kwotaZBazy('stypendium-stazowe') },
+  { category: 'NFZ', name: 'Refundacja okularów i soczewek kontaktowych', amount: kwotaZBazy('refundacja-okularow-nfz') },
+  { category: 'NFZ', name: 'Aparat słuchowy i inne wyroby medyczne', amount: kwotaZBazy('refundacja-wyrobow-medycznych') },
 ];
 
 const STEPS = [
   { n: '01', text: 'Wybierz formularz i wpisz dane, których wymaga (np. PESEL, imię, adres, nr konta).' },
-  { n: '02', text: 'Asystent AI odpowiada na pytania o wniosek. Pól wniosku ZUS nie dostaje. We wniosku NLnet AI pisze szkic odpowiedzi.' },
+  { n: '02', text: 'Masz pytanie: asystent AI na stronie wniosku odpowiada od razu. Nie widzi danych, które wpisujesz w pola.' },
   { n: '03', text: 'Szkic zostaje w tej karcie przeglądarki i znika po jej zamknięciu.' },
-  { n: '04', text: 'Pobierasz gotowy PDF z wypełnionymi danymi, instrukcją złożenia i wskazówkami. Drukujesz, podpisujesz i składasz.' },
+  { n: '04', text: 'Dostajesz swoje dane w kolejności z druku: jako PDF (Z-15, ZAS-53, EMP) albo tekst. Przepisujesz je na druk z zus.pl albo do wniosku w eZUS.' },
 ];
 
 export default function WnioskiPage() {
@@ -148,8 +147,8 @@ export default function WnioskiPage() {
 
       <section className="prosta-blok">
         <p className="etykieta">Narzędzie obywatelskie, bezpłatne</p>
-        <h1>Wypełnij wniosek z pomocą AI</h1>
-        <p className="pod">AI tłumaczy każde pole i podpowiada treść. Pobierasz gotowy PDF do podpisania i złożenia.</p>
+        <h1>Przygotuj wniosek do ZUS</h1>
+        <p className="pod">Odpowiadasz na pytania z druku, a na końcu masz dane gotowe do przepisania. Czego nie wiesz, o to pytasz asystenta AI.</p>
         <p className="mala" style={{ marginTop: 12 }}>
           Dane zostają w Twojej przeglądarce. Serwis nie składa wniosków za Ciebie.
         </p>
@@ -193,7 +192,7 @@ export default function WnioskiPage() {
 
       <section className="prosta-blok">
         <h2>Prywatność</h2>
-        <p className="pod">PESEL, imię i adres zostają w tej karcie przeglądarki i znikają po jej zamknięciu. Na serwer trafiają tylko na chwilę, żeby wypełnić PDF. <a href="/polityka-prywatnosci" style={{ textDecoration: 'underline' }}>Polityka prywatności</a>.</p>
+        <p className="pod">PESEL, imię i adres zostają w tej karcie przeglądarki i znikają po jej zamknięciu. Na serwer trafiają tylko na chwilę, gdy pobierasz PDF. <a href="/polityka-prywatnosci" style={{ textDecoration: 'underline' }}>Polityka prywatności</a>.</p>
       </section>
 
     </main>
@@ -216,7 +215,7 @@ function FormCard({ form }: { form: Form }) {
       )}
       <div className="przyciski" style={{ marginTop: 12 }}>
         <Link href={`/wnioski/${form.slug}`} className="btn btn-primary" style={{ flex: '0 0 auto' }}>
-          Wypełnij z AI
+          {form.przycisk ?? 'Przygotuj wniosek'}
         </Link>
       </div>
     </li>

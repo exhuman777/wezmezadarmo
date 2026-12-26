@@ -10,20 +10,18 @@ interface Message {
 
 const FORM_LABELS: Record<string, string> = {
   'zus-zas53': 'ZAS-53 Zasiłek chorobowy',
-  'zus-z15a':  'Z-15A Zasiłek opiekuńczy (dziecko)',
-  'zus-z15b':  'Z-15B Zasiłek opiekuńczy (dorosły)',
+  'zus-z15':   'Z-15 Zasiłek opiekuńczy',
   'zus-pel':   'PEL Pełnomocnictwo ZUS',
-  'zus-erpo':  'ERPO Emerytura',
+  'zus-emp':   'EMP Emerytura',
   'zus-ersu':  'ERSU Mama 4+',
   'zus-z3':    'Z-3 Zaświadczenie płatnika',
 };
 
 const STARTER_HINTS: Record<string, string[]> = {
   'zus-zas53': ['Kto może złożyć ZAS-53?', 'Ile wynosi zasiłek chorobowy?', 'Jaki jest termin złożenia?'],
-  'zus-z15a':  ['Ile dni zasiłku przysługuje?', 'Co wpisać w e-ZLA?', 'Czy drugi rodzic musi podpisać?'],
-  'zus-z15b':  ['Kto jest członkiem rodziny wg ZUS?', 'Ile dni zasiłku?', 'Co oznacza wspólne gospodarstwo?'],
+  'zus-z15':   ['Ile dni zasiłku przysługuje?', 'Kto jest członkiem rodziny według ZUS?', 'Skąd wziąć numer e-ZLA?'],
   'zus-pel':   ['Kto może być pełnomocnikiem?', 'Jak złożyć pełnomocnictwo?', 'Jak odwołać pełnomocnictwo?'],
-  'zus-erpo':  ['Kiedy mogę przejść na emeryturę?', 'Co to jest emerytura kapitałowa?', 'Jakie dokumenty potrzebuję?'],
+  'zus-emp':   ['Kiedy złożyć wniosek o emeryturę?', 'Czy potrzebuję minimum lat pracy?', 'Jakie dokumenty przygotować?'],
   'zus-ersu':  ['Komu przysługuje Mama 4+?', 'Ile wynosi świadczenie?', 'Kiedy ojciec może ubiegać się o Tata 4+?'],
   'zus-z3':    ['Kto wystawia Z-3?', 'Kiedy potrzebne jest Z-3?', 'Jakie wynagrodzenie wpisać?'],
 };
@@ -88,6 +86,11 @@ export function FormChatWidget({ formType }: Props) {
         }),
       });
 
+      if (res.status === 429) {
+        const d = (await res.json().catch(() => ({}))) as { message?: string };
+        setMessages([...history, { role: 'assistant', content: d.message ?? 'Dzienny limit pytań minął. Wróć jutro.' }]);
+        return;
+      }
       if (!res.ok || !res.body) throw new Error('API error');
 
       const reader = res.body.getReader();
@@ -173,7 +176,7 @@ export function FormChatWidget({ formType }: Props) {
                 <div style={{
                   fontSize: 12, lineHeight: 1.55,
                   padding: '8px 11px',
-                  borderRadius: m.role === 'user' ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
+                  borderRadius: 2,
                   background: m.role === 'user' ? '#2b7353' : '#25201b',
                   color: m.role === 'user' ? '#191510' : '#d9cbb2',
                   border: m.role === 'assistant' ? '1px solid #3a312b' : 'none',

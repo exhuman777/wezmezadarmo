@@ -49,7 +49,7 @@ export const WPISY_DOTACJE_2026: BlogPost[] = [
     tytulSeo: '10 największych dotacji dla firm w 2026',
     description: 'Ranking 10 naborów dla firm z listopada 2026 według budżetu: Ścieżka SMART 500 mln zł, kredyt dual-use 400 mln zł i programy regionalne. Każdy fakt ze źródłem.',
     date: '2026-11-06',
-    zmiana: '2026-11-07',
+    zmiana: '2026-12-26',
     author: 'Zespół wezmezadarmo',
     readingMinutes: 9,
     tags: ['dotacje dla firm 2026', 'największe dotacje', 'Ścieżka SMART', 'kredyt dual-use', 'FENG', 'nabory listopad 2026', 'dofinansowanie dla MŚP'],
@@ -60,7 +60,7 @@ Kolejność wyznacza budżet naboru, czyli pula pieniędzy na wszystkie projekty
 
 Do rankingu bierzemy nabory, w których wnioski przyjmowane są w listopadzie 2026 i które ministerstwo oznacza jako nabory dla przedsiębiorców. Zostają tylko te, których celem jest rozwój samej firmy: badania, inwestycje, produkcja, cyfryzacja albo kompetencje kadr. Pomijamy infrastrukturę publiczną, mieszkania, usługi społeczne i szkoły, a także nabory bez opublikowanego ogłoszenia.
 
-Listę, budżety i terminy bierzemy z zestawienia Ministerstwa Funduszy i Polityki Regionalnej z 4.11.2026: [Nabory z Funduszy Europejskich w listopadzie 2026 roku](${Z.mfiprListopad}). Według ministerstwa w listopadzie trwają 152 konkursy, w tym 15 z programów krajowych na prawie 1,7 mld zł i 122 z programów regionalnych na ponad 3 mld zł. Sprawdzone ${SPRAWDZONO}.
+Listę, budżety i terminy bierzemy z zestawienia Ministerstwa Funduszy i Polityki Regionalnej z 4.11.2026: [Nabory z Funduszy Europejskich w listopadzie 2026 roku](${Z.mfiprListopad}). Stan na 26.12.2026: wnioski nadal przyjmują nabory nr 1, 2, 3 i 9, pozostałe są zakończone. Według ministerstwa w listopadzie trwały 152 konkursy, w tym 15 z programów krajowych na prawie 1,7 mld zł i 122 z programów regionalnych na ponad 3 mld zł. Sprawdzone ${SPRAWDZONO}.
 
 ## 1. Ścieżka SMART dla MŚP: 500 mln zł
 
@@ -92,7 +92,7 @@ Ministerstwo oznacza ten nabór jako nabór dla przedsiębiorców. Warunki dla w
 
  • Na co: inwestycje produkcyjne i projekty B+R w technologiach dla obronności i dual-use.
  • Kto: duże przedsiębiorstwa, MŚP i konsorcja naukowo-przemysłowe z wiodącą rolą przedsiębiorcy.
- • Termin: od 30.09.2026 do 30.11.2026, do godz. 23:59.
+ • Termin: od 30.09.2026 do 18.12.2026, do godz. 23:59 (przedłużony). Nabór zakończony.
  • Instytucja: Centrum Obsługi Przedsiębiorcy, nabór FELD.13.01-IP.02-001/26.
 
 Minimalna wartość projektu to 1 mln zł. Przy inwestycjach dofinansowanie wynosi do 40% dla dużych firm, 50% dla średnich i 60% dla mikro i małych. Źródło: [ogłoszenie naboru](${Z.lodzkie}), sprawdzone ${SPRAWDZONO}.
@@ -101,7 +101,7 @@ Minimalna wartość projektu to 1 mln zł. Przy inwestycjach dofinansowanie wyno
 
  • Na co: szkolenia i rozwój pracodawców i ich kadr w ochronie ludności, obronie cywilnej, cyberbezpieczeństwie i adaptacji do zmian.
  • Kto: m.in. przedsiębiorstwa, a także instytucje wspierające biznes, szkoły i uczelnie, partnerzy społeczni i administracja publiczna.
- • Termin: od 17.09.2026 do 13.11.2026, do godz. 15:00.
+ • Termin: od 17.09.2026 do 13.11.2026, do godz. 15:00. Nabór zakończony.
  • Instytucja: Wojewódzki Urząd Pracy w Krakowie, program Fundusze Europejskie dla Małopolski, działanie 15.1.
 
 Maksymalne dofinansowanie to 100%. Źródło: [ogłoszenie naboru](${Z.malopolskaA}), sprawdzone ${SPRAWDZONO}.
@@ -110,7 +110,7 @@ Maksymalne dofinansowanie to 100%. Źródło: [ogłoszenie naboru](${Z.malopolsk
 
  • Na co: rozwój i wdrożenie technologii podwójnego zastosowania, np. dronów, sensorów, robotów i oprogramowania, oraz pierwsza produkcja.
  • Kto: MŚP i duże przedsiębiorstwa z siedzibą, oddziałem albo miejscem działalności w województwie opolskim.
- • Termin: od 27.10.2026 do 30.11.2026 (termin przedłużony 26.10.2026).
+ • Termin: od 27.10.2026 do 30.11.2026 (termin przedłużony 26.10.2026). Nabór zakończony.
  • Instytucja: Opolskie Centrum Rozwoju Gospodarki, nabór FEOP.14.01-IP.01-001/26.
 
 Maksymalny poziom dofinansowania to 70%. Źródło: [ogłoszenie naboru](${Z.opolskie}), sprawdzone ${SPRAWDZONO}.
@@ -119,7 +119,7 @@ Maksymalny poziom dofinansowania to 70%. Źródło: [ogłoszenie naboru](${Z.opo
 
  • Na co: środki trwałe, wartości niematerialne, roboty budowlane i szkolenia w projektach dla przemysłu obronnego.
  • Kto: duże przedsiębiorstwa, które w ciągu 5 lat przed wnioskiem dostarczały siłom zbrojnym państw UE produkty lub usługi związane z obronnością. Projekt musi być w województwie śląskim.
- • Termin: od 22.10.2026 do 17.12.2026.
+ • Termin: od 22.10.2026 do 17.12.2026. Nabór zakończony.
  • Instytucja: Śląskie Centrum Przedsiębiorczości, nabór FESL.15.01-IP.01-353/26.
 
 Budżet według [zestawienia MFiPR](${Z.mfiprRegionalne}); ogłoszenie podaje „do 44 mln zł” i dofinansowanie 95% wydatków. Źródło: [ogłoszenie naboru](${Z.slaskie}), sprawdzone ${SPRAWDZONO}.
@@ -128,7 +128,7 @@ Budżet według [zestawienia MFiPR](${Z.mfiprRegionalne}); ogłoszenie podaje �
 
  • Na co: wdrożenie gotowych technologii cyfrowych albo zamówione prace programistyczne.
  • Kto: MŚP z przetwórstwa przemysłowego albo usług produkcyjnych, z co najmniej 5 zamkniętymi latami obrotowymi.
- • Termin: od 2.11.2026 do 30.11.2026.
+ • Termin: od 2.11.2026 do 7.12.2026 (przedłużony). Nabór zakończony.
  • Instytucja: Agencja Rozwoju Przemysłu (ARP), program FENG.
 
 Grant wynosi od 150 000 zł do 850 000 zł, do 50% kosztów kwalifikowanych. Źródła: [strona naboru ARP](${Z.digit}) i budżet z [tabeli MFiPR](${Z.mfiprKrajowe}), sprawdzone ${SPRAWDZONO}. Więcej: [Dig.IT krok po kroku](/blog/digit-arp-dotacja-na-cyfryzacje-2026).
@@ -137,7 +137,7 @@ Grant wynosi od 150 000 zł do 850 000 zł, do 50% kosztów kwalifikowanych. Źr
 
  • Na co: rozwój działalności startupu i wejście z produktem na rynek, z pierwszą sprzedażą.
  • Kto: mikro i małe spółki kapitałowe z siedzibą w Polsce Wschodniej, których pomysł przeszedł inkubację w Platformach startowych.
- • Termin: od 3.11.2026 do 14.01.2027.
+ • Termin: od 3.11.2026 do 2.02.2027 (przedłużony).
  • Instytucja: PARP, program Fundusze Europejskie dla Polski Wschodniej, komponent IIa.
 
 Dig.IT i Platformy startowe mają ten sam budżet, więc wyżej stoi nabór, który kończy się wcześniej. Źródło: [strona naboru](${Z.platformyIIa}), sprawdzone ${SPRAWDZONO}.
@@ -146,7 +146,7 @@ Dig.IT i Platformy startowe mają ten sam budżet, więc wyżej stoi nabór, kt�
 
  • Na co: szkolenia, kursy, doradztwo, staże i studia dla kadr firm w zawodach ważnych dla bezpieczeństwa i obronności.
  • Kto: m.in. przedsiębiorcy, a także instytucje wspierające biznes, szkoły i uczelnie, partnerzy społeczni i administracja publiczna.
- • Termin: od 24.09.2026 do 19.11.2026, do godz. 15:00.
+ • Termin: od 24.09.2026 do 19.11.2026, do godz. 15:00. Nabór zakończony.
  • Instytucja: Wojewódzki Urząd Pracy w Krakowie, nabór FEMP.15.01-IP.02-080/26.
 
 Maksymalne dofinansowanie to 100%. Źródło: [ogłoszenie naboru](${Z.malopolskaB}), sprawdzone ${SPRAWDZONO}.
@@ -163,7 +163,7 @@ ${PO_DOTACJI}
 
 ## Źródła
 
-Wszystkie sprawdzone ${SPRAWDZONO}.
+Wszystkie sprawdzone ${SPRAWDZONO}. Terminy naborów sprawdzone ponownie 26.12.2026.
 
  • [MFiPR: Nabory z Funduszy Europejskich w listopadzie 2026 roku](${Z.mfiprListopad})
  • [MFiPR: tabela naborów z programów krajowych (XLSX)](${Z.mfiprKrajowe})
@@ -203,7 +203,7 @@ Wszystkie sprawdzone ${SPRAWDZONO}.
     tytulSeo: 'Ścieżka SMART 2026 dla MŚP: 500 mln zł na B+R',
     description: 'Ścieżka SMART 2026 dla MŚP: 500 mln zł, do 50 mln zł na projekt, dofinansowanie 35-80%, wnioski od 29.10 do 29.12.2026 w systemie PARP. Kto może i na co.',
     date: '2026-11-06',
-    zmiana: '2026-11-07',
+    zmiana: '2026-12-26',
     author: 'Zespół wezmezadarmo',
     readingMinutes: 5,
     tags: ['Ścieżka SMART 2026', 'dotacja na B+R', 'PARP nabór', 'FENG dla MŚP', 'dotacje dla firm 2026', 'prace badawczo-rozwojowe dotacja'],
@@ -216,7 +216,7 @@ Budżet naboru to 500 mln zł. To największy nabór dla firm w listopadzie 2026
 
 ## Termin naboru Ścieżka SMART 2026
 
-Wnioski przyjmowane są od 29 października 2026 do 29 grudnia 2026, w ostatnim dniu do godz. 16:00. Składa się je w Lokalnym Systemie Informatycznym PARP. PARP ogłosił nabór 29.09.2026. Źródło: [ogłoszenie naboru PARP (PDF)](${Z.smartOgloszenie}).
+Wnioski przyjmowane są od 29 października 2026 do 29 grudnia 2026, w ostatnim dniu do godz. 16:00. Składa się je w Lokalnym Systemie Informatycznym PARP. PARP ogłosił nabór 29.09.2026. Następny nabór, na wdrożenie wyników prac B+R: od 21 stycznia do 16 marca 2027, budżet 500 mln zł ([PARP](https://www.parp.gov.pl/component/content/article/91691:500-mln-zl-na-komercjalizacje-innowacji-parp-oglasza-nowy-nabor-do-sciezki-smart), sprawdzone 26.12.2026). Źródło: [ogłoszenie naboru PARP (PDF)](${Z.smartOgloszenie}).
 
 ## Kto może dostać dofinansowanie
 
@@ -251,7 +251,7 @@ ${PO_DOTACJI}
 
 ## Źródła
 
-Wszystkie sprawdzone ${SPRAWDZONO}.
+Wszystkie sprawdzone ${SPRAWDZONO}. Termin naboru sprawdzony ponownie 26.12.2026.
 
  • [PARP: ogłoszenie naboru FENG.01.01-IP.02-003/26 (PDF)](${Z.smartOgloszenie})
  • [Portal FE: strona naboru Ścieżka SMART](${Z.smartPortal})
@@ -360,22 +360,22 @@ Wszystkie sprawdzone ${SPRAWDZONO}.
     slug: 'digit-arp-dotacja-na-cyfryzacje-2026',
     title: 'Dig.IT 2026: grant do 850 000 zł na cyfryzację firm produkcyjnych',
     tytulSeo: 'Dig.IT 2026: do 850 000 zł na cyfryzację MŚP',
-    description: 'Dig.IT z ARP: granty od 150 000 do 850 000 zł, do 50% kosztów, na technologie cyfrowe w MŚP z przetwórstwa przemysłowego. Wnioski do 30.11.2026.',
+    description: 'Dig.IT z ARP: granty od 150 000 do 850 000 zł, do 50% kosztów, na technologie cyfrowe w MŚP z przetwórstwa przemysłowego. Nabór zakończony 7.12.2026.',
     date: '2026-11-06',
-    zmiana: '2026-11-07',
+    zmiana: '2026-12-26',
     author: 'Zespół wezmezadarmo',
     readingMinutes: 4,
     tags: ['Dig.IT', 'dotacja na cyfryzację', 'ARP grant', 'FENG 2.21', 'dotacje dla firm 2026', 'cyfryzacja produkcji'],
     dlaFirm: true,
     content: `## Dig.IT w skrócie
 
-Dig.IT to granty Agencji Rozwoju Przemysłu (ARP) z programu FENG na wdrożenie technologii cyfrowych w małych i średnich firmach produkcyjnych. Trwa konkurs 2/2026.
+Dig.IT to granty Agencji Rozwoju Przemysłu (ARP) z programu FENG na wdrożenie technologii cyfrowych w małych i średnich firmach produkcyjnych. Konkurs 2/2026 zakończył się 7 grudnia 2026.
 
 Budżet naboru to 40 mln zł. Źródło: [zestawienie MFiPR z 4.11.2026](${Z.mfiprListopad}). Nabór jest w [rankingu 10 największych dotacji](/blog/najwieksze-dotacje-dla-firm-2026).
 
 ## Termin naboru Dig.IT
 
-Wnioski przyjmowane są od 2 listopada 2026 do 30 listopada 2026. Źródło: [strona naboru ARP](${Z.digit}).
+Nabór zakończony. Wnioski przyjmowano od 2 listopada 2026 do 7 grudnia 2026 (termin przedłużony z 30 listopada). Źródło: [strona naboru ARP](${Z.digit}).
 
 ## Ile można dostać
 
@@ -405,7 +405,7 @@ ${PO_DOTACJI}
 
 ## Źródła
 
-Wszystkie sprawdzone ${SPRAWDZONO}.
+Wszystkie sprawdzone ${SPRAWDZONO}. Termin naboru sprawdzony ponownie 26.12.2026.
 
  • [ARP: Dig.IT konkurs 2/2026](${Z.digit})
  • [MFiPR: Nabory z Funduszy Europejskich w listopadzie 2026 roku](${Z.mfiprListopad})
@@ -413,7 +413,7 @@ Wszystkie sprawdzone ${SPRAWDZONO}.
     faq: [
       {
         pytanie: 'Do kiedy trwa nabór Dig.IT?',
-        odpowiedz: 'Od 2 do 30 listopada 2026.',
+        odpowiedz: 'Nabór zakończył się 7 grudnia 2026. Trwał od 2 listopada 2026.',
       },
       {
         pytanie: 'Ile wynosi grant Dig.IT?',

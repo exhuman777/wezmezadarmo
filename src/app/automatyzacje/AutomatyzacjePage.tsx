@@ -29,7 +29,7 @@ export default function AutomatyzacjePage() {
 
       <section className="prosta-blok">
         <h2>Dotacje dla firm</h2>
-        <p>Darmowy agent śledzi nabory dofinansowań i pokazuje te, które pasują do Twojej firmy.</p>
+        <p>Darmowa wyszukiwarka pokazuje programy dofinansowań, a sprawdzenie po NIP te, które pasują do Twojej firmy.</p>
         <div className="przyciski">
           <Link href="/dotacje" className="btn btn-primary btn-lg">Zobacz dotacje</Link>
           <Link href="/za-darmo-dla-biznesu" className="btn btn-lg">Narzędzia dla firm</Link>

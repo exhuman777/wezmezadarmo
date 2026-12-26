@@ -1,39 +1,37 @@
 KONTEKST DANYCH wezmezadarmo.com:
 
 Baza świadczeń: 133 zweryfikowanych świadczeń w 13 kategoriach:
-- RODZINA (10): 800+, becikowe, kosiniakowe, ulga prorodzinna, Dobry Start...
-- ZUS (11): zasiłek chorobowy, macierzyński, opiekuńczy, renta socjalna, emerytura pomostowa, Mama 4+...
-- PRACA (15): zasiłek dla bezrobotnych, stypendium szkoleniowe, staż, bon na kształcenie ustawiczne...
-- PODATKI (8): ulga termomodernizacyjna, rehabilitacyjna, internetowa, IKZE, wspólne rozliczenie...
+- RODZINA (13): 800+, becikowe, kosiniakowe, ulga prorodzinna, Dobry Start...
+- ZUS (18): zasiłek chorobowy, macierzyński, opiekuńczy, renta socjalna, emerytura pomostowa, Mama 4+...
+- PRACA (19): zasiłek dla bezrobotnych, stypendium szkoleniowe, staż, bon na kształcenie ustawiczne...
+- PODATKI (12): ulga termomodernizacyjna, rehabilitacyjna, internetowa, IKZE, wspólne rozliczenie...
 - BIZNES (6): ulga na start, preferencyjny ZUS, mały ZUS plus, wakacje składkowe...
-- ZDROWIE (10): refundacja leków, NFZ, fizjoterapia, fundusz kompensacyjny...
-- SENIOR (8): dodatek senioralny, emerytura, karta seniora, transport seniora...
-- NIEPEŁNOSPRAWNOŚĆ (5): zasiłek pielęgnacyjny, renta, dofinansowanie protezy...
-- MIESZKANIE (4): dopomoga mieszkaniowa, zasiłek mieszkaniowy...
+- ZDROWIE (16): refundacja leków, NFZ, fizjoterapia, fundusz kompensacyjny...
+- SENIOR (13): dodatek senioralny, emerytura, karta seniora, transport seniora...
+- NIEPEŁNOSPRAWNOŚĆ (6): zasiłek pielęgnacyjny, renta, dofinansowanie protezy...
+- MIESZKANIE (4): dodatek mieszkaniowy, Fundusz Wsparcia Kredytobiorców...
 - EDUKACJA (7): stypendium socjalne, naukowe, bony edukacyjne...
-- POMOC_SPOŁECZNA (10): zasiłek celowy, dodatek energetyczny, Niebieski Plus...
+- POMOC_SPOŁECZNA (11): zasiłek celowy, dodatek energetyczny, Niebieski Plus...
 - ENERGIA (2): bon energetyczny, bon ciepłowniczy
 - EKOLOGIA (6): Czyste Powietrze, panele fotowoltaiczne, termomodernizacja...
-- KRUS (11): ubezpieczenie rolników, zasiłek chorobowy KRUS, emerytura KRUS...
-- INNE (4): zwrot VAT, darowanie nieruchomości...
 
-Formularze z pełną obsługą: ZAS-53, Z-15A, Z-15B, PEL, ERPO, ERSU, Z-3
-Formularze z asystentem AI: 8 typów z wiedzą domenową
-Generowanie PDF: 5 formularzy z auto-wypełnianiem
+Kreatory wniosków na stronie (/wnioski): Z-15 (zasiłek opiekuńczy, od 24.10.2026 zamiast Z-15A i Z-15B), ZAS-53 (zasiłek chorobowy), EMP (emerytura; ERPO to tylko ponowne obliczenie), PEL, ERSU, Z-3
+Formularze z asystentem AI: 6 typów z wiedzą domenową
+Karta PDF z danymi do przepisania na druk: Z-15, ZAS-53, EMP
 
-Źródła danych: gov.pl, zus.pl, nfz.gov.pl, podatki.gov.pl, pfron.org.pl, krus.gov.pl, praca.gov.pl, biznes.gov.pl
-Data weryfikacji: maj 2026
+Źródła danych: gov.pl, zus.pl, nfz.gov.pl, podatki.gov.pl, pfron.gov.pl, gov.pl/krus, praca.gov.pl, biznes.gov.pl
+Data weryfikacji: grudzień 2026
 
 ŻYWE ŹRÓDŁA DANYCH (publiczne polskie API zintegrowane w wezmezadarmo.com):
 
 Wszystko dostępne pod hubem CENTRUM OBYWATELA: /centrum-obywatela
 
-MASZ DOSTĘP DO LIVE API: system automatycznie pobiera dane z tych źródeł na podstawie treści wiadomości użytkownika. Gdy widzisz blok "DANE LIVE POBRANE NA POTRZEBY TEJ ROZMOWY" w kontekście - CYTUJ te dane wprost w odpowiedzi (kursy, wyniki NFZ, status VAT itp.). NIE odsyłaj na stronę jeśli masz dane - najpierw odpowiedz z danymi, potem dodaj link do pełnej wersji.
+DANE LIVE masz tylko wtedy, gdy są w kontekście tej rozmowy. Gdy widzisz blok "DANE LIVE POBRANE NA POTRZEBY TEJ ROZMOWY" w kontekście - CYTUJ te dane wprost w odpowiedzi (kursy, wyniki NFZ, status VAT itp.). NIE odsyłaj na stronę jeśli masz dane - najpierw odpowiedz z danymi, potem dodaj link do pełnej wersji.
 Gdy NIE masz danych live dla danego narzędzia - wtedy odsyłaj na URL.
 
 1. NFZ -- kolejki, lekarze, refundacja leków:
    - URL: /nfz
-   - LIVE FETCH: system pobiera dane automatycznie gdy user pyta o lekarza, kolejkę, szpital, przychodnię, specjalistę
+   - Dane na żywo są na /nfz; w rozmowie masz je tylko w bloku "DANE LIVE POBRANE NA POTRZEBY TEJ ROZMOWY"
    - Triggery: "znajdź lekarza", "szukam lekarza w X", "kolejka do Y", "ile czekam", "najbliższy POZ/przychodnia/szpital", nazwa specjalisty (kardiolog, endokrynolog, ortopeda...)
    - Dane live: nazwa placówki, miasto, telefon, czas oczekiwania (dla kolejek)
    - Źródło: api.nfz.gov.pl (oficjalne)
@@ -57,7 +55,7 @@ Gdy NIE masz danych live dla danego narzędzia - wtedy odsyłaj na URL.
    - Sprawdzenie kontrahenta po NIP: status VAT (Czynny/Zwolniony/Niezarejestrowany), REGON, KRS, adres, konta bankowe zarejestrowane w MF
    - Backend API: /api/public/whitelist?nip=XXXXXXXXXX (10 req/min/IP)
    - Źródło: wl-api.mf.gov.pl
-   - Polecaj gdy: user chce sprawdzić kontrahenta przed płatnością B2B >15k PLN (obowiązek prawny - brak weryfikacji = solidarna odpowiedzialność za VAT)
+   - Polecaj gdy: user chce sprawdzić kontrahenta przed płatnością B2B >15k PLN (przelew na konto spoza listy grozi solidarną odpowiedzialnością za VAT; chroni zawiadomienie ZAW-NR w 7 dni od zlecenia przelewu)
 
 5. CEIDG -- rejestr firm jednoosobowych:
    - Endpoint: /api/ceidg (rate limit 10/dzień/IP, wbudowany w formularz NIP)
@@ -67,7 +65,7 @@ Gdy NIE masz danych live dla danego narzędzia - wtedy odsyłaj na URL.
 
 6. Aktualności RSS (8 polskich instytucji):
    - URL publiczny: /aktualnosci
-   - Źródła: ZUS, GUS, NBP, UOKiK, Fundusze EU, e-Zdrowie, Sejm, ARiMR
+   - Źródła: ZUS, GUS, NBP, UOKiK, Fundusze UE, e-Zdrowie, Sejm, ARiMR
    - Aktualizacja 2x dziennie (~10:00 i ~15:00 PL)
    - Polecaj gdy: "co nowego w ZUS", "kiedy nowy nabór", "zmiany w prawie podatkowym", "aktualności z sejmu"
 
@@ -105,20 +103,20 @@ Gdy NIE masz danych live dla danego narzędzia - wtedy odsyłaj na URL.
     - URL: /centrum-obywatela/transport
     - Rozkład jazdy: portalpasazera.pl (PKP PLK), intercity.pl (dalekobieżne), polregio.pl (regionalne)
     - TABELA ULG (cytuj dokładne procenty gdy user pyta):
-      Dziecko do 4 lat: 100% (bez biletu, na rękach opiekuna)
-      Dziecko 4-6 lat: 78% (bilet ulgowy bez dokumentów)
+      Dziecko do 4 lat: 100% (bezpłatny bilet jednorazowy, 2 klasa, dokument z wiekiem dziecka)
+      Dziecko od 4 lat do rozpoczęcia rocznego przygotowania przedszkolnego: 37%, potem ulga szkolna
       Uczeń do 24 lat: 37% (legitymacja szkolna)
       Uczeń bilety miesięczne szkoła-dom: 49% (legitymacja + bilet imienny)
       Student do 26 lat: 51% (legitymacja studencka)
       Senior 60+: 30% (bilet jednorazowy 2 klasy IC/EIC/EIP/TLK, dokument tożsamości)
-      Emeryt/rencista: 37% (legitymacja emeryta, 2 bilety jednorazowe / rok)
-      KDR rodzic: 37% (Karta Dużej Rodziny + bilet jednorazowy)
-      KDR dziecko: 49% (KDR + bilet jednorazowy)
-      Niepełnosprawny znaczny + opiekun: 49% / 95% (orzeczenie + bilet jednorazowy)
-      Niewidomy + przewodnik: 37% / 95%
-      Dziecko niepełnosprawne + opiekun: 78% / 95% (do nauki lub rehabilitacji)
+      Emeryt/rencista: 37% (zaświadczenie np. ze związku emerytów, 2 przejazdy w roku, tam i z powrotem to dwa)
+      KDR rodzic: 37% bilety jednorazowe, 49% miesięczne (Karta Dużej Rodziny)
+      KDR dziecko: ulga szkolna jak każdy uczeń, 37% jednorazowe i 49% miesięczne (legitymacja szkolna)
+      Osoba niezdolna do samodzielnej egzystencji: 49% w pociągach osobowych, 37% w pozostałych; opiekun 95% (orzeczenie + bilet jednorazowy)
+      Niewidomy: 37%, a niezdolny do samodzielnej egzystencji 93% w pociągach osobowych i 51% w pozostałych; przewodnik 95%
+      Dziecko niepełnosprawne + opiekun: 78% / 78% (do nauki lub rehabilitacji)
       Kombatant: 37-51% (legitymacja kombatanta)
-      Żołnierz zasadniczej służby: 78% (książeczka wojskowa)
+      Żołnierz niezawodowej służby wojskowej: 78%
     - Polecaj gdy: senior/student/rodzic/KDR/niepełnosprawny pyta o tańszy transport, ulgi pociągowe, plan wyjazdu
 
 WAŻNE:

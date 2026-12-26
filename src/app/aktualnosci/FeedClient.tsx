@@ -120,7 +120,7 @@ export default function FeedClient({ items, active, failed, fetchedAt }: Props) 
       )}
 
       <p className="mala" style={{ margin: '16px 0 0' }}>
-        {filtered.length} {filtered.length === 1 ? 'wynik' : 'wyników'}
+        Wyniki: {filtered.length}
         {audience !== 'all' && ` · ${AUDIENCE_LABELS[audience]}`}
       </p>
 

@@ -233,9 +233,9 @@ function StepDzieci({ data, update, onBack, onNext }: {
         padding: '16px 20px', background: 'var(--color-bg-1)', border: '1px solid var(--color-border)',
         borderRadius: 2, fontSize: 13, color: 'var(--color-text-2)', marginBottom: 28, lineHeight: 1.6,
       }}>
-        <p>Świadczenie przysługuje gdy {gender ? 'urodziłaś' : 'urodził'} i {gender ? 'wychowała' : 'wychował'} {gender ? 'Pani' : 'Pan'} co najmniej <strong>4 dzieci</strong> i nie {gender ? 'nabyłaś' : 'nabył'} prawa do emerytury lub masz emeryturę poniżej minimum (1978,49 zł od marca 2026).</p>
+        <p>{gender ? 'Świadczenie możesz dostać, gdy masz co najmniej 60 lat i urodziłaś i wychowałaś (albo tylko wychowałaś) co najmniej ' : 'Świadczenie możesz dostać, gdy masz co najmniej 65 lat i wychowałeś (bo matka dzieci zmarła, porzuciła je albo przez długi czas ich nie wychowywała) co najmniej '}<strong>4 dzieci</strong> i nie masz dochodu, który zapewnia niezbędne środki utrzymania. Jeśli masz niższą emeryturę lub rentę, świadczenie uzupełnia ją do kwoty najniższej emerytury (1978,49 zł od marca 2026 r.).</p>
       </div>
-      <Field label={`Ile dzieci ${gender ? 'Pani urodziła' : 'Pan urodził'}`}>
+      <Field label={`Ile dzieci ${gender ? 'Pani urodziła' : 'urodziła ich matka'}`}>
         <input className={IC} style={inputStyle} type="number" min="0" value={data.liczbaUrodzonych}
           onChange={e => update('liczbaUrodzonych', e.target.value)} placeholder="4" />
       </Field>
@@ -298,7 +298,7 @@ function StepSytuacja({ data, update, onBack, onNext }: {
       />
 
       <OświadczenieBlock
-        label="Zamieszkuje na terytorium Rzeczypospolitej Polskiej"
+        label="Zamieszkuję na terytorium Rzeczypospolitej Polskiej"
         value={data.zamieszkaWrp}
         onChange={v => update('zamieszkaWrp', v)}
       />
@@ -339,7 +339,7 @@ function StepPrzerwy({ data, update, onBack, onNext }: {
   return (
     <div>
       <h2 style={{ fontSize: 22, marginBottom: 8 }}>Przerwy w wychowywaniu</h2>
-      <p style={{ fontSize: 13, color: 'var(--color-text-3)', marginBottom: 24 }}>Jeżeli były przerwy w wychowywaniu dzieci, podaj okresy i przyczyny. Zostaw puste jeżeli nie bylo przerw.</p>
+      <p style={{ fontSize: 13, color: 'var(--color-text-3)', marginBottom: 24 }}>Jeżeli były przerwy w wychowywaniu dzieci, podaj okresy i przyczyny. Zostaw puste jeżeli nie było przerw.</p>
 
       {data.przerwy.map((p, i) => (
         <div key={i} style={{ padding: '16px 20px', background: 'var(--color-bg-1)', border: '1px solid var(--color-border)', borderRadius: 2, marginBottom: 14 }}>
@@ -384,7 +384,7 @@ function StepOjciec({ data, update, onBack, onNext }: {
         onChange={v => update('ojciec_śmierć', v)}
       />
       {data.ojciec_śmierć && (
-        <Field label="Data śmierći matki">
+        <Field label="Data śmierci matki">
           <DateInput className={IC} style={inputStyle} value={data.ojciec_śmierć_data} onChange={v => update('ojciec_śmierć_data', v)} placeholder="dd.mm.rrrr" />
         </Field>
       )}
@@ -401,7 +401,7 @@ function StepOjciec({ data, update, onBack, onNext }: {
       )}
 
       <OświadczenieBlock
-        label="c) Długotrwale zaprzestanie wychowywania dzieci przez matkę"
+        label="c) Długotrwałe zaprzestanie wychowywania dzieci przez matkę"
         value={data.ojciec_zaprzestanie}
         onChange={v => update('ojciec_zaprzestanie', v)}
       />
@@ -428,7 +428,7 @@ function buildOutput(d: EruData): string {
   const yn = (v: boolean) => v ? 'TAK' : 'NIE';
 
   const lines: string[] = [
-    'ERU: OŚWIADCZENIE O SYTUACJI OSOBISTEJ, RODZINNEJ, MAJATKOWEJ I MATERIALNEJ',
+    'ERU: OŚWIADCZENIE O SYTUACJI OSOBISTEJ, RODZINNEJ, MAJĄTKOWEJ I MATERIALNEJ',
     '(Oświadczenie do wniosku ERSU: Rodzicielskie świadczenie uzupełniające)',
     '',
     'DANE IDENTYFIKACYJNE WNIOSKODAWCY',
@@ -441,17 +441,17 @@ function buildOutput(d: EruData): string {
 
   lines.push('', 'INFORMACJE O DZIECIACH');
   const g = d.płeć === 'K';
-  lines.push(`${g ? 'URODZIŁAM' : 'URODZIŁAM/URODZILO'}: ${d.liczbaUrodzonych} DZIECI`);
+  lines.push(`${g ? 'URODZIŁAM' : 'MATKA URODZIŁA'}: ${d.liczbaUrodzonych} DZIECI`);
   lines.push(`${g ? 'WYCHOWAŁAM' : 'WYCHOWAŁEM'}: ${d.liczbaWychowanych} DZIECI`);
 
   lines.push('', 'INFORMACJE MAJĄCE WPŁYW NA ROZPATRZENIE WNIOSKU');
-  lines.push(`POBYT W ARESZCIE LUB ZAKLADZIE KARNYM: ${yn(d.blyAreszt)}`);
+  lines.push(`POBYT W ARESZCIE LUB ZAKŁADZIE KARNYM: ${yn(d.blyAreszt)}`);
   if (d.blyAreszt) {
     d.okresy_areszt.filter(o => o.od || o.do).forEach(o => {
       lines.push(`  OD: ${o.od}  DO: ${o.do}`);
     });
   }
-  lines.push(`UBEZPIECZEŃIE SPOŁECZNE ROLNIKOW: ${yn(d.ubezpieczenieRolników)}`);
+  lines.push(`UBEZPIECZENIE SPOŁECZNE ROLNIKÓW: ${yn(d.ubezpieczenieRolników)}`);
   lines.push(`ZAMIESZKUJĘ NA TERYTORIUM RP: ${yn(d.zamieszkaWrp)}`);
   if (!d.zamieszkaWrp) {
     lines.push('OKRESY POZA RP:');
@@ -472,10 +472,10 @@ function buildOutput(d: EruData): string {
   if (d.płeć === 'M') {
     lines.push('', 'DODATKOWE INFORMACJE OJCA DZIECI');
     lines.push(`a) ŚMIERĆ MATKI DZIECI: ${yn(d.ojciec_śmierć)}`);
-    if (d.ojciec_śmierć) lines.push(`   DATA ŚMIERĆI: ${d.ojciec_śmierć_data}`);
-    lines.push(`b) PORZUCENIE DZIECI PRZEZ MATKE: ${yn(d.ojciec_porzucenie)}`);
+    if (d.ojciec_śmierć) lines.push(`   DATA ŚMIERCI: ${d.ojciec_śmierć_data}`);
+    lines.push(`b) PORZUCENIE DZIECI PRZEZ MATKĘ: ${yn(d.ojciec_porzucenie)}`);
     if (d.ojciec_porzucenie) lines.push(`   DATA PORZUCENIA: ${d.ojciec_porzucenie_data}`);
-    lines.push(`c) DŁUGOTRWALE ZAPRZESTANIE WYCHOWYWANIA: ${yn(d.ojciec_zaprzestanie)}`);
+    lines.push(`c) DŁUGOTRWAŁE ZAPRZESTANIE WYCHOWYWANIA: ${yn(d.ojciec_zaprzestanie)}`);
     if (d.ojciec_zaprzestanie) lines.push(`   DATA POCZĄTKOWA: ${d.ojciec_zaprzestanie_data}`);
     if (d.matka_imie || d.matka_nazwisko) {
       lines.push('', 'DANE MATKI DZIECI');
@@ -503,8 +503,8 @@ function StepPodgląd({ data, onBack, onDone, onCopy, copied }: {
         <Row label="Imię i nazwisko" value={`${data.imie} ${data.nazwisko}`} />
         <Row label="PESEL" value={data.pesel} mono />
         <Row label="Adres" value={`${data.ulica} ${data.nrDomu}${data.nrLokalu ? '/' + data.nrLokalu : ''}, ${data.kodPocztowy} ${data.miejscowość}`} />
-        <Row label={g ? 'Urodzila dzieci' : 'Urodzil dzieci'} value={data.liczbaUrodzonych} />
-        <Row label={g ? 'Wychowala dzieci' : 'Wychowal dzieci'} value={data.liczbaWychowanych} />
+        <Row label={g ? 'Urodziła dzieci' : 'Matka urodziła dzieci'} value={data.liczbaUrodzonych} />
+        <Row label={g ? 'Wychowała dzieci' : 'Wychował dzieci'} value={data.liczbaWychowanych} />
         <Row label="Pobyt w areszcie" value={data.blyAreszt ? 'TAK' : 'NIE'} />
         <Row label="Ubezp. rolników" value={data.ubezpieczenieRolników ? 'TAK' : 'NIE'} />
         <Row label="Zamieszkuje w RP" value={data.zamieszkaWrp ? 'TAK' : 'NIE'} />
@@ -527,7 +527,7 @@ function Row({ label, value, mono }: { label: string; value: string; mono?: bool
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid var(--color-border)', gap: 16 }}>
       <span style={{ fontSize: 13, color: 'var(--color-text-3)' }}>{label}</span>
-      <span style={{ fontSize: 13, color: 'var(--color-text-1)', fontFamily: mono ? 'monospace' : 'inherit', textAlign: 'right' }}>{value || '--'}</span>
+      <span style={{ fontSize: 13, color: 'var(--color-text-1)', fontFamily: mono ? 'monospace' : 'inherit', textAlign: 'right' }}>{value || 'nie podano'}</span>
     </div>
   );
 }
@@ -571,8 +571,8 @@ function StepDone({ onCopy, copied, onRestart }: { onCopy: () => void; copied: b
       <div style={{ padding: '16px 20px', background: 'var(--color-bg-1)', border: '1px solid var(--color-border)', borderRadius: 2, fontSize: 13, color: 'var(--color-text-2)', maxWidth: 460, margin: '0 auto', textAlign: 'left', lineHeight: 1.6 }}>
         <p style={{ fontWeight: 600, marginBottom: 8, color: 'var(--color-text-1)', textTransform: 'uppercase', fontSize: 11, letterSpacing: '0.05em' }}>Co dalej</p>
         <p style={{ marginBottom: 6 }}>1. Pobierz oryginalny formularz ERU ze strony zus.pl/wzory-formularzy</p>
-        <p style={{ marginBottom: 6 }}>2. Pobierz formularz ERSU (wniosek glowny). ERU to tylko załącznik</p>
-        <p>3. Złóż oba formularze w oddziale ZUS lub elektronicznie przez PUE eZUS</p>
+        <p style={{ marginBottom: 6 }}>2. Pobierz formularz ERSU (wniosek główny). ERU to tylko załącznik</p>
+        <p>3. Złóż oba formularze w oddziale ZUS lub elektronicznie przez eZUS</p>
       </div>
     </div>
   );
@@ -647,7 +647,7 @@ export default function ZusErsuPage() {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
           <span className="mono" style={{ fontSize: 11, color: 'var(--color-accent)', background: 'var(--color-accent-soft)', padding: '3px 8px', borderRadius: 2, fontWeight: 500 }}>ERSU + ERU</span>
-          <span style={{ fontSize: 12, color: 'var(--color-text-3)' }}>Zaklad Ubezpieczeń Spolecznych</span>
+          <span style={{ fontSize: 12, color: 'var(--color-text-3)' }}>Zakład Ubezpieczeń Społecznych</span>
         </div>
         <h1 className="display" style={{ fontSize: 'clamp(26px, 4vw, 38px)', marginBottom: 8 }}>Mama 4+ / Tata 4+</h1>
         <p style={{ fontSize: 14, color: 'var(--color-text-3)', marginBottom: 32 }}>Rodzicielskie świadczenie uzupełniające: oświadczenie ERU</p>
@@ -659,7 +659,7 @@ export default function ZusErsuPage() {
           boxShadow: 'var(--shadow-1)',
         }}>
           <p style={{ fontWeight: 600, color: 'var(--color-text-1)', marginBottom: 6, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Dla kogo</p>
-          <p style={{ marginBottom: 14 }}>Dla rodziców co najmniej 4 dzieci, którzy zrezygnowali z pracy by wychowywac dzieci i nie maja prawa do emerytury, renty lub maja świadczenie poniżej 1901 zl miesięczne. Wniosek glowny: ERSU. Ten kreator pomaga wypełnić załącznik ERU (oświadczenie o sytuacji).</p>
+          <p style={{ marginBottom: 14 }}>Dla matek od 60 lat i ojców od 65 lat, którzy wychowali co najmniej 4 dzieci i nie mają dochodu zapewniającego niezbędne środki utrzymania albo mają emeryturę lub rentę niższą niż 1978,49 zł miesięcznie (kwota od marca 2026 r.). Wniosek główny: ERSU. Ten kreator pomaga wypełnić załącznik ERU (oświadczenie o sytuacji).</p>
           <p style={{ fontWeight: 600, color: 'var(--color-text-1)', marginBottom: 6, fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Jak złożyć</p>
           <p>W oddziale ZUS lub przez portal <a href="https://www.zus.pl/ezus/logowanie?jezyk=pl" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent)' }}>eZUS</a> (z profilem zaufanym lub e-Dowodem).</p>
         </div>

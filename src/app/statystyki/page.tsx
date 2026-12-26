@@ -7,7 +7,7 @@ import { LineChart } from './LineChart';
 export const metadata: Metadata = metadaneStrony('/statystyki');
 
 const CENA_M2: Array<{ rok: number; q1: number | null; q2: number | null; q3: number | null; q4: number | null }> = [
-  { rok: 2026, q1: 8155, q2: null, q3: null, q4: null },
+  { rok: 2026, q1: 8155, q2: 7950, q3: 8356, q4: null },
   { rok: 2025, q1: 7251, q2: 6973, q3: 7720, q4: 7933 },
   { rok: 2024, q1: 6722, q2: 6737, q3: 7362, q4: 7162 },
   { rok: 2023, q1: 5668, q2: 6134, q3: 6335, q4: 6386 },
@@ -26,17 +26,17 @@ const CENA_M2: Array<{ rok: number; q1: number | null; q2: number | null; q3: nu
 
 const STATUS_API: Array<{ name: string; url: string; status: 'live' | 'pending' | 'planowane'; opis: string }> = [
   { name: 'GUS SDG (Cele Zrównoważonego Rozwoju)', url: 'https://sdg.gov.pl/api/', status: 'live', opis: '200+ wskaźników publicznych, bez rejestracji' },
-  { name: 'NBP (Narodowy Bank Polski)', url: 'https://api.nbp.pl/', status: 'live', opis: 'Kursy walut, stopy procentowe, bez rejestracji' },
-  { name: 'NFZ (Narodowy Fundusz Zdrowia)', url: 'https://api.nfz.gov.pl/', status: 'live', opis: 'Świadczeniodawcy, kolejki, recepty, bez rejestracji' },
-  { name: 'GUS BDL (Bank Danych Lokalnych)', url: 'https://bdl.stat.gov.pl/api/v1/', status: 'pending', opis: 'WYMAGANE: rejestracja klucza API' },
+  { name: 'NBP (Narodowy Bank Polski)', url: 'https://api.nbp.pl/', status: 'live', opis: 'Kursy walut i ceny złota, bez rejestracji' },
+  { name: 'NFZ (Narodowy Fundusz Zdrowia)', url: 'https://api.nfz.gov.pl/', status: 'live', opis: 'Umowy z placówkami, statystyki świadczeń, refundacja apteczna, bez rejestracji' },
+  { name: 'GUS BDL (Bank Danych Lokalnych)', url: 'https://bdl.stat.gov.pl/api/v1/', status: 'live', opis: 'Dane o gminach i powiatach: ludność, bezrobocie, płace; bez klucza z niższym limitem zapytań' },
   { name: 'REGON', url: 'https://api.stat.gov.pl/Home/RegonApi', status: 'pending', opis: 'WYMAGANE: rejestracja klucza API + umowa' },
-  { name: 'CEIDG', url: 'https://datastore.ceidg.gov.pl/', status: 'live', opis: 'JDG, wyszukiwanie po NIP' },
+  { name: 'CEIDG', url: 'https://dane.biznes.gov.pl/', status: 'live', opis: 'JDG, wyszukiwanie po NIP' },
   { name: 'TERYT', url: 'https://api.stat.gov.pl/Home/TerytApi', status: 'pending', opis: 'WYMAGANE: rejestracja klucza API' },
   { name: 'STRATEG', url: 'https://strateg.stat.gov.pl/api', status: 'pending', opis: 'Wskaźniki strategii rozwoju Polski (planowana integracja)' },
   { name: 'dane.gov.pl', url: 'https://api.dane.gov.pl/doc', status: 'live', opis: 'Centralny katalog otwartych danych - tysiące zbiorów, bez rejestracji' },
   { name: 'KRS Open API', url: 'https://prs.ms.gov.pl/krs/openApi', status: 'live', opis: 'Krajowy Rejestr Sądowy - spółki, fundacje (JSON), bez klucza' },
-  { name: 'NFZ - Terminy leczenia', url: 'https://api.nfz.gov.pl/app-itl-api/', status: 'live', opis: 'Pierwszy wolny termin wizyty i kolejki, bez rejestracji' },
-  { name: 'GUGiK ULDK', url: 'https://www.geoportal.gov.pl/', status: 'live', opis: 'Lokalizacja działek ewidencyjnych po ID/adresie, bez klucza' },
+  { name: 'NFZ - Terminy leczenia', url: 'https://apinfz.nfz.gov.pl/app-itl-api-pcus/', status: 'live', opis: 'Pierwszy wolny termin wizyty i kolejki, bez rejestracji' },
+  { name: 'GUGiK ULDK', url: 'https://www.geoportal.gov.pl/', status: 'live', opis: 'Lokalizacja działek ewidencyjnych po identyfikatorze, obrębie i numerze albo współrzędnych, bez klucza' },
   { name: 'Sejm API (głosowania)', url: 'https://api.sejm.gov.pl/sejm.html', status: 'live', opis: 'Posłowie, głosowania, interpelacje, bez rejestracji' },
   { name: 'Eurostat', url: 'https://ec.europa.eu/eurostat/web/main/data/web-services', status: 'live', opis: 'Statystyki UE - porównanie Polski z innymi krajami, bez klucza' },
   { name: 'GDOŚ Geoserwis', url: 'https://geoserwis.gdos.gov.pl/mapy/', status: 'live', opis: 'Obszary chronione Natura 2000, parki, rezerwaty (WMS/WFS)' },
@@ -59,12 +59,12 @@ export default async function StatystykiPage() {
       <section className="prosta-blok">
         <p className="etykieta">Polska w liczbach</p>
         <h1>Dane publiczne w jednym miejscu</h1>
-        <p className="pod">Liczby z GUS, NBP i NFZ. Część pobiera się na żywo z oficjalnych API, przy każdej jest źródło.</p>
+        <p className="pod">Liczby z GUS: koszt budowy mieszkania i wskaźniki rozwoju. Wskaźniki pobierają się na żywo z API, przy każdej liczbie jest źródło.</p>
       </section>
 
       <section className="prosta-blok">
-        <h2>Cena 1 m² nowego mieszkania</h2>
-        <p><b style={{ fontFamily: 'var(--f-mono)', fontSize: 28 }}>{lastM2.toLocaleString('pl')} zł/m²</b> w 1. kwartale 2026, o {zmianaPct}% więcej niż w 1. kwartale 2020.</p>
+        <h2>Koszt budowy 1 m² mieszkania według GUS</h2>
+        <p><b style={{ fontFamily: 'var(--f-mono)', fontSize: 28 }}>{lastM2.toLocaleString('pl')} zł/m²</b> w 1. kwartale 2026, o {zmianaPct}% więcej niż w 1. kwartale 2020. Najnowsza wartość: 8356 zł/m² w 3. kwartale 2026.</p>
         <div className="pc-wykres">
           <LineChart
             data={CENA_M2.slice().reverse().map(r => ({ x: r.rok, y: r.q1 ?? 0 }))}
@@ -73,7 +73,7 @@ export default async function StatystykiPage() {
             color="var(--zielen)"
           />
         </div>
-        <p className="mala" style={{ marginTop: 8 }}>Źródło: stat.gov.pl, budownictwo, dane za 1. kwartał każdego roku.</p>
+        <p className="mala" style={{ marginTop: 8 }}>Źródło: stat.gov.pl, budownictwo. Dane za 1. kwartał: 2000, 2005, 2010 i każdy rok od 2015. To średnie nakłady inwestorów na budowę bloków, nie ceny ofertowe mieszkań.</p>
       </section>
 
       <section className="prosta-blok">
@@ -95,8 +95,8 @@ export default async function StatystykiPage() {
       </section>
 
       <section className="prosta-blok">
-        <h2>Z jakich API korzystamy</h2>
-        <p className="pod">{liveCount} z {STATUS_API.length} działa bez klucza, reszta czeka na rejestrację.</p>
+        <h2>Publiczne API instytucji</h2>
+        <p className="pod">{liveCount} z {STATUS_API.length} jest gotowych do użycia, reszta wymaga rejestracji albo integracji.</p>
         <ul className="lista">
           {STATUS_API.map(api => (
             <li key={api.name}>

@@ -90,7 +90,7 @@ export function FormularzDostepu({ next = '/dla-firm/narzedzia/dofinansowania', 
       <ZgodyKontaktu telefon wartosci={zgody} onChange={setZgody} prefiks="n" />
       {blad && <p role="alert" style={{ margin: 0, color: 'var(--rdza)', fontWeight: 600 }}>{blad}</p>}
       <button type="submit" className="btn btn-rdza btn-lg" disabled={stan === 'wysylam'}>
-        {stan === 'wysylam' ? 'Otwieram...' : przycisk}
+        {stan === 'wysylam' ? 'Wysyłam...' : przycisk}
       </button>
     </form>
   );

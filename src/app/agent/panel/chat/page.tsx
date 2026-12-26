@@ -39,7 +39,7 @@ const MODE_HINTS: Partial<Record<AgentId, string[]>> = {
     'Czy kwalifikuję się do Dobry Start?',
   ],
   wnioski: [
-    'Pomóż mi wypełnić Z-15a',
+    'Pomóż mi wypełnić Z-15',
     'Jakie dokumenty potrzebuję do ZAS-53?',
     'Gdzie złożyć wniosek o emeryturę?',
   ],

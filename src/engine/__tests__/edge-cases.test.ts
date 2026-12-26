@@ -91,4 +91,32 @@ describe('edge cases from spec', () => {
     const sw = results.find(r => r.benefit.id === 'swiadczenie-wspierajace');
     expect(sw).toBeDefined();
   });
+
+  it('wiek ALBO orzeczenie: opieka w miejscu zamieszkania od 75 lat albo ze stopniem umiarkowanym lub znacznym', () => {
+    const wymagane = matchBenefits({ ...base, wiek: 75 }).filter(r => r.benefit.wymagania.wiekLubOrzeczenie).map(r => r.benefit.id);
+    expect(wymagane.length).toBeGreaterThan(0);
+    for (const id of wymagane) {
+      const jest = (profil: Partial<UserProfile>) => matchBenefits({ ...base, ...profil }).some(r => r.benefit.id === id);
+      expect(jest({ wiek: 40 }), id).toBe(false);
+      expect(jest({ wiek: 40, niepelnosprawnosc: 'lekki' }), id).toBe(false);
+      expect(jest({ wiek: 40, niepelnosprawnosc: 'umiarkowany' }), id).toBe(true);
+      expect(jest({ wiek: 40, niepelnosprawnosc: 'znaczny' }), id).toBe(true);
+    }
+  });
+
+  it('renta wdowia tylko dla wdowca albo wdowy, kredyt studencki tylko do progu dochodu', () => {
+    const jest = (id: string, profil: Partial<UserProfile>) => matchBenefits({ ...base, ...profil }).some(r => r.benefit.id === id);
+    const senior: Partial<UserProfile> = { wiek: 68, emeryt: true };
+    expect(jest('renta-wdowia', { ...senior, stanCywilny: 'wolny' })).toBe(false);
+    expect(jest('renta-wdowia', { ...senior, stanCywilny: 'wdowiec' })).toBe(true);
+    const student: Partial<UserProfile> = { wiek: 20, student: true };
+    expect(jest('kredyt-studencki', { ...student, dochodNaOsobe: 9000 })).toBe(false);
+    expect(jest('kredyt-studencki', { ...student, dochodNaOsobe: 2000 })).toBe(true);
+  });
+
+  it('dodatek pielęgnacyjny liczy się do sumy raz, także u emeryta z KRUS', () => {
+    const wynik = matchBenefits({ ...base, wiek: 78, emeryt: true, rolnik: true });
+    expect(wynik.find(r => r.benefit.id === 'dodatek-pielegnacyjny')?.status).toBe('PRZYSLUGUJE');
+    expect(wynik.find(r => r.benefit.id === 'dodatek-pielegnacyjny-krus')?.status).toBe('MOZLIWE');
+  });
 });
