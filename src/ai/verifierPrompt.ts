@@ -40,14 +40,14 @@ FORMAT ODPOWIEDZI (JSON array):
 - Wiek: ${profile.wiek} lat
 - Płeć: ${profile.plec === 'K' ? 'kobieta' : 'mężczyzna'}
 - Stan cywilny: ${profile.stanCywilny}
-- Dzieci: ${profile.liczbaDzieci} (wiek: ${profile.wiekDzieci.join(', ') || 'brak'})
+- Dzieci poniżej 18 lat: ${profile.liczbaDzieci} (wiek w przybliżeniu: ${profile.wiekDzieci.join(', ') || 'brak'}; pytamy o przedziały: 1 to rok lub 2 lata, 5 to 4-5 lat, 17 to 7-17 lat)
 - Dochód miesięcznie: ${profile.dochodMiesiecznie} PLN
 - Dochód na osobę: ${profile.dochodNaOsobe} PLN
 - Zatrudnienie: ${profile.zatrudnienie}
 - Własność: ${profile.wlasnosc}
 - Województwo: ${profile.wojewodztwo}
 - Działalność: ${profile.prowadzDzialalnosc ? 'tak' : 'nie'}
-- Pierwsza działalność: ${profile.pierwszaDzialalnosc ? 'tak' : 'nie'}
+- Pierwsza działalność: ${profile.pierwszaDzialalnosc ? 'tak' : 'nie wiemy (kalkulator o to nie pyta)'}
 ${profile.dataDzialalnosci ? `- Data rejestracji firmy: ${profile.dataDzialalnosci}` : ''}
 
 DOPASOWANE ŚWIADCZENIA:

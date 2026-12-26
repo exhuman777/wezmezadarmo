@@ -7,6 +7,7 @@ import { ChatWindow, ChatMessage } from '@/components/ChatWindow';
 import { MatchResult, UserProfile } from '@/engine/types';
 import { getAllBenefits } from '@/engine/benefits';
 import { matchBenefits } from '@/engine/matcher';
+import { pelnyProfil, pytaniaDla, zapiszOdpowiedz } from '@/lib/kalkulator';
 import { profilDlaAi, swiadczenieZdrowotne, wynikiDlaAi } from '@/ai/daneZdrowia';
 import { Licznik, Rotator } from '@/components/Ruch';
 import { ScenaPikselowa } from '@/components/ScenaPikselowa';
@@ -45,146 +46,6 @@ const CATEGORIES = (() => {
     .sort((a, b) => b.count - a.count);
 })();
 
-interface QualifyingQuestion {
-  id: string;
-  question: string;
-  /** Krótka informacja pod pytaniem, np. przy danych o zdrowiu (opis: /polityka-prywatnosci#ai-na-stronie). */
-  uwaga?: string;
-  options: { label: string; value: string }[];
-  profileKey: keyof UserProfile;
-}
-
-const QUESTIONS: QualifyingQuestion[] = [
-  {
-    id: 'stanCywilny',
-    question: 'Jaki jest Twój stan cywilny?',
-    options: [
-      { label: 'Wolny/wolna', value: 'wolny' },
-      { label: 'W związku małżeńskim', value: 'malzenstwo' },
-      { label: 'Rozwiedziony/a', value: 'rozwiedziony' },
-      { label: 'Wdowiec/wdowa', value: 'wdowiec' },
-    ],
-    profileKey: 'stanCywilny',
-  },
-  {
-    id: 'liczbaDzieci',
-    question: 'Ile masz dzieci poniżej 18 roku życia?',
-    options: [
-      { label: 'Brak', value: '0' },
-      { label: '1', value: '1' },
-      { label: '2', value: '2' },
-      { label: '3 lub więcej', value: '3' },
-    ],
-    profileKey: 'liczbaDzieci',
-  },
-  {
-    id: 'dochodMiesiecznie',
-    question: 'Jaki jest miesięczny dochód netto Twojego gospodarstwa domowego?',
-    options: [
-      { label: 'Poniżej 2000 PLN', value: '1500' },
-      { label: '2000-4000 PLN', value: '3000' },
-      { label: '4000-7000 PLN', value: '5500' },
-      { label: 'Powyżej 7000 PLN', value: '9000' },
-    ],
-    profileKey: 'dochodMiesiecznie',
-  },
-  {
-    id: 'zatrudnienie',
-    question: 'Jaki jest Twój status zatrudnienia?',
-    options: [
-      { label: 'Umowa o pracę', value: 'umowa_o_prace' },
-      { label: 'Działalność gospodarcza', value: 'dzialalnosc' },
-      { label: 'Umowa zlecenie/dzieło', value: 'umowa_zlecenie' },
-      { label: 'Bezrobotny/a', value: 'bezrobotny' },
-      { label: 'Emeryt/rencista', value: 'emeryt' },
-    ],
-    profileKey: 'zatrudnienie',
-  },
-  {
-    id: 'niepelnosprawnosc',
-    question: 'Czy posiadasz orzeczenie o niepełnosprawności?',
-    uwaga: 'To dane o zdrowiu. Posłużą tylko do dopasowania świadczeń na naszym serwerze: nie wysyłamy ich do AI i nie zapisujemy. Podając stopień, zgadzasz się na to. Nie chcesz? Wybierz „Nie”.',
-    options: [
-      { label: 'Nie', value: 'brak' },
-      { label: 'Lekki stopień', value: 'lekki' },
-      { label: 'Umiarkowany stopień', value: 'umiarkowany' },
-      { label: 'Znaczny stopień', value: 'znaczny' },
-    ],
-    profileKey: 'niepelnosprawnosc',
-  },
-  {
-    id: 'wlasnosc',
-    question: 'Jaka jest Twoja sytuacja mieszkaniowa?',
-    options: [
-      { label: 'Własne mieszkanie', value: 'mieszkanie' },
-      { label: 'Własny dom', value: 'dom' },
-      { label: 'Wynajem', value: 'wynajem' },
-      { label: 'Zamieszkanie z rodziną', value: 'rodzina' },
-    ],
-    profileKey: 'wlasnosc',
-  },
-  {
-    id: 'wojewodztwo',
-    question: 'W jakim województwie mieszkasz?',
-    options: [
-      { label: 'Dolnośląskie', value: 'dolnoslaskie' },
-      { label: 'Kujawsko-pomorskie', value: 'kujawsko-pomorskie' },
-      { label: 'Lubelskie', value: 'lubelskie' },
-      { label: 'Lubuskie', value: 'lubuskie' },
-      { label: 'Łódzkie', value: 'lodzkie' },
-      { label: 'Małopolskie', value: 'malopolskie' },
-      { label: 'Mazowieckie', value: 'mazowieckie' },
-      { label: 'Opolskie', value: 'opolskie' },
-      { label: 'Podkarpackie', value: 'podkarpackie' },
-      { label: 'Podlaskie', value: 'podlaskie' },
-      { label: 'Pomorskie', value: 'pomorskie' },
-      { label: 'Śląskie', value: 'slaskie' },
-      { label: 'Świętokrzyskie', value: 'swietokrzyskie' },
-      { label: 'Warmińsko-mazurskie', value: 'warminsko-mazurskie' },
-      { label: 'Wielkopolskie', value: 'wielkopolskie' },
-      { label: 'Zachodniopomorskie', value: 'zachodniopomorskie' },
-    ],
-    profileKey: 'wojewodztwo',
-  },
-  {
-    id: 'ciaza',
-    question: 'Czy ktoś w Twoim gospodarstwie domowym jest w ciąży?',
-    uwaga: 'To dane o zdrowiu. Posłużą tylko do dopasowania świadczeń na naszym serwerze: nie wysyłamy ich do AI i nie zapisujemy. Wybierając „Tak”, zgadzasz się na to. Nie chcesz? Wybierz „Nie”.',
-    options: [
-      { label: 'Nie', value: 'false' },
-      { label: 'Tak', value: 'true' },
-    ],
-    profileKey: 'ciaza',
-  },
-  {
-    id: 'student',
-    question: 'Czy jesteś studentem/studentką?',
-    options: [
-      { label: 'Nie', value: 'false' },
-      { label: 'Tak', value: 'true' },
-    ],
-    profileKey: 'student',
-  },
-  {
-    id: 'rolnik',
-    question: 'Czy jesteś ubezpieczony/a w KRUS (rolnik)?',
-    options: [
-      { label: 'Nie', value: 'false' },
-      { label: 'Tak', value: 'true' },
-    ],
-    profileKey: 'rolnik',
-  },
-  {
-    id: 'bezrobotnyZarejestrowany',
-    question: 'Czy jesteś zarejestrowany/a jako bezrobotny/a w urzędzie pracy (PUP)?',
-    options: [
-      { label: 'Nie', value: 'false' },
-      { label: 'Tak', value: 'true' },
-    ],
-    profileKey: 'bezrobotnyZarejestrowany',
-  },
-];
-
 /* ---- TopBar removed: SiteNav is in root layout ---- */
 
 /* ---- Icons ---- */
@@ -195,33 +56,6 @@ const IconArrowLeft = () => (
 );
 const SESSION_KEY = 'wzd_session_v1';
 const SESSION_TTL = 7 * 24 * 60 * 60 * 1000;
-
-/** Profil z odpowiedzi do tej pory; brakujące pola dostają te same wartości domyślne co w pełnym sprawdzeniu. */
-function pelnyProfil(p: Partial<UserProfile>): UserProfile {
-  return {
-    wiek: p.wiek ?? 30,
-    plec: p.plec ?? 'K',
-    stanCywilny: p.stanCywilny ?? 'wolny',
-    liczbaDzieci: p.liczbaDzieci ?? 0,
-    // pytanie dotyczy dzieci poniżej 18 lat, wieku nie znamy: 17 lat liczy je tylko do świadczeń „do 18 lat” (np. 800+), bez zawyżania
-    wiekDzieci: Array.from({ length: p.liczbaDzieci ?? 0 }, () => 17),
-    dochodMiesiecznie: p.dochodMiesiecznie ?? 5000,
-    dochodNaOsobe: p.dochodNaOsobe ?? 5000,
-    zatrudnienie: p.zatrudnienie ?? 'umowa_o_prace',
-    niepelnosprawnosc: p.niepelnosprawnosc ?? 'brak',
-    wlasnosc: p.wlasnosc ?? 'mieszkanie',
-    wojewodztwo: p.wojewodztwo ?? 'inne',
-    prowadzDzialalnosc: p.prowadzDzialalnosc ?? false,
-    pierwszaDzialalnosc: p.pierwszaDzialalnosc ?? false,
-    dataDzialalnosci: p.dataDzialalnosci,
-    pkd: p.pkd,
-    ciaza: p.ciaza ?? false,
-    student: p.student ?? false,
-    emeryt: p.zatrudnienie === 'emeryt',
-    rolnik: p.rolnik ?? false,
-    bezrobotnyZarejestrowany: p.bezrobotnyZarejestrowany ?? false,
-  };
-}
 
 /** „Pasuje już 1 świadczenie”, „Pasują już 3 świadczenia”, „Pasuje już 12 świadczeń”. */
 function odmiana(n: number): { czasownik: string; rzeczownik: string } {
@@ -248,6 +82,8 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
   const [isLoading, setIsLoading] = useState(false);
   const [profile, setProfile] = useState<Partial<UserProfile>>({});
   const [questionIndex, setQuestionIndex] = useState(0);
+  // pytanie z kilkoma odpowiedziami (wiek dzieci): co jest zaznaczone przed „Dalej”
+  const [zaznaczone, setZaznaczone] = useState<string[]>([]);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [results, setResults] = useState<MatchResult[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -276,6 +112,8 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
     setMessages([]);
     setResults([]);
     setProfile({});
+    setQuestionIndex(0);
+    setZaznaczone([]);
     setPhase('landing');
   }
 
@@ -348,27 +186,11 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
   }
 
   function handleQuestionAnswer(value: string) {
-    const q = QUESTIONS[questionIndex];
-    const key = q.profileKey;
-
-    const updated = { ...profile };
-    if (key === 'liczbaDzieci' || key === 'dochodMiesiecznie') {
-      (updated as Record<string, unknown>)[key] = parseInt(value, 10);
-    } else if (key === 'ciaza' || key === 'student' || key === 'rolnik' || key === 'bezrobotnyZarejestrowany') {
-      (updated as Record<string, unknown>)[key] = value === 'true';
-    } else {
-      (updated as Record<string, unknown>)[key] = value;
-    }
-
-    if (updated.dochodMiesiecznie != null) {
-      const familySize = 1 + (typeof updated.liczbaDzieci === 'number' ? updated.liczbaDzieci : 0) +
-        (updated.stanCywilny === 'malzenstwo' ? 1 : 0);
-      updated.dochodNaOsobe = Math.round((updated.dochodMiesiecznie as number) / familySize);
-    }
-
+    const updated = zapiszOdpowiedz(profile, pytaniaDla(profile)[questionIndex].profileKey, value);
     setProfile(updated);
+    setZaznaczone([]);
 
-    if (questionIndex < QUESTIONS.length - 1) {
+    if (questionIndex < pytaniaDla(updated).length - 1) {
       setQuestionIndex(questionIndex + 1);
       window.scrollTo(0, 0);
     } else {
@@ -377,6 +199,7 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
   }
 
   function handleQuestionBack() {
+    setZaznaczone([]);
     if (questionIndex > 0) {
       setQuestionIndex(questionIndex - 1);
     } else {
@@ -710,8 +533,10 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
 
   // ===================== QUESTIONS =====================
   if (phase === 'questions') {
-    const q = QUESTIONS[questionIndex];
-    const progress = (questionIndex + 1) / QUESTIONS.length;
+    const pytania = pytaniaDla(profile);
+    const q = pytania[questionIndex];
+    const progress = (questionIndex + 1) / pytania.length;
+    const ileNajwyzej = q.ileNajwyzej?.(profile);
     return (
       <main className="tkp wzd-pytania">
         <section className="tkp-sekcja tkp-bez-numeru">
@@ -719,7 +544,7 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
             {/* postęp pytań: pasek skalowany (transform), bez przesunięcia układu */}
             <div className="wzd-postep" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>
 
-            <p className="tkp-tablica"><span className="tkp-kropka" />Pytanie {questionIndex + 1} z {QUESTIONS.length}</p>
+            <p className="tkp-tablica"><span className="tkp-kropka" />Pytanie {questionIndex + 1} z {pytania.length}</p>
             {pasujeTeraz !== null && (
               <p className="pasuje-teraz" data-testid="pasuje-teraz" aria-live="polite">
                 {odmiana(pasujeTeraz).czasownik} już <strong className="licznik-liczba">{pasujeTeraz}</strong> {odmiana(pasujeTeraz).rzeczownik}
@@ -736,17 +561,34 @@ export default function Home({ liczbaSwiadczen, liczbaProgramow, rotator }: Home
 
             <h2 className="wzd-pytanie">{q.question}</h2>
             {q.uwaga && <p className="tkp-wlead" data-testid="uwaga-pytania">{q.uwaga}</p>}
+            {ileNajwyzej && <p className="tkp-wlead">Zaznacz wszystko, co pasuje, i wybierz „Dalej”.</p>}
 
             <ul className="wzd-odpowiedzi">
-              {q.options.map((opt, i) => (
-                <li key={opt.value}>
-                  <button type="button" onClick={() => handleQuestionAnswer(opt.value)} disabled={isLoading}>
-                    <span className="tkp-mono">{String.fromCharCode(65 + i)}</span>
-                    {opt.label}
-                  </button>
-                </li>
-              ))}
+              {q.options.map((opt, i) => {
+                const wybrane = zaznaczone.includes(opt.value);
+                return (
+                  <li key={opt.value}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!ileNajwyzej) handleQuestionAnswer(opt.value);
+                        else setZaznaczone(wybrane ? zaznaczone.filter((w) => w !== opt.value) : [...zaznaczone, opt.value]);
+                      }}
+                      aria-pressed={ileNajwyzej ? wybrane : undefined}
+                      disabled={isLoading || Boolean(ileNajwyzej && !wybrane && zaznaczone.length >= ileNajwyzej)}
+                    >
+                      <span className="tkp-mono">{String.fromCharCode(65 + i)}</span>
+                      {opt.label}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
+            {ileNajwyzej && (
+              <button type="button" className="tkp-przycisk wzd-dalej" onClick={() => handleQuestionAnswer(zaznaczone.join(','))} disabled={zaznaczone.length === 0}>
+                Dalej
+              </button>
+            )}
 
             <button type="button" onClick={handleQuestionBack} className="tkp-link wzd-link-przycisk wzd-wstecz">
               <IconArrowLeft />

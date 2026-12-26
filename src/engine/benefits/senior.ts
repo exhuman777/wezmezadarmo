@@ -153,6 +153,7 @@ export const SENIOR: Benefit[] = [
     kwota: '3386 PLN miesięcznie (2026)', kwotaMin: 3386, kwotaMax: 6772,
     czestotliwosc: 'miesięcznie',
     wymagania: { dzieci: { min: 1 } },
+    warunekDodatkowy: 'Dziecko ma orzeczenie o niepełnosprawności ze wskazaniem stałej opieki albo o znacznym stopniu',
     wykluczenia: [
       { opis: 'Na nowych zasadach: tylko na dziecko do 18 roku życia z niepełnosprawnością', sprawdz: 'wiek_dziecka_niepelnosprawnego' },
     ],

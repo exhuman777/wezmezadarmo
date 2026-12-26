@@ -126,11 +126,12 @@ export const ZDROWIE: Benefit[] = [
   },
   {
     id: 'szczepienia-hpv', nazwa: 'Szczepienia przeciwko HPV',
-    opis: 'Bezpłatne szczepienie przeciwko wirusowi brodawczaka ludzkiego (HPV) finansowane przez NFZ w ramach Programu Szczepień Ochronnych. HPV jest główną przyczyną raka szyjki macicy, ale wywołuje też raka gardła, odbytu i prącia. Od 1 września 2024 program obejmuje DZIEWCZĘTA I CHŁOPCÓW w wieku 9-14 lat (rozszerzony zakres - wcześniej tylko 12-13 lat dziewcząt). Szczepienie składa się z 2 dawek podawanych w odstępie 6 miesięcy. Stosowana jest szczepionka 9-walentna (Gardasil 9), chroniąca przed 9 typami HPV, w tym typami 16 i 18 odpowiedzialnymi za ok. 70% przypadków raka szyjki macicy. Wartość rynkowa szczepienia to ok. 1500 PLN. Szczepienie wykonuje lekarz POZ, potrzebna jest zgoda rodzica lub opiekuna prawnego oraz książeczka zdrowia dziecka. Kwalifikacja odbywa się przez lekarza (badanie, wywiad). Najlepiej zaszczepić dziecko przed rozpoczęciem aktywności seksualnej. Szczepienie nie zwalnia z regularnej cytologii w przyszłości, bo nie chroni przed wszystkimi typami HPV onkogennymi.',
+    opis: 'Bezpłatne szczepienie przeciwko wirusowi brodawczaka ludzkiego (HPV) w powszechnym programie szczepień. HPV jest główną przyczyną raka szyjki macicy, ale wywołuje też raka gardła, odbytu i prącia. Program obejmuje dziewczęta i chłopców. Pierwszą dawkę trzeba przyjąć po 9., a przed 14. urodzinami, drugą po 6 do 12 miesiącach (może być już po 14. urodzinach). Do wyboru są dwie bezpłatne szczepionki: 9-walentna Gardasil 9 i 2-walentna Cervarix. Starsze dzieci, do 18 lat, dostaną bezpłatnie Cervarix na receptę w aptece. Wartość rynkowa szczepienia to ok. 1500 PLN. Szczepienie jest w przychodni POZ, a w części szkół podstawowych także na miejscu. Potrzebna jest zgoda rodzica lub opiekuna prawnego. Kwalifikacja odbywa się przez lekarza (badanie, wywiad). Najlepiej zaszczepić dziecko przed rozpoczęciem aktywności seksualnej. Szczepienie nie zwalnia z regularnej cytologii w przyszłości, bo nie chroni przed wszystkimi typami HPV onkogennymi.',
     kategoria: 'ZDROWIE',
     kwota: 'bezpłatne szczepienie (wartość ok. 1500 PLN)', kwotaMin: 1500, kwotaMax: 1500,
     czestotliwosc: 'jednorazowo',
-    wymagania: { wiekMin: 9, wiekMax: 14 },
+    wymagania: { dzieci: { min: 1, wiekMin: 9 } },
+    warunekDodatkowy: 'Pierwszą dawkę dziecko musi dostać po 9., a przed 14. urodzinami',
     wykluczenia: [],
     wniosek: {
       kanal: ['POZ'],
@@ -138,14 +139,14 @@ export const ZDROWIE: Benefit[] = [
       kroki: [
         'Skontaktuj się z lekarzem POZ dziecka',
         'Lekarz zakwalifikuje dziecko do szczepienia',
-        'Szczepienie w 2 dawkach w odstępie 6 miesięcy',
+        'Szczepienie w 2 dawkach w odstępie od 6 do 12 miesięcy',
       ],
       terminRealizacji: 'Szczepienie dostępne od razu',
-      pulapki: ['Program dotyczy dziewcząt, chłopcy nie są objęci programem bezpłatnym', 'Wymagane 2 dawki w odstępie 6 miesięcy'],
+      pulapki: ['Program jest też dla chłopców', 'Pierwsza dawka przed 14. urodzinami, druga po 6 do 12 miesiącach'],
       odwolanie: 'Nie dotyczy',
     },
-    zrodloUrl: 'https://www.nfz.gov.pl/dla-pacjenta/programy-profilaktyczne/',
-    zrodloNazwa: 'NFZ', dataWeryfikacji: '2026-05-23', dataWaznosci: '2026-12-31',
+    zrodloUrl: 'https://www.gov.pl/web/zdrowie/pytania-i-odpowiedzi2',
+    zrodloNazwa: 'Ministerstwo Zdrowia', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
   },
   {
     id: 'profilaktyka-krazenia', nazwa: 'Profilaktyka chorób układu krążenia',

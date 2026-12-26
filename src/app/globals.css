@@ -1364,6 +1364,13 @@ button.wzd-link-przycisk { background: none; border: 0; border-bottom: 1px solid
 }
 .wzd-odpowiedzi button:hover, .wzd-odpowiedzi button:focus-visible { transform: translateX(4px); color: var(--tkp-akcent-tekst); }
 .wzd-odpowiedzi button:disabled { opacity: .5; cursor: progress; }
+/* kilka odpowiedzi naraz (wiek dzieci): kwadrat po prawej, zaznaczony wypełniony rdzą */
+.wzd-odpowiedzi button[aria-pressed]::after { content: ''; flex: none; width: 20px; height: 20px; margin-left: auto; border: 1px solid var(--tkp-tusz); background: transparent; }
+.wzd-odpowiedzi button[aria-pressed="true"] { font-weight: 700; }
+.wzd-odpowiedzi button[aria-pressed="true"]::after { background: var(--tkp-akcent); box-shadow: inset 0 0 0 4px var(--papier); }
+.wzd-odpowiedzi button[aria-pressed]:disabled { cursor: not-allowed; }
+.wzd-dalej { display: flex; width: fit-content; margin-top: 24px; }
+.wzd-dalej:disabled { opacity: .5; cursor: not-allowed; }
 .wzd-odpowiedzi .tkp-mono { width: 1.6em; font-size: 12px; letter-spacing: .1em; color: var(--tkp-akcent-tekst); }
 .wzd-wstecz { margin-top: 28px; font-size: 12px; }
 .wzd-vat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 24px; padding: 12px 0; border-top: 1px solid var(--tkp-linia); border-bottom: 1px solid var(--tkp-linia); font-size: 14px; color: var(--tkp-szary); }

@@ -61,7 +61,7 @@ ULGI ZUS:
 - Ulga na start: 0 PLN składek społecznych przez 6 mies. (tylko zdrowotna: 432,54 PLN)
 - Preferencyjny ZUS (24 mies.): społeczne 456,18 PLN + zdrowotna 432,54 PLN = ~889 PLN/mies.
   (vs pełny ZUS: społeczne 1 926,76 PLN + zdrowotna = ~2 359 PLN/mies.)
-- Mały ZUS Plus: składki od przychodu (do 120 000 PLN/rok), max 36 z 60 mies.
+- Mały ZUS Plus: składki społeczne od dochodu z poprzedniego roku (przychód do 120 000 PLN), max 36 z 60 mies.
 - Wakacje składkowe: 1 miesiąc/rok bez składek społecznych (oszczędność ~1 927 PLN)
   Wniosek RWS: w miesiącu POPRZEDZAJĄCYM wybrany miesiąc
   Warunki: mikroprzedsiębiorca, CEIDG, max 10 ubezpieczonych (łącznie z przedsiębiorcą), przychód do 2 mln EUR

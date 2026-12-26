@@ -16,7 +16,7 @@ export type BenefitCategory =
 export type BenefitStatus = 'PRZYSLUGUJE' | 'MOZLIWE' | 'NIE_PRZYSLUGUJE';
 export type Confidence = 'WYSOKA' | 'SREDNIA' | 'NISKA';
 export type Gender = 'K' | 'M';
-export type ApplicationChannel = 'PUE_ZUS' | 'ePUAP' | 'EMPATIA' | 'BANK' | 'MOPS' | 'URZAD_GMINY' | 'POZ' | 'URZAD_SKARBOWY' | 'PUP' | 'PFRON' | 'KRUS' | 'UCZELNIA' | 'WFOSIGW' | 'NFZ' | 'ONLINE' | 'ARiMR' | 'BGK';
+export type ApplicationChannel = 'PUE_ZUS' | 'ZUS' | 'PRACODAWCA' | 'ePUAP' | 'EMPATIA' | 'BANK' | 'MOPS' | 'URZAD_GMINY' | 'POZ' | 'URZAD_SKARBOWY' | 'PUP' | 'PFRON' | 'KRUS' | 'UCZELNIA' | 'WFOSIGW' | 'NFZ' | 'ONLINE' | 'ARiMR' | 'BGK';
 
 export interface BenefitRequirements {
   wiekMin?: number;
@@ -25,16 +25,23 @@ export interface BenefitRequirements {
   dochodMax?: number;
   dochodMaxGospodarstwo?: number;
   stanCywilny?: string[];
-  dzieci?: { min?: number; wiekMax?: number };
+  /** min = liczba dzieci, które spełniają warunek wieku; wiekMin i wiekMax w ukończonych latach (0 = przed pierwszymi urodzinami). */
+  dzieci?: { min?: number; wiekMin?: number; wiekMax?: number };
+  /** Wychowanie co najmniej czworga dzieci, także już dorosłych. */
+  wychowaneCzworo?: boolean;
+  /** Formy pracy tylko z kalkulatora: umowa_o_prace, dzialalnosc, umowa_zlecenie, bezrobotny, emeryt, rolnik (src/lib/kalkulator.ts). */
   zatrudnienie?: string[];
   niepelnosprawnosc?: string[];
   wlasnosc?: string[];
   prowadzDzialalnosc?: boolean;
   pierwszaDzialalnosc?: boolean;
+  /** Pełne miesiące od rejestracji firmy; sprawdzane tylko, gdy znamy datę z CEIDG. */
   miesiaceDzialalnosci?: { min?: number; max?: number };
   pkd?: string[];
   wojewodztwo?: string[];
   ciaza?: boolean;
+  /** Ciąża w domu albo dziecko przed pierwszymi urodzinami. */
+  ciazaLubNiemowle?: boolean;
   student?: boolean;
   emeryt?: boolean;
   rolnik?: boolean;
@@ -67,6 +74,11 @@ export interface Benefit {
   kwotaMax?: number;
   czestotliwosc: string;
   wymagania: BenefitRequirements;
+  /**
+   * Ważny warunek, o który kalkulator nie pyta, jednym zdaniem. Takie świadczenie jest zawsze najwyżej „możliwe”,
+   * pokazujemy przy nim ten warunek i nie wchodzi do sumy.
+   */
+  warunekDodatkowy?: string;
   wykluczenia: Exclusion[];
   wniosek: ApplicationGuide;
   zrodloUrl: string;
@@ -82,7 +94,9 @@ export interface UserProfile {
   plec: Gender;
   stanCywilny: string;
   liczbaDzieci: number;
+  /** Ukończone lata. Kalkulator pyta o przedziały: 0, 1 (rok lub 2 lata), 3, 5 (4-5 lat), 6 i 17 (7-17 lat), src/lib/kalkulator.ts. */
   wiekDzieci: number[];
+  wychowaneCzworo?: boolean;
   dochodMiesiecznie: number;
   dochodNaOsobe: number;
   zatrudnienie: string;

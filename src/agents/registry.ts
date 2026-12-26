@@ -183,7 +183,7 @@ function buildUserProfileBlock(p: ProfilDlaAi): string {
     `Plec: ${p.plec === 'K' ? 'kobieta' : 'mezczyzna'}`,
     p.stanCywilny && `Stan cywilny: ${p.stanCywilny}`,
     `Dzieci: ${p.liczbaDzieci}`,
-    p.wiekDzieci && p.wiekDzieci.length > 0 && `Wiek dzieci: ${p.wiekDzieci.join(', ')}`,
+    p.wiekDzieci && p.wiekDzieci.length > 0 && `Wiek dzieci (przedzialy: 1 to rok lub 2 lata, 5 to 4-5 lat, 17 to 7-17 lat): ${p.wiekDzieci.join(', ')}`,
     p.dochodMiesiecznie && `Dochod miesiecznie: ${p.dochodMiesiecznie} PLN`,
     p.dochodNaOsobe && `Dochod na osobe: ${p.dochodNaOsobe} PLN`,
     p.zatrudnienie && `Zatrudnienie: ${p.zatrudnienie}`,

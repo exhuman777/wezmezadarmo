@@ -1,4 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+/** Pierwsza odpowiedź w pytaniu; przy kilku odpowiedziach naraz (wiek dzieci) potrzebne jest jeszcze „Dalej”. */
+async function pierwszaOdpowiedz(page: Page) {
+  await page.getByRole('button', { name: /^A\s/ }).first().click();
+  const dalej = page.getByRole('button', { name: 'Dalej', exact: true });
+  if (await dalej.isVisible().catch(() => false)) await dalej.click();
+}
 
 // Prawdziwe wypełnienie kalkulatora świadczeń na stronie głównej: wpisanie wieku,
 // wybór płci, wysłanie i doczekanie się dopasowanych wyników.
@@ -19,14 +26,14 @@ test.describe('Kalkulator świadczeń (strona główna)', () => {
 
     await page.getByRole('button', { name: /Sprawdź co Ci się należy/i }).click();
 
-    // potem krótki kreator (11 pytań z odpowiedziami A-D): wybieramy pierwszą odpowiedź
+    // potem krótki kreator (pytania z src/lib/kalkulator.ts, część zależy od odpowiedzi): wybieramy pierwszą odpowiedź
     // wyniki: lista z filtrem „Wszystkie · N” albo komunikat o braku świadczeń
     const wynik = page.getByRole('button', { name: /Wszystkie · \d+/ }).or(page.getByText(/Nie znalazłem świadczeń/)).first();
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 20; i++) {
       const licznik = page.getByText(/Pytanie \d+ z \d+/i).first();
       if (!(await licznik.isVisible().catch(() => false))) break;
       const przed = await licznik.innerText();
-      await page.getByRole('button', { name: /^A\s/ }).first().click();
+      await pierwszaOdpowiedz(page);
       await expect(licznik).not.toHaveText(przed, { timeout: 5_000 }).catch(() => undefined);
     }
 
@@ -46,11 +53,11 @@ test.describe('Kalkulator świadczeń (strona główna)', () => {
     await page.getByRole('button', { name: /^B\s/ }).first().click(); // w związku małżeńskim
     await expect(page.getByText('Pytanie 2 z')).toBeVisible();
     await page.getByRole('button', { name: /^C\s/ }).first().click(); // dwoje dzieci
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 20; i++) {
       const licznik = page.getByText(/Pytanie \d+ z \d+/i).first();
       if (!(await licznik.isVisible().catch(() => false))) break;
       const przed = await licznik.innerText();
-      await page.getByRole('button', { name: /^A\s/ }).first().click();
+      await pierwszaOdpowiedz(page);
       await expect(licznik).not.toHaveText(przed, { timeout: 5_000 }).catch(() => undefined);
     }
     const podsumowanie = page.getByTestId('wynik-podsumowanie');
@@ -75,7 +82,7 @@ test.describe('Kalkulator świadczeń (strona główna)', () => {
     await page.getByRole('button', { name: 'Kobieta' }).click();
     await page.getByRole('checkbox', { name: /Korzystając z serwisu/i }).check();
     await page.getByRole('button', { name: /Sprawdź co Ci się należy/i }).click();
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 20; i++) {
       const licznik = page.getByText(/Pytanie \d+ z \d+/i).first();
       if (!(await licznik.isVisible().catch(() => false))) break;
       const przed = await licznik.innerText();
@@ -106,6 +113,61 @@ test.describe('Kalkulator świadczeń (strona główna)', () => {
     expect(wyslane.profile).not.toHaveProperty('ciaza');
     expect(wyslane.verifiedResults.length).toBeGreaterThan(0);
     expect(wyslane.verifiedResults.map((w) => w.benefit.id)).not.toContain('ulga-rehabilitacyjna');
+  });
+
+  test('pytania zależą od odpowiedzi, a „Zacznij od nowa” wraca do pierwszego pytania', async ({ page }) => {
+    const start = async (wiek: string, plec: string) => {
+      await page.getByPlaceholder('np. 34').fill(wiek);
+      await page.getByRole('button', { name: plec, exact: true }).click();
+      await page.getByRole('checkbox', { name: /Korzystając z serwisu/i }).check();
+      await page.getByRole('button', { name: /Sprawdź co Ci się należy/i }).click();
+    };
+    const pytanie = page.locator('h2.wzd-pytanie');
+    const odpowiedz = (nazwa: string) => page.getByRole('button', { name: new RegExp(`^[A-P]\\s*${nazwa}$`) }).click();
+    await page.goto('/');
+    await start('34', 'Kobieta');
+    await odpowiedz('W związku małżeńskim');
+    await odpowiedz('1');
+    // o wiek dziecka pytamy tylko rodziców; „Poprzednie pytanie” i zmiana na „Brak” usuwa to pytanie
+    await expect(pytanie).toHaveText('Ile lat ma Twoje dziecko?');
+    await page.getByRole('button', { name: 'Poprzednie pytanie' }).click();
+    await odpowiedz('Brak');
+    await expect(pytanie).toContainText('dochód netto');
+    await page.getByRole('button', { name: 'Poprzednie pytanie' }).click();
+    // dwoje dzieci: zaznacza się wiek każdego, najwyżej tyle przedziałów, ile dzieci
+    await odpowiedz('2');
+    await expect(pytanie).toHaveText('W jakim wieku są Twoje dzieci?');
+    const dalej = page.getByRole('button', { name: 'Dalej', exact: true });
+    await expect(dalej).toBeDisabled();
+    await odpowiedz('Rok lub 2 lata');
+    await odpowiedz('7-17 lat');
+    await expect(page.getByRole('button', { name: /3 lata$/ })).toBeDisabled();
+    await dalej.click();
+    await expect(pytanie).toContainText('dochód netto');
+    const doKonca: Record<string, string> = { 'sytuacja mieszkaniowa': 'Własny dom' };
+    for (let i = 0; i < 20; i++) {
+      const licznik = page.getByText(/Pytanie \d+ z \d+/i).first();
+      if (!(await licznik.isVisible().catch(() => false))) break;
+      const przed = await licznik.innerText();
+      const tresc = await pytanie.innerText();
+      const wybor = Object.entries(doKonca).find(([fragment]) => tresc.includes(fragment))?.[1];
+      if (wybor) await odpowiedz(wybor);
+      else await pierwszaOdpowiedz(page);
+      await expect(licznik).not.toHaveText(przed, { timeout: 5_000 }).catch(() => undefined);
+    }
+    await expect(page.getByTestId('wynik-podsumowanie')).toBeVisible({ timeout: 30_000 });
+    // świadczenia, których kalkulator wcześniej nigdy nie pokazywał
+    for (const nazwa of [/Ulga termomodernizacyjna/, /Aktywni Rodzice w Pracy/, /Odprawa pracownicza/]) {
+      await expect(page.getByRole('button', { name: nazwa }).first()).toBeVisible();
+    }
+    await page.getByRole('button', { name: /Ulga termomodernizacyjna/ }).first().click();
+    await expect(page.getByText(/Sprawdź warunek: Ulga jest dla osób/).first()).toBeVisible();
+    await page.getByTitle('Zacznij od nowa').click();
+    await start('67', 'Mężczyzna');
+    await expect(page.getByText('Pytanie 1 z')).toBeVisible();
+    await odpowiedz('Wdowiec/wdowa');
+    await odpowiedz('Brak');
+    await expect(pytanie).toHaveText(/co najmniej czworo dzieci/);
   });
 
   test('przycisk „Zacznij” prowadzi do pierwszego pola', async ({ page }) => {

@@ -183,7 +183,8 @@ describe('E2E: real user profiles', () => {
     it('matches ulga na start', () => {
       const r = results.find(r => r.benefit.id === 'ulga-na-start');
       expect(r).toBeDefined();
-      expect(r!.status).toBe('PRZYSLUGUJE');
+      // przerwy 60 miesięcy i byłego pracodawcy kalkulator nie zna, więc nigdy „pewne”
+      expect(r!.status).toBe('MOZLIWE');
     });
 
     it('matches maly ZUS', () => {
@@ -224,8 +225,8 @@ describe('E2E: real user profiles', () => {
     });
   });
 
-  describe('homeowner with detached house (dom_jednorodzinny)', () => {
-    const profile = makeProfile({ wlasnosc: 'dom_jednorodzinny' });
+  describe('homeowner with detached house', () => {
+    const profile = makeProfile({ wlasnosc: 'dom' });
     const results = matchBenefits(profile);
 
     it('matches ulga termomodernizacyjna', () => {
@@ -345,7 +346,8 @@ describe('E2E: income threshold edge cases', () => {
     }));
     const r = results.find(r => r.benefit.id === 'becikowe');
     expect(r).toBeDefined();
-    expect(r!.status).toBe('PRZYSLUGUJE');
+    // dochód pasuje, zostaje warunek opieki medycznej od 10. tygodnia ciąży (warunekDodatkowy)
+    expect(r!.status).toBe('MOZLIWE');
   });
 
   it('becikowe: income 1 PLN above threshold (1923) does NOT qualify', () => {

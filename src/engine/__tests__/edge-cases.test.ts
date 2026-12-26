@@ -11,11 +11,22 @@ const base: UserProfile = {
 };
 
 describe('edge cases from spec', () => {
-  it('edge 1: ulga na start -- pierwszaDzialalnosc required', () => {
-    const withBiz = { ...base, prowadzDzialalnosc: true, pierwszaDzialalnosc: false };
-    const results = matchBenefits(withBiz);
-    const ulga = results.find(r => r.benefit.id === 'ulga-na-start');
-    expect(ulga).toBeUndefined();
+  it('edge 1: ulga na start -- zależy od wieku firmy, a bez daty rejestracji jest „możliwa”', () => {
+    const dzis = new Date('2026-12-26');
+    const ulga = (dataDzialalnosci?: string) =>
+      matchBenefits({ ...base, prowadzDzialalnosc: true, dataDzialalnosci }, dzis).find(r => r.benefit.id === 'ulga-na-start');
+    expect(ulga('2026-10-01')?.status).toBe('MOZLIWE');
+    expect(ulga('2020-01-15')).toBeUndefined();
+    expect(ulga()?.status).toBe('MOZLIWE');
+    expect(matchBenefits(base, dzis).find(r => r.benefit.id === 'ulga-na-start')).toBeUndefined();
+  });
+
+  it('preferencyjny ZUS -- do 30 miesięcy od rejestracji firmy', () => {
+    const dzis = new Date('2026-12-26');
+    const pref = (dataDzialalnosci: string) =>
+      matchBenefits({ ...base, prowadzDzialalnosc: true, dataDzialalnosci }, dzis).some(r => r.benefit.id === 'preferencyjny-zus');
+    expect(pref('2025-01-10')).toBe(true);
+    expect(pref('2024-05-10')).toBe(false);
   });
 
   it('edge 2: becikowe -- income just above threshold', () => {
@@ -30,21 +41,22 @@ describe('edge cases from spec', () => {
     const results = matchBenefits(below);
     const becikowe = results.find(r => r.benefit.id === 'becikowe');
     expect(becikowe).toBeDefined();
-    expect(becikowe!.status).toBe('PRZYSLUGUJE');
+    // dochód pasuje, zostaje warunek opieki medycznej od 10. tygodnia ciąży (warunekDodatkowy)
+    expect(becikowe!.status).toBe('MOZLIWE');
   });
 
-  it('edge 5: ulga termomodernizacyjna -- only for dom_jednorodzinny', () => {
+  it('edge 5: ulga termomodernizacyjna -- tylko dla właściciela domu', () => {
     const flat = { ...base, wlasnosc: 'mieszkanie' };
     const results = matchBenefits(flat);
     const termo = results.find(r => r.benefit.id === 'ulga-termomodernizacyjna');
     expect(termo).toBeUndefined();
   });
 
-  it('edge 5: ulga termomodernizacyjna -- matches for dom_jednorodzinny', () => {
-    const house = { ...base, wlasnosc: 'dom_jednorodzinny' };
+  it('edge 5: ulga termomodernizacyjna -- własny dom pasuje, z warunkiem do sprawdzenia', () => {
+    const house = { ...base, wlasnosc: 'dom' };
     const results = matchBenefits(house);
     const termo = results.find(r => r.benefit.id === 'ulga-termomodernizacyjna');
-    expect(termo).toBeDefined();
+    expect(termo?.status).toBe('MOZLIWE');
   });
 
   it('edge 9: kosiniakowe -- matches unemployed pregnant woman', () => {
