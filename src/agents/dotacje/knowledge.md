@@ -7,7 +7,7 @@ Baza 58 programów B2B (KPO/FENG/FEnIKS, NCBR, BGK, ARP, PSI, PARP, regionalne W
 POWIATOWY URZĄD PRACY (PUP):
 - Zasiłek dla bezrobotnych (od 1.06.2026): staż pracy poniżej 20 lat = 1 783,90 PLN brutto pierwsze 90 dni, potem 1 400,90 PLN; 20 lat i więcej = 2 140,70 / 1 681,10 PLN
 - Jednorazowe środki na podjęcie działalności: do 55 902,06 PLN (600% przeciętnego wynagrodzenia z III kw. 2026 = 9 317,01 PLN, stawki od 1.12.2026).
-  REALIA: Każdy PUP ustala własny limit. Praktycznie 20 000 - 40 000 PLN. Bezzwrotna pod warunkiem prowadzenia firmy 12 mies.
+  REALIA: Każdy PUP ustala własny limit. Praktycznie 28 000 - 52 600 PLN. Bezzwrotna pod warunkiem prowadzenia firmy 12 mies.
   WARUNEK: Rejestracja jako bezrobotny w PUP PRZED rozpoczęciem działalności!
 - Staż: stypendium stażowe 2 854,30 PLN brutto/mies. (160% zasiłku, od 1.06.2026)
 - Bon na kształcenie ustawiczne (zastąpił bon szkoleniowy 1.06.2025): do 9 317,10 PLN, bez limitu wieku. Bonu stażowego już nie ma.
@@ -67,7 +67,7 @@ ULGI ZUS:
   Warunki: mikroprzedsiębiorca, CEIDG, max 10 ubezpieczonych (łącznie z przedsiębiorcą), przychód do 2 mln EUR
 
 KFS (Krajowy Fundusz Szkoleniowy) 2026:
-- Budżet: 419,6 mln PLN (417,5 mln do WUP)
+- Budżet 2026: 419,6 mln PLN (417,5 mln dla urzędów pracy); budżet 2027: 421,6 mln PLN (419,5 mln dla urzędów pracy)
 - Priorytety MRPiPS na 2026:
   1. Zarządzanie i komunikacja - przeciwdziałanie dyskryminacji, mobbingowi
   2. Umiejętności w zawodach deficytowych na danym terenie

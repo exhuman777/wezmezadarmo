@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let body: { formType: string; messages: ChatMessage[] };
+  let body: { formType?: string; messages?: ChatMessage[] } | null;
   try {
     body = await request.json();
   } catch {
@@ -114,8 +114,8 @@ export async function POST(request: NextRequest) {
     });
   }
 
-  const { formType } = body;
-  const messages = oczyscWiadomosci(body.messages);
+  const formType = body?.formType;
+  const messages = oczyscWiadomosci(body?.messages);
   if (!formType || !Array.isArray(messages) || messages.length === 0) {
     return new Response(JSON.stringify({ error: 'Missing formType or messages' }), {
       status: 400,

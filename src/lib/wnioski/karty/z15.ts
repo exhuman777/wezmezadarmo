@@ -116,11 +116,10 @@ export const Z15: Kreator = {
     },
     {
       id: 'oswiadczenia', tytul: 'Oświadczenia',
-      sprawdz: d => (!dziecko(d) && !d.wspolneGospodarstwo ? ['Odpowiedz, czy mieszkasz z tą osobą w jednym gospodarstwie domowym.'] : []),
       pola: [
         { typ: 'wybor', klucz: 'domownik', etykieta: 'Czy jest domownik, który może zapewnić opiekę w tym czasie?', wymagane: true, opcje: TAK_NIE, podpowiedz: 'Nie liczy się osoba chora, całkowicie niezdolna do pracy, prowadząca firmę ani odpoczywająca po nocnej zmianie na etacie.' },
         { typ: 'tekst', klucz: 'domownikDni', etykieta: 'W jakich dniach może to zrobić?', przyklad: 'np. 12 i 13 stycznia', wymagane: true, widoczne: d => d.domownik === 'tak' },
-        { typ: 'wybor', klucz: 'wspolneGospodarstwo', etykieta: 'Czy mieszkasz z tą osobą w jednym gospodarstwie domowym?', podpowiedz: 'Pytanie z druku dla dziecka po 14. roku życia i chorego członka rodziny. Przy młodszym dziecku pomiń.', opcje: TAK_NIE },
+        { typ: 'wybor', klucz: 'wspolneGospodarstwo', etykieta: 'Czy mieszkasz z tą osobą w jednym gospodarstwie domowym?', podpowiedz: 'Pytanie z druku dla dziecka po 14. roku życia i chorego członka rodziny. Przy młodszym dziecku pomiń.', opcje: TAK_NIE, wymaganeGdy: d => !dziecko(d) },
         {
           typ: 'wybor', klucz: 'zmianaPlatnika', etykieta: 'Czy w tym roku zmienił się płatnik i poprzedni wypłacił Ci zasiłek opiekuńczy?', wymagane: true,
           opcje: [{ wartosc: 'bez-zmiany', etykieta: 'Płatnik się nie zmienił' }, { wartosc: 'nie', etykieta: 'Zmienił się, bez zasiłku' }, { wartosc: 'tak', etykieta: 'Zmienił się, był zasiłek' }],

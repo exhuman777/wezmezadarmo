@@ -57,7 +57,10 @@ export function useFormPrefill<T extends object>(
 
       // 1) szkic z tej karty (sessionStorage); stary szkic z localStorage usuwamy, żeby PESEL nie leżał w przeglądarce
       try {
-        if (typeof window !== 'undefined') window.localStorage.removeItem(storageKey);
+        if (typeof window !== 'undefined') {
+          // z15a, z15b i erpo: stron już nie ma, ich szkice sprzed 7.11.2026 kasuje dowolny wniosek
+          for (const k of [storageKey, 'wnioski_zus-z15a_v1', 'wnioski_zus-z15b_v1', 'wnioski_zus-erpo_v1']) window.localStorage.removeItem(k);
+        }
       } catch {
         // brak dostępu do pamięci przeglądarki
       }

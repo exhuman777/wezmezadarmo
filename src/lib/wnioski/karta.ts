@@ -19,6 +19,8 @@ interface PoleWspolne {
   etykieta: string;
   podpowiedz?: string;
   wymagane?: boolean;
+  /** Pole obowiązkowe tylko przy części odpowiedzi. */
+  wymaganeGdy?: (d: DaneKarty) => boolean;
   /** Pole pokazujemy (i sprawdzamy) tylko, gdy warunek jest spełniony. */
   widoczne?: (d: DaneKarty) => boolean;
 }
@@ -100,6 +102,10 @@ export function oczyscDane(k: Kreator, wejscie: unknown): DaneKarty {
   return wynik;
 }
 
+export function wymaganePole(pole: Pole, d: DaneKarty): boolean {
+  return Boolean(pole.wymagane) || Boolean(pole.wymaganeGdy?.(d));
+}
+
 export function widocznePola(krok: Krok, d: DaneKarty): Pole[] {
   return krok.pola.filter(p => !p.widoczne || p.widoczne(d));
 }
@@ -150,7 +156,7 @@ export function bledyKroku(krok: Krok, d: DaneKarty): BladPola[] {
   for (const pole of widocznePola(krok, d)) {
     const wartosc = (d[pole.klucz] ?? '').trim();
     if (!wartosc) {
-      if (pole.wymagane) bledy.push({ klucz: pole.klucz, tekst: `${pole.etykieta}: ${pole.typ === 'wybor' ? 'wybierz odpowiedź.' : 'uzupełnij to pole.'}` });
+      if (wymaganePole(pole, d)) bledy.push({ klucz: pole.klucz, tekst: `${pole.etykieta}: ${pole.typ === 'wybor' ? 'wybierz odpowiedź.' : 'uzupełnij to pole.'}` });
       continue;
     }
     if (pole.typ === 'data' && dataNaLiczbe(wartosc) === null) bledy.push({ klucz: pole.klucz, tekst: `${pole.etykieta}: wpisz istniejącą datę, np. 05.01.2027.` });
@@ -213,13 +219,16 @@ export function wierszeOsoby(d: DaneKarty, przedrostek = ''): string[] {
   ];
 }
 
+/** „Polska” wpisana w polu państwa to nadal adres w kraju. */
+const adresZaGranica = (d: DaneKarty) => !['', 'polska', 'pl', 'rp'].includes((d.panstwo ?? '').trim().toLowerCase());
+
 export function polaAdresu(): Pole[] {
   return [
     { typ: 'tekst', klucz: 'ulica', etykieta: 'Ulica', podpowiedz: 'Zostaw puste, gdy w miejscowości nie ma ulic.' },
     { typ: 'tekst', klucz: 'nrDomu', etykieta: 'Numer domu', wymagane: true },
     { typ: 'tekst', klucz: 'nrLokalu', etykieta: 'Numer lokalu' },
-    { typ: 'tekst', rodzaj: 'kod', klucz: 'kod', etykieta: 'Kod pocztowy', przyklad: '00-000', wymagane: true, widoczne: d => !(d.panstwo ?? '').trim() },
-    { typ: 'tekst', klucz: 'kodZagraniczny', etykieta: 'Kod pocztowy za granicą', widoczne: d => Boolean((d.panstwo ?? '').trim()) },
+    { typ: 'tekst', rodzaj: 'kod', klucz: 'kod', etykieta: 'Kod pocztowy', przyklad: '00-000', wymagane: true, widoczne: d => !adresZaGranica(d) },
+    { typ: 'tekst', klucz: 'kodZagraniczny', etykieta: 'Kod pocztowy za granicą', widoczne: adresZaGranica },
     { typ: 'tekst', klucz: 'miejscowosc', etykieta: 'Miejscowość', wymagane: true },
     { typ: 'tekst', klucz: 'panstwo', etykieta: 'Państwo', podpowiedz: 'Tylko gdy adres jest poza Polską.' },
     { typ: 'tekst', klucz: 'telefon', etykieta: 'Telefon', podpowiedz: 'Dobrowolnie, ułatwia ZUS kontakt z Tobą.' },
@@ -227,7 +236,7 @@ export function polaAdresu(): Pole[] {
 }
 
 export function wierszeAdresu(d: DaneKarty): string[] {
-  const zagranica = Boolean((d.panstwo ?? '').trim());
+  const zagranica = adresZaGranica(d);
   return [
     ...wierszJesli('Ulica', d.ulica),
     wiersz('Numer domu', d.nrDomu),

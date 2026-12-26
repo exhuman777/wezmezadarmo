@@ -437,7 +437,7 @@ Miejscowość: ${d.miejscowość.toUpperCase()}
 Telefon: ${d.telefon || 'nie podano'}
 
 Działając w imieniu: ${ktoLabel}
-${d.nipFirmy ? `NIP firmy: ${d.nipFirmy}` : ''}
+${d.ktoUdziela !== 'własne' && d.nipFirmy ? `NIP firmy: ${d.nipFirmy}` : ''}
 
 ========================================
 DANE PEŁNOMOCNIKA

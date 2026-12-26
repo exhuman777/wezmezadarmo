@@ -163,10 +163,10 @@ Zasiłek pogrzebowy: 7 000 PLN (PODWYŻKA od 1 stycznia 2026, wcześniej 4 000 P
 
 KROK PO KROKU -- zasiłek pogrzebowy:
   1. Zbierz dokumenty:
-     - Akt zgonu (odpis z USC)
+     - Akt zgonu tylko wtedy, gdy sporządzono go za granicą
      - Rachunki/faktury za koszty pogrzebu (dom pogrzebowy, nagrobek, odzież)
      - Dowód osobisty wnioskodawcy
-     - Dokumenty potwierdzające pokrewieństwo (akt urodzenia, akt małżeństwa)
+     - Aktów stanu cywilnego na potwierdzenie pokrewieństwa nie trzeba dołączać (nie ma ich na liście dokumentów ZUS)
      - Dokumenty ubezpieczenia ZUS zmarłego (zaświadczenie z pracy lub decyzja ZUS)
   2. Wypełnij formularz Z-12
   3. Złóż w ZUS: osobiście, pocztą lub przez eZUS
@@ -215,7 +215,7 @@ KROK PO KROKU -- zasiłek dla bezrobotnych:
      - Dyplomy/świadectwa (wykształcenie)
      - Orzeczenie o niepełnosprawności (jeśli dotyczy)
   3. Ustal z doradcą PUP status: bezrobotny z prawem do zasiłku / bez prawa
-  4. Decyzja w ciągu 14 dni od rejestracji
+  4. Decyzja o zasiłku w ciągu 7 dni od rejestracji
   5. Zgłaszaj się w wyznaczonych terminach i utrzymuj kontakt z PUP co najmniej raz na 90 dni, inaczej możesz stracić status
   PUŁAPKA: zasiłek należy się od dnia rejestracji, każdy dzień zwłoki to dzień bez zasiłku
   PUŁAPKA: po porozumieniu stron zasiłek należy się dopiero po 90 dniach od rejestracji (wyjątki: przeprowadzka, upadłość, likwidacja albo zwolnienia z przyczyn zakładu). Po własnym wypowiedzeniu albo zwolnieniu dyscyplinarnym zasiłek co do zasady się nie należy
@@ -334,7 +334,7 @@ Dodatek mieszkaniowy (2026):
 ---
 
 Dodatek energetyczny -- ZAWIESZONY do 31.12.2027:
-- Tradycyjny dodatek energetyczny (15-44 PLN/mies.) jest ZAWIESZONY.
+- Tradycyjny dodatek energetyczny (ostatnio 12,09-20,15 PLN/mies.) jest ZAWIESZONY.
 - Wymaga najpierw posiadania dodatku mieszkaniowego.
 - Wnioski NIE są przyjmowane do końca 2027. Nie składaj wniosku teraz.
 

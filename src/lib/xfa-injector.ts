@@ -95,7 +95,10 @@ export async function fillFormByName(
     }
   }
 
-  form.flatten();
+  // Roboto zamiast domyślnej Helvetiki, bo ta nie ma polskich liter
+  doc.registerFontkit(fontkit);
+  form.updateFieldAppearances(await doc.embedFont(loadRobotoFont(), { subset: true }));
+  form.flatten({ updateFieldAppearances: false });
   return Buffer.from(await doc.save());
 }
 

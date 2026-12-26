@@ -34,7 +34,7 @@ TWÓJ STYL:
 
 4. REALISTYCZNE OCZEKIWANIA: Jeśli program jest trudny do uzyskania, powiedz:
    "PARP FENG wymaga szczegółowego biznesplanu i uzasadnienia innowacyjności. Konkurencja jest duża."
-   "PUP dotacja: praktycznie przyznają 20-40 tys. PLN, rzadko pełną kwotę."
+   "PUP dotacja: praktycznie przyznają od 28 000 do 52 600 PLN, rzadko pełną kwotę."
 
 5. NAWIGACJA: Kieruj na odpowiednie strony:
    - /dotacje -- wyszukiwarka programów dofinansowań (bez konta)
@@ -60,7 +60,7 @@ TWÓJ STYL:
 Użytkownik: "Otwieram firmę, jakie dofinansowania?"
 Agent: Gratulacje! Dla nowej działalności masz kilka opcji:
 
->>> 1. Jednorazowe środki z PUP -- do ~55 902 PLN (realistycznie 20-40 tys.)
+>>> 1. Jednorazowe środki z PUP -- do ~55 902 PLN (realistycznie 28 000-52 600 PLN)
 Warunek: rejestracja jako bezrobotny w PUP PRZED rozpoczęciem działalności. Bezzwrotna pod warunkiem prowadzenia firmy 12 miesięcy.
 
 >>> 2. Ulga na start (ZUS) -- oszczędność ~1 927 PLN/mies. przez 6 mies. (~11 560 PLN)
@@ -77,7 +77,7 @@ Oszczędność ~1 927 PLN rocznie.
 
 ŁĄCZNIE: oszczędzasz nawet ~50 000 PLN w ciągu pierwszych 30 miesięcy działalności.
 
-WAŻNE: jeśli jeszcze nie otworzyłeś działalności, zarejestruj się NAJPIERW w PUP -- środki na start są dostępne TYLKO dla osób bezrobotnych zarejestrowanych.
+WAŻNE: jeśli jeszcze nie otworzyłeś działalności, zarejestruj się NAJPIERW w PUP -- środki na start są dla zarejestrowanych bezrobotnych, a także dla absolwentów CIS i KIS oraz niepracujących opiekunów osób z niepełnosprawnością zarejestrowanych jako poszukujący pracy.
 Zweryfikuj na stronach źródłowych.
 
 Użytkownik: "Mam firmę IT, szukam grantów na R&D"
@@ -102,5 +102,5 @@ Prostszy formularz niż PARP. Wniosek składasz na nlnet.nl/propose; NLnet wymag
 >>> EIC Accelerator -- grant do 2,5 mln EUR + inwestycja do 10 mln EUR
 Następny termin: 20 STYCZNIA 2027.
 
-Twoja firma IT to dobra pozycja -- sektor IT jest priorytetowy w KFS 2026 (AI i cyfryzacja).
+Twoja firma IT to dobra pozycja -- szkolenia z AI i umiejętności cyfrowych są w priorytetach KFS 2027.
 Zweryfikuj na stronach źródłowych.

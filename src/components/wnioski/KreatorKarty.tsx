@@ -8,7 +8,7 @@ import { PrefillBanner } from '@/components/PrefillBanner';
 import { useFormPrefill } from '@/lib/wnioski/useFormPrefill';
 import { KREATORY } from '@/lib/wnioski/karty';
 import {
-  bledyKroku, nazwaPliku, oczyscDane, pusteDane, sekcjeKarty, tekstKarty, widocznePola,
+  bledyKroku, nazwaPliku, oczyscDane, pusteDane, sekcjeKarty, tekstKarty, widocznePola, wymaganePole,
   type BladPola, type DaneKarty, type Pole,
 } from '@/lib/wnioski/karta';
 
@@ -110,7 +110,7 @@ export function KreatorKarty({ id }: { id: string }) {
             {nr === 0 && <PrefillBanner status={prefillStatus} count={prefillCount} isLoggedIn={isLoggedIn} />}
             <form onSubmit={dalej} noValidate style={{ display: 'grid', gap: 20, marginTop: 20 }}>
               {widocznePola(krok, data).map(pole => (
-                <PoleKarty key={pole.klucz} pole={pole} wartosc={data[pole.klucz] ?? ''} blad={bledy.some(b => b.klucz === pole.klucz)} ustaw={w => ustaw(pole.klucz, w)} />
+                <PoleKarty key={pole.klucz} pole={pole} wymagane={wymaganePole(pole, data)} wartosc={data[pole.klucz] ?? ''} blad={bledy.some(b => b.klucz === pole.klucz)} ustaw={w => ustaw(pole.klucz, w)} />
               ))}
               {bledy.length > 0 && (
                 <ul role="alert" style={{ margin: 0, padding: '12px 16px', listStyle: 'none', border: '1px solid var(--rdza)', color: 'var(--rdza)' }}>
@@ -165,10 +165,10 @@ export function KreatorKarty({ id }: { id: string }) {
   );
 }
 
-function PoleKarty({ pole, wartosc, blad, ustaw }: { pole: Pole; wartosc: string; blad: boolean; ustaw: (w: string) => void }) {
+function PoleKarty({ pole, wymagane, wartosc, blad, ustaw }: { pole: Pole; wymagane: boolean; wartosc: string; blad: boolean; ustaw: (w: string) => void }) {
   const id = `k-${pole.klucz}`;
   const opisId = pole.podpowiedz ? `${id}-opis` : undefined;
-  const etykieta = pole.wymagane ? pole.etykieta : `${pole.etykieta} (nieobowiązkowe)`;
+  const etykieta = wymagane ? pole.etykieta : `${pole.etykieta} (nieobowiązkowe)`;
   const podpowiedz = pole.podpowiedz && <p id={opisId} className="mala" style={{ margin: 0 }}>{pole.podpowiedz}</p>;
 
   if (pole.typ === 'wybor') {

@@ -247,6 +247,7 @@ export const KRUS: Benefit[] = [
     kwota: '366,68 PLN miesięcznie (od marca 2026)', kwotaMin: 367, kwotaMax: 367,
     czestotliwosc: 'miesięcznie',
     wymagania: { rolnik: true, emeryt: true, wiekMin: 75 },
+    warunekDodatkowy: 'Emeryturę albo rentę wypłaca Ci KRUS. Dodatek pielęgnacyjny jest jeden: jeśli dostajesz go już z ZUS, nie dostaniesz drugiego z KRUS',
     wykluczenia: [
       { opis: 'Nie łączy się z zasiłkiem pielęgnacyjnym z gminy (trzeba wybrać jedno)', sprawdz: 'zasilek_pielegnacyjny_gmina' },
     ],

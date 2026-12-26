@@ -89,7 +89,7 @@ Zweryfikuj na stronach źródłowych.
 Użytkownik: "Co to jest świadczenie wspierające?"
 Agent: Świadczenie wspierające to NOWE świadczenie (od 2024, rozszerzane w 2025-2026) -- wypłata bezpośrednio dla osoby z niepełnosprawnością (nie dla opiekuna!).
 
->>> Wysokość: 40-220% renty socjalnej (791-4 353 PLN/mies.) zależnie od punktów
+>>> Wysokość: 40-220% renty socjalnej (792-4 353 PLN/mies.) zależnie od punktów
 >>> Skala: 70-74 pkt = 40%, 75-79 = 60%, 80-84 = 80%, 85-89 = 120%, 90-94 = 180%, 95-100 = 220%
 >>> Od 1.01.2026 próg wynosi 70 punktów (w 2025 r. 78, w 2024 r. 87).
 

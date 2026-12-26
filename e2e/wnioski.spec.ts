@@ -116,3 +116,21 @@ test('awaria IMGW to komunikat, a nie „brak ostrzeżeń”', async ({ page }) 
   await expect(page.getByText('Nie udało się pobrać ostrzeżeń z IMGW')).toBeVisible();
   await expect(page.getByText('Brak aktywnych ostrzeżeń')).toHaveCount(0);
 });
+
+test('data: wklejenie na zaznaczoną starą datę ją zastępuje, Enter przechodzi dalej', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/wnioski/zus-zas53');
+  await osobaIAdres(page);
+  await adres(page);
+  await dalej(page);
+  await platnik(page);
+  await dalej(page);
+  const pole = page.locator('#k-dataOd');
+  await pole.fill('05.01.2027');
+  await page.evaluate(() => navigator.clipboard.writeText('06.01.2027'));
+  await pole.selectText();
+  await page.keyboard.press('ControlOrMeta+V');
+  await expect(pole).toHaveValue('06.01.2027');
+  await pole.press('Enter');
+  await expect(page.getByRole('alert').filter({ hasText: 'uzupełnij to pole' })).toBeVisible();
+});

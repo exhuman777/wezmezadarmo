@@ -86,6 +86,11 @@ export function FormChatWidget({ formType }: Props) {
         }),
       });
 
+      if (res.status === 429) {
+        const d = (await res.json().catch(() => ({}))) as { message?: string };
+        setMessages([...history, { role: 'assistant', content: d.message ?? 'Dzienny limit pytań minął. Wróć jutro.' }]);
+        return;
+      }
       if (!res.ok || !res.body) throw new Error('API error');
 
       const reader = res.body.getReader();

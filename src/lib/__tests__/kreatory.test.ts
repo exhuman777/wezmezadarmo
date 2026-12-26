@@ -97,7 +97,7 @@ describe('Z-15: pytania zależą od tego, kim się opiekujesz', () => {
     const d = { ...KOMPLETNE['zus-z15'], kto: 'inna' };
     expect(klucze(d)).toContain('pokrewienstwo');
     expect(klucze(d)).not.toContain('drugiZnany');
-    expect(bledy(z15, d)).toContain('Odpowiedz, czy mieszkasz z tą osobą w jednym gospodarstwie domowym.');
+    expect(bledy(z15, d)).toContain('Czy mieszkasz z tą osobą w jednym gospodarstwie domowym?: wybierz odpowiedź.');
   });
 
   it('koniec opieki przed początkiem to błąd', () => {
@@ -120,5 +120,18 @@ describe('API PDF: złe żądania', () => {
     expect(d.nazwisko).toHaveLength(300);
     expect(d).not.toHaveProperty('obce');
     expect(nazwaPliku(z15, {})).toBe('Z-15-dane.pdf');
+  });
+});
+
+describe('Adres i PEL', () => {
+  it('„Polska” w polu państwa nie chowa kodu pocztowego', () => {
+    const tekst = JSON.stringify(KREATORY['zus-emp'].sekcje({ ...KOMPLETNE['zus-emp'], kod: '00-001', panstwo: 'Polska' }));
+    expect(tekst).toContain('Kod pocztowy: 00-001');
+  });
+
+  it('PEL z polskimi literami daje PDF', async () => {
+    const r = await zapytanie({ formType: 'zus-pel', data: { imie: 'Łucja', nazwisko: 'Żółć' } });
+    expect(r.status).toBe(200);
+    expect(r.headers.get('content-type')).toContain('pdf');
   });
 });

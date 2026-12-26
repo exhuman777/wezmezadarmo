@@ -95,9 +95,9 @@ Kluczowe pola:
 - Numer konta bankowego
 - Sumaryczna kwota poniesionych kosztów (musi być <= 7 000 PLN lub więcej -- ZUS wypłaci max 7 000)
 Dokumenty:
-- Akt zgonu
+- Akt zgonu tylko wtedy, gdy sporządzono go za granicą
 - Rachunki/faktury za koszty pogrzebu
-- Akt urodzenia/małżeństwa (dowód pokrewieństwa)
+- Aktów stanu cywilnego na potwierdzenie pokrewieństwa nie trzeba dołączać (nie ma ich na liście dokumentów ZUS)
 - Zaświadczenie o ubezpieczeniu ZUS lub decyzja o rencie/emeryturze
 Częste błędy:
 - Przekroczenie 12-miesięcznego terminu

@@ -151,6 +151,8 @@ export function matchBenefits(profile: UserProfile, dzis: Date = new Date()): Ma
     if (req.wiekLubOrzeczenie && !wiekLubOrzeczenie(req.wiekLubOrzeczenie, profile)) continue;
     if (req.rolnik && !profile.rolnik) continue;
     if (req.emeryt && !profile.emeryt) continue;
+    if (req.statusWdowiec && profile.stanCywilny !== 'wdowiec') continue;
+    if (req.dochodMax !== undefined && profile.dochodNaOsobe > req.dochodMax) continue;
     if (req.student && !profile.student) continue;
     if (req.bezrobotnyZarejestrowany && !profile.bezrobotnyZarejestrowany) continue;
     if (req.ciaza && !profile.ciaza) continue;
