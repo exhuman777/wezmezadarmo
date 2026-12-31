@@ -55,7 +55,7 @@ export function SiteFooter() {
         <SiecTuKamil />
 
         <p className="stopka-dol tkp-autor">
-          &copy; 2026 wezmezadarmo &middot; projekt obywatelski &middot; aktualizacja bazy 26.12.2026
+          &copy; 2027 wezmezadarmo &middot; projekt obywatelski &middot; aktualizacja bazy 1.01.2027
         </p>
       </div>
     </footer>

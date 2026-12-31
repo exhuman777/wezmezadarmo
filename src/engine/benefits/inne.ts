@@ -122,9 +122,9 @@ export const INNE: Benefit[] = [
   },
   {
     id: 'bon-turystyczny-regionalny', nazwa: 'Bon turystyczny (regionalny)',
-    opis: 'Nabory na regionalne czeki turystyczne z 2026 r. są zakończone, a naborów na 2027 r. do 26 grudnia 2026 nie ogłoszono. To programy województw, które dopłacają do noclegów na swoim terenie. Ogólnopolski bon turystyczny (500 PLN na dziecko, 1000 PLN na dziecko z niepełnosprawnością) zakończył się 31.03.2023. Jesienią 2026 r. czeki po 300 PLN miały województwa podlaskie, lubelskie, podkarpackie i warmińsko-mazurskie, przy minimum 2 noclegach. Czeki z ostatniej tury podlaskiej można wykorzystać do 31 grudnia 2026. Pule kończą się szybko, a o przyznaniu decyduje kolejność zgłoszeń. Nie każde województwo ma taki program. Bony rozdają wyłącznie oficjalne strony urzędów marszałkowskich i regionalnych organizacji turystycznych: uważaj na fałszywe strony.',
+    opis: 'Regionalne czeki turystyczne z 2026 r. już nie działają. Naborów na 2027 r. do 26 grudnia 2026 nie ogłoszono i na razie nic ich nie zastępuje. To programy województw, które dopłacają do noclegów na swoim terenie. Ogólnopolski bon turystyczny (500 PLN na dziecko, 1000 PLN na dziecko z niepełnosprawnością) zakończył się 31.03.2023. Jesienią 2026 r. czeki po 300 PLN miały województwa podlaskie, lubelskie, podkarpackie i warmińsko-mazurskie, przy minimum 2 noclegach. Ostatnie czeki, z tury podlaskiej, straciły ważność 31 grudnia 2026. Pule kończą się szybko, a o przyznaniu decyduje kolejność zgłoszeń. Nie każde województwo ma taki program. Bony rozdają wyłącznie oficjalne strony urzędów marszałkowskich i regionalnych organizacji turystycznych: uważaj na fałszywe strony.',
     kategoria: 'POMOC_SPOLECZNA',
-    kwota: '300 PLN dopłaty do noclegu (nabory z 2026 r. zakończone)',
+    kwota: 'brak naborów (jesienią 2026 r. było 300 PLN dopłaty do noclegu)',
     kwotaMin: 0, kwotaMax: 300,
     czestotliwosc: 'jednorazowo (turami)',
     wymagania: {},
@@ -157,7 +157,7 @@ export const INNE: Benefit[] = [
       odwolanie: 'Nie dotyczy, program dobrowolny',
     },
     zrodloUrl: 'https://www.gov.pl/web/sport/we-wrzesniu-ruszaja-regionalne-czeki-turystyczne-wsparcie-dla-turystyki-na-wschodzie-polski',
-    zrodloNazwa: 'Ministerstwo Sportu', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'Ministerstwo Sportu', dataWeryfikacji: '2027-01-01', dataWaznosci: '2027-01-31',
     zakonczony: true,
   },
   {

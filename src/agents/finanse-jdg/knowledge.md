@@ -10,7 +10,7 @@ CEIDG-1 (rejestracja działalności):
      - Nazwa firmy (może być samo imię i nazwisko lub "Jan Kowalski Usługi IT")
      - Adres prowadzenia działalności (może być adres zamieszkania)
      - Data rozpoczęcia (może być dzień dzisiejszy lub przyszła)
-     - KOD PKD 2025: główny (5 znaków, np. 62.10.B, programowanie) i dodatkowe. Masz już firmę ze starymi kodami PKD 2007? Możesz je zmienić do 31.12.2026, potem CEIDG zamieni je sama do 31.01.2027
+     - KOD PKD 2025: główny (5 znaków, np. 62.10.B, programowanie) i dodatkowe. Stare kody PKD 2007 CEIDG zamienia sama do 31.01.2027, sprawdź swój wpis
      - Forma opodatkowania: skala 12/32%, liniowy 19%, ryczałt -- wybierz mądrze!
      - ZUS: czy chcesz ulgi (na start, preferencyjny) -- zaznacz od razu
   4. Wyślij elektronicznie -- wpis najpóźniej następnego dnia roboczego (1 formularz = wpis do CEIDG + NIP + REGON + ZUS)
@@ -61,7 +61,6 @@ HARMONOGRAM WDROŻENIA (etapami):
 - 1 LUTEGO 2026: Obowiązkowe WYSTAWIANIE w KSeF dla firm z obrotem > 200 mln PLN (w 2024)
 - 1 LUTEGO 2026: Obowiązkowe ODBIERANIE faktur przez KSeF dla WSZYSTKICH podatników VAT
 - 1 KWIETNIA 2026: Obowiązkowe WYSTAWIANIE w KSeF dla POZOSTAŁYCH przedsiębiorców
-- Do końca 2026: wyjątek dla firm, których sprzedaż na fakturach nie przekracza 10 000 PLN brutto miesięcznie (bez faktur dla konsumentów)
 - 1 STYCZNIA 2027: Pełny obowiązek dla WSZYSTKICH, także przy sprzedaży do 10 000 PLN miesięcznie i dla faktur z kas fiskalnych; od tego dnia w przelewie za fakturę z KSeF czynny podatnik VAT podaje numer KSeF albo identyfikator zbiorczy
 - 1 STYCZNIA 2028: Kary pieniężne za naruszenie obowiązków KSeF
 
@@ -73,10 +72,8 @@ Jak działa:
 
 Wyjątki od KSeF:
 - Faktury dla konsumentów (B2C): nie muszą iść do KSeF, można je tam wystawiać dobrowolnie
-- Paragony z NIP do 450 PLN (uproszczone faktury) -- dotychczasowa forma do 31.12.2026
-- Faktury z kas fiskalnych -- do 31.12.2026
+- Paragon z NIP do 450 PLN: od 1.01.2027 nie jest fakturą, firmie wystawiasz fakturę w KSeF
 - Bilety jednorazowe na przewóz osób i przejazd autostradą płatną
-- Firmy ze sprzedażą na fakturach do 10 000 PLN brutto miesięcznie: tylko do 31.12.2026
 
 Nowe struktury: Od 1.02.2026 obowiązują JPK_V7M(3) i JPK_V7K(3) dostosowane do KSeF.
 Księga lub ewidencja przychodów w JPK (JPK_PKPIR, JPK_EWP): kto składa JPK_V7M, prowadzi ją elektronicznie od 2026 i pierwszy raz wysyła po zakończeniu roku, w terminie zeznania PIT za 2026 (do 30.04.2027). Pozostali prowadzą ją elektronicznie od 1.01.2027, a wysyłają od 2028.
@@ -130,32 +127,32 @@ Terminy PIT:
 - CIT estoński: podatek przy wypłacie zysku, dla spółek, których wspólnikami są tylko osoby fizyczne, bez limitu przychodów
 - Termin: CIT-8 do 31 marca za poprzedni rok
 
-=== ZUS DLA FIRM 2026 ===
+=== ZUS DLA FIRM 2027 ===
 
 Terminy ZUS:
 - Do 5. dnia: jednostki budżetowe
 - Do 15. dnia: sp. z o.o., S.A., spółdzielnie
 - Do 20. dnia: JDG, samozatrudnieni, podmioty bez osobowości prawnej
 
-Składki ZUS 2026 (pełne, JDG):
-- Podstawa wymiaru: 5 652 PLN (60% prognozowanego przeciętnego)
-- Społeczne + FP: 1 926,76 PLN/mies.
-- Zdrowotna (min.): 432,54 PLN/mies. (9% od min. 4 806 PLN). Skala: 9% dochodu, liniowy: 4,9%. Ryczałt w 2026: 498,35 PLN przy przychodzie do 60 000 PLN, 830,58 PLN do 300 000 PLN, 1 495,04 PLN powyżej
-- RAZEM minimum: ~2 359 PLN/mies.
+Składki ZUS 2027 (pełne, JDG):
+- Podstawa wymiaru: 6 019,80 PLN (60% prognozowanego przeciętnego 10 033 PLN)
+- Społeczne + FP: 2 052,15 PLN/mies.
+- Zdrowotna (min.): od lutego 2027 445,50 PLN/mies. (9% od min. 4 950 PLN), za styczeń 2027 jeszcze 432,54 PLN. Kwoty ryczałtu na 2027 ZUS poda po komunikacie GUS w styczniu. Skala: 9% dochodu, liniowy: 4,9%. Ryczałt w 2026: 498,35 PLN przy przychodzie do 60 000 PLN, 830,58 PLN do 300 000 PLN, 1 495,04 PLN powyżej
+- RAZEM minimum: ~2 498 PLN/mies.
 
 Preferencyjny ZUS (24 mies.):
-- Podstawa: 1 441,80 PLN (30% minimalnej krajowej)
-- Społeczne: 456,18 PLN/mies.
-- Zdrowotna: 432,54 PLN (pełna -- ulga NIE obejmuje zdrowotnej)
-- RAZEM: ~889 PLN/mies.
+- Podstawa: 1 485 PLN (30% minimalnej krajowej)
+- Społeczne: 469,85 PLN/mies.
+- Zdrowotna: 445,50 PLN od lutego 2027 (pełna, ulga NIE obejmuje zdrowotnej)
+- RAZEM: ~915 PLN/mies.
 
 Ulga na start (6 mies.):
 - Społeczne: 0 PLN
-- Zdrowotna: 432,54 PLN
-- RAZEM: ~433 PLN/mies.
+- Zdrowotna: 445,50 PLN od lutego 2027
+- RAZEM: ~446 PLN/mies.
 
 Wakacje składkowe:
-- 1 miesiąc/rok bez składek społecznych (oszczędność ~1 927 PLN)
+- 1 miesiąc/rok bez składek społecznych (oszczędność ~2 052 PLN)
 - Zdrowotna NIE jest zwolniona
 - Wniosek RWS: w miesiącu POPRZEDZAJĄCYM wybrany miesiąc
 - Warunki: mikroprzedsiębiorca, CEIDG, max 10 ubezpieczonych (wliczając siebie), przychód do 2 mln EUR

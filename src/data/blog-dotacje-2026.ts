@@ -49,7 +49,7 @@ export const WPISY_DOTACJE_2026: BlogPost[] = [
     tytulSeo: '10 największych dotacji dla firm w 2026',
     description: 'Ranking 10 naborów dla firm z listopada 2026 według budżetu: Ścieżka SMART 500 mln zł, kredyt dual-use 400 mln zł i programy regionalne. Każdy fakt ze źródłem.',
     date: '2026-11-06',
-    zmiana: '2026-12-26',
+    zmiana: '2027-01-01',
     author: 'Zespół wezmezadarmo',
     readingMinutes: 9,
     tags: ['dotacje dla firm 2026', 'największe dotacje', 'Ścieżka SMART', 'kredyt dual-use', 'FENG', 'nabory listopad 2026', 'dofinansowanie dla MŚP'],
@@ -60,13 +60,13 @@ Kolejność wyznacza budżet naboru, czyli pula pieniędzy na wszystkie projekty
 
 Do rankingu bierzemy nabory, w których wnioski przyjmowane są w listopadzie 2026 i które ministerstwo oznacza jako nabory dla przedsiębiorców. Zostają tylko te, których celem jest rozwój samej firmy: badania, inwestycje, produkcja, cyfryzacja albo kompetencje kadr. Pomijamy infrastrukturę publiczną, mieszkania, usługi społeczne i szkoły, a także nabory bez opublikowanego ogłoszenia.
 
-Listę, budżety i terminy bierzemy z zestawienia Ministerstwa Funduszy i Polityki Regionalnej z 4.11.2026: [Nabory z Funduszy Europejskich w listopadzie 2026 roku](${Z.mfiprListopad}). Stan na 26.12.2026: wnioski nadal przyjmują nabory nr 1, 2, 3 i 9, pozostałe są zakończone. Według ministerstwa w listopadzie trwały 152 konkursy, w tym 15 z programów krajowych na prawie 1,7 mld zł i 122 z programów regionalnych na ponad 3 mld zł. Sprawdzone ${SPRAWDZONO}.
+Listę, budżety i terminy bierzemy z zestawienia Ministerstwa Funduszy i Polityki Regionalnej z 4.11.2026: [Nabory z Funduszy Europejskich w listopadzie 2026 roku](${Z.mfiprListopad}). Stan na 1.01.2027: wnioski nadal przyjmują nabory nr 2, 3 i 9, pozostałe są zakończone. Według ministerstwa w listopadzie trwały 152 konkursy, w tym 15 z programów krajowych na prawie 1,7 mld zł i 122 z programów regionalnych na ponad 3 mld zł. Sprawdzone ${SPRAWDZONO}.
 
 ## 1. Ścieżka SMART dla MŚP: 500 mln zł
 
  • Na co: prace badawczo-rozwojowe (B+R), które prowadzą do nowego produktu albo nowego procesu w firmie.
  • Kto: mikro, małe i średnie przedsiębiorstwa z działalnością zarejestrowaną w Polsce.
- • Termin: od 29.10.2026 do 29.12.2026, w ostatnim dniu do godz. 16:00.
+ • Termin: od 29.10.2026 do 29.12.2026, w ostatnim dniu do godz. 16:00. Nabór zakończony. Następny nabór PARP, na wdrożenie wyników prac B+R: od 21.01.2027 do 16.03.2027.
  • Instytucja: Polska Agencja Rozwoju Przedsiębiorczości (PARP), program FENG.
 
 Na jeden projekt można dostać do 50 mln zł, a koszty prac B+R muszą wynosić co najmniej 3 mln zł. Źródło: [ogłoszenie naboru PARP](${Z.smartOgloszenie}), sprawdzone ${SPRAWDZONO}. Więcej: [Ścieżka SMART 2026 dla MŚP](/blog/sciezka-smart-2026-dotacja-dla-msp).
@@ -199,11 +199,11 @@ Wszystkie sprawdzone ${SPRAWDZONO}. Terminy naborów sprawdzone ponownie 26.12.2
 
   {
     slug: 'sciezka-smart-2026-dotacja-dla-msp',
-    title: 'Ścieżka SMART 2026 dla MŚP: 500 mln zł na prace B+R, wnioski do 29 grudnia',
+    title: 'Ścieżka SMART 2026 dla MŚP: 500 mln zł na prace B+R, nabór zakończony 29 grudnia',
     tytulSeo: 'Ścieżka SMART 2026 dla MŚP: 500 mln zł na B+R',
-    description: 'Ścieżka SMART 2026 dla MŚP: 500 mln zł, do 50 mln zł na projekt, dofinansowanie 35-80%, wnioski od 29.10 do 29.12.2026 w systemie PARP. Kto może i na co.',
+    description: 'Ścieżka SMART 2026 dla MŚP: 500 mln zł, do 50 mln zł na projekt, dofinansowanie 35-80%, nabór zakończony 29.12.2026. Kto może i na co.',
     date: '2026-11-06',
-    zmiana: '2026-12-26',
+    zmiana: '2027-01-01',
     author: 'Zespół wezmezadarmo',
     readingMinutes: 5,
     tags: ['Ścieżka SMART 2026', 'dotacja na B+R', 'PARP nabór', 'FENG dla MŚP', 'dotacje dla firm 2026', 'prace badawczo-rozwojowe dotacja'],
@@ -216,7 +216,7 @@ Budżet naboru to 500 mln zł. To największy nabór dla firm w listopadzie 2026
 
 ## Termin naboru Ścieżka SMART 2026
 
-Wnioski przyjmowane są od 29 października 2026 do 29 grudnia 2026, w ostatnim dniu do godz. 16:00. Składa się je w Lokalnym Systemie Informatycznym PARP. PARP ogłosił nabór 29.09.2026. Następny nabór, na wdrożenie wyników prac B+R: od 21 stycznia do 16 marca 2027, budżet 500 mln zł ([PARP](https://www.parp.gov.pl/component/content/article/91691:500-mln-zl-na-komercjalizacje-innowacji-parp-oglasza-nowy-nabor-do-sciezki-smart), sprawdzone 26.12.2026). Źródło: [ogłoszenie naboru PARP (PDF)](${Z.smartOgloszenie}).
+Nabór zakończony. Wnioski przyjmowano od 29 października 2026 do 29 grudnia 2026, w ostatnim dniu do godz. 16:00. Składało się je w Lokalnym Systemie Informatycznym PARP. PARP ogłosił nabór 29.09.2026. Następny nabór, na wdrożenie wyników prac B+R: od 21 stycznia do 16 marca 2027, budżet 500 mln zł ([PARP](https://www.parp.gov.pl/component/content/article/91691:500-mln-zl-na-komercjalizacje-innowacji-parp-oglasza-nowy-nabor-do-sciezki-smart), sprawdzone 26.12.2026). Źródło: [ogłoszenie naboru PARP (PDF)](${Z.smartOgloszenie}).
 
 ## Kto może dostać dofinansowanie
 
@@ -259,7 +259,7 @@ Wszystkie sprawdzone ${SPRAWDZONO}. Termin naboru sprawdzony ponownie 26.12.2026
     faq: [
       {
         pytanie: 'Do kiedy można złożyć wniosek w Ścieżce SMART?',
-        odpowiedz: 'Do 29 grudnia 2026, do godz. 16:00. Nabór ruszył 29 października 2026.',
+        odpowiedz: 'Nabór zakończył się 29 grudnia 2026 o godz. 16:00. Następny nabór PARP, na wdrożenie wyników prac B+R, potrwa od 21 stycznia do 16 marca 2027.',
       },
       {
         pytanie: 'Czy mogę złożyć wniosek bez prac B+R?',

@@ -55,14 +55,14 @@ Do 20. dnia: przedsiębiorcy za siebie, JDG, podmioty bez osobowości prawnej
 Jeśli termin przypada na sobotę, niedzielę albo święto, przesuwa się na najbliższy dzień roboczy.
 Przesunięcia w 2027: do 20. dnia: 22.02, 22.03, 21.06, 22.11; do 15. dnia: 17.05, 16.08; do 5. dnia: 7.06, 6.09, 6.12
 
-=== TERMINY ROCZNE 2026 ===
+=== TERMINY ROCZNE 2027 ===
 
 31 STYCZNIA: PIT-11 do urzędu skarbowego (elektronicznie)
-2 LUTEGO: PIT-11 do urzędu (31.01 = sobota, przesunięty)
-2 MARCA: PIT-11 do pracownika (28.02 = sobota, przesunięty)
-31 MARCA: CIT-8 za 2025 + wpłata podatku; IFT-2R, CIT-RB
+1 LUTEGO: PIT-11 do urzędu (31.01 = niedziela, przesunięty)
+1 MARCA: PIT-11 do pracownika (28.02 = niedziela, przesunięty)
+31 MARCA: CIT-8 za 2026 + wpłata podatku; IFT-2R, CIT-RB
 31 MARCA: Sporządzenie sprawozdania finansowego (3 mies. od dnia bilansowego)
-30 KWIETNIA: PIT roczny za 2025 (PIT-36, PIT-37, PIT-28, PIT-36L, PIT-38, PIT-39)
+30 KWIETNIA: PIT roczny za 2026 (PIT-36, PIT-37, PIT-28, PIT-36L, PIT-38, PIT-39); w tym samym terminie JPK_PKPIR albo JPK_EWP za 2026, jeśli składasz JPK_V7M
 30 CZERWCA: Zatwierdzenie sprawozdania finansowego
 15 LIPCA: Złożenie sprawozdania do KRS (15 dni od zatwierdzenia)
 
@@ -71,7 +71,6 @@ Przesunięcia w 2027: do 20. dnia: 22.02, 22.03, 21.06, 22.11; do 15. dnia: 17.0
 1 LUTEGO 2026: Obowiązkowe WYSTAWIANIE w KSeF dla firm z obrotem > 200 mln PLN (2024)
 1 LUTEGO 2026: Obowiązkowe ODBIERANIE faktur w KSeF dla WSZYSTKICH podatników VAT
 1 KWIETNIA 2026: Obowiązkowe WYSTAWIANIE w KSeF dla POZOSTAŁYCH przedsiębiorców
-Do końca 2026: wyjątek dla firm, których sprzedaż na fakturach nie przekracza 10 000 PLN brutto miesięcznie (bez faktur dla konsumentów)
 1 STYCZNIA 2027: Pełny obowiązek dla WSZYSTKICH, łącznie z mikrofirmami i fakturami z kas fiskalnych; numer KSeF w przelewach czynnych podatników VAT
 1 STYCZNIA 2028: Kary pieniężne za naruszenie obowiązków KSeF
 
@@ -103,7 +102,7 @@ Zasiłek pogrzebowy: 12 MIESIĘCY od daty śmierci
 
 KFS: nabory w PUP wg harmonogramów powiatowych (luty-kwiecień głównie)
 PARP FENG Ścieżka SMART (wdrożeniowe MŚP): 21.01 - 16.03.2027 (do 16:00), pula 500 mln PLN
-PARP FENG Ścieżka SMART (B+R): 29.10 -- 29.12.2026
+PARP FENG Ścieżka SMART (B+R, MŚP): nabór zakończony 29.12.2026; konsorcja w NCBR do 29.01.2027 (do 16:00)
 PARP pożyczka na cyfrową i zieloną transformację (2,5 - 15 mln PLN): 2.11.2026 - 31.03.2029
 Czyste Powietrze: nabór CIĄGŁY
 PFRON Aktywny Samorząd Moduł I (A-D): 1.03 - 31.08.2026 (zakończony)
@@ -138,7 +137,7 @@ Czynny żal (podatki):
 
 PIT korekta: do 5 LAT od końca roku, w którym minął termin płatności podatku; od 1.10.2026 korekta z nadpłatą powyżej 10 000 PLN wymaga pisemnego uzasadnienia
 - PIT za 2025: korekta do 31.12.2031
-- PIT za 2020: korekta do 31.12.2026 (ostatni moment!)
+- PIT za 2021: korekta do 31.12.2027 (ostatni rok; za 2020 termin minął 31.12.2026)
 - Obniżone odsetki (50% stawki): korekta w 6 miesięcy od terminu złożenia zeznania + zapłata w 7 dni (za 2025 termin minął 30.10.2026)
 
 Przedawnienie zobowiązań podatkowych: 5 LAT od końca roku, w którym upłynął termin płatności
@@ -152,7 +151,7 @@ PODATKI:
 - Czynny żal: jeśli złożysz korektę/deklarację PRZED kontrolą -- unikasz kary
 
 ZUS:
-- Spóźnione składki: odsetki; ubezpieczenie chorobowe trwa dalej, ale przy długu ponad 1% płacy minimalnej (48,06 PLN w 2026) zasiłek dostaniesz dopiero po spłacie całości, najpóźniej w 6 miesięcy
+- Spóźnione składki: odsetki; ubezpieczenie chorobowe trwa dalej, ale przy długu ponad 1% płacy minimalnej (49,50 PLN w 2027) zasiłek dostaniesz dopiero po spłacie całości, najpóźniej w 6 miesięcy
 - Brak zgłoszenia do ubezpieczeń: grzywna do 46 000 PLN
 
 ŚWIADCZENIA:

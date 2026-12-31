@@ -202,7 +202,7 @@ export const PROGRAMS: B2BProgram[] = [
     voivodeships: ['all'],
     url: 'https://www.parp.gov.pl/component/grants/grants/sciezka-smart---nabor-projektow-dotyczacych-wdrozenia-wynikow-prac-b-r',
     lastVerified: '2026-12-26',
-    notes: 'Nabór wdrożeniowy Ścieżki SMART dla MŚP (FENG.01.01-IP.02-001/27) jest ogłoszony: wnioski od 21.01 do 16.03.2027 do godz. 16:00, pula 500 mln zł, przez system LSI PARP. Nabór B+R dla MŚP trwa do 29.12.2026 (pula 500 mln zł), osobna pozycja w bazie.',
+    notes: 'Nabór wdrożeniowy Ścieżki SMART dla MŚP (FENG.01.01-IP.02-001/27) jest ogłoszony: wnioski od 21.01 do 16.03.2027 do godz. 16:00, pula 500 mln zł, przez system LSI PARP. Nabór B+R dla MŚP trwał do 29.12.2026, osobna pozycja w bazie.',
   },
   {
     id: 'parp-rozw-kompetencji',
@@ -376,7 +376,7 @@ export const PROGRAMS: B2BProgram[] = [
   },
   {
     id: 'arimir-restrukturyzacja',
-    name: 'ARiMR: Rozwój małych gospodarstw rolnych (Premia) [BRAK NABORU W 2026]',
+    name: 'ARiMR: Rozwój małych gospodarstw rolnych (Premia)',
     institution: 'Agencja Restrukturyzacji i Modernizacji Rolnictwa (ARiMR)',
     category: 'arimir',
     status: 'closed',
@@ -460,7 +460,7 @@ export const PROGRAMS: B2BProgram[] = [
     id: 'feng-sciezka-smart-br',
     name: 'FENG 1.1 - Ścieżka SMART (B+R MŚP, nabór 2026)',
     institution: 'PARP',
-    category: 'feng', status: 'open',
+    category: 'feng', status: 'closed',
     openDate: '2026-10-29', closeDate: '2026-12-29', nextOpenExpected: null,
     maxAmountPLN: 50000000,
     maxAmountDesc: 'Projekty B+R MŚP, min. 3 mln zł kosztów B+R. Pula naboru 500 mln zł.',
@@ -468,7 +468,7 @@ export const PROGRAMS: B2BProgram[] = [
     voivodeships: ['all'],
     url: 'https://www.parp.gov.pl/component/content/article/91275:500-mln-zl-na-projekty-b-r-rusza-nowa-edycja-sciezki-smart',
     lastVerified: '2026-12-26',
-    notes: 'Nabór FENG.01.01-IP.02-003/26: 29.10-29.12.2026, pula 500 mln zł. Wymagana innowacja co najmniej w skali kraju. Poprzednia runda B+R 26.02-31.03.2026 zakończona.',
+    notes: 'Nabór B+R FENG.01.01-IP.02-003/26 trwał 29.10-29.12.2026 i jest zakończony. Następny nabór PARP dla MŚP dotyczy wdrożenia wyników prac B+R (FENG.01.01-IP.02-001/27): wnioski 21.01-16.03.2027, pula 500 mln zł, do 50 mln zł na projekt, min. 3 mln zł kosztów wdrożenia.',
   },
   {
     id: 'feng-step-cleantech',

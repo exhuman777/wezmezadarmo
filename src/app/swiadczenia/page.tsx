@@ -279,7 +279,7 @@ export default function SwiadczeniaPage() {
 
       {/* Stopka listy */}
       <div className="sw-stopka">
-        <p>{allBenefits.length} świadczeń w bazie · aktualizacja: grudzień 2026</p>
+        <p>{allBenefits.length} świadczeń w bazie · aktualizacja: styczeń 2027</p>
         <p>Informacje orientacyjne. Zawsze weryfikuj na stronach źródłowych.</p>
         <p>
           <Link href="/">Strona główna</Link>

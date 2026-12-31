@@ -39,7 +39,7 @@ export default function DotacjePage() {
         <h2>Największe nabory z listopada 2026</h2>
         <ul className="linki">
           <li><Link href="/blog/najwieksze-dotacje-dla-firm-2026"><span>10 największych dotacji dla firm<small>Ranking według budżetu naboru, z linkami do ogłoszeń.</small></span><span aria-hidden="true">→</span></Link></li>
-          <li><Link href="/blog/sciezka-smart-2026-dotacja-dla-msp"><span>Ścieżka SMART dla MŚP<small>500 mln zł na prace B+R, wnioski do 29.12.2026.</small></span><span aria-hidden="true">→</span></Link></li>
+          <li><Link href="/blog/sciezka-smart-2026-dotacja-dla-msp"><span>Ścieżka SMART dla MŚP<small>500 mln zł na prace B+R, nabór zakończony. Następny, na wdrożenie wyników B+R: od 21.01.2027 do 16.03.2027.</small></span><span aria-hidden="true">→</span></Link></li>
           <li><Link href="/blog/kredyt-dual-use-bgk-2026"><span>Kredyt dual-use z BGK<small>400 mln zł dla MŚP, wnioski do 28.01.2027.</small></span><span aria-hidden="true">→</span></Link></li>
           <li><Link href="/blog/digit-arp-dotacja-na-cyfryzacje-2026"><span>Dig.IT na cyfryzację produkcji<small>Grant do 850 000 zł, nabór zakończony 7.12.2026.</small></span><span aria-hidden="true">→</span></Link></li>
         </ul>

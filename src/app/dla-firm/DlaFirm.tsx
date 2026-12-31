@@ -150,7 +150,7 @@ export default function DlaFirmPage() {
       </section>
 
       <section className="prosta-blok" style={{ padding: '32px 0 0' }}>
-        <h2>Dotacje dla firm w 2026</h2>
+        <h2>Dotacje dla firm</h2>
         <p className="pod">Największe nabory z listopada 2026 według budżetu, każdy z linkiem do ogłoszenia.</p>
         <ul className="linki">
           <li><a href="/blog/najwieksze-dotacje-dla-firm-2026"><span>10 największych dotacji dla firm<small>Ranking według budżetu naboru, źródło MFiPR.</small></span><span aria-hidden="true">→</span></a></li>

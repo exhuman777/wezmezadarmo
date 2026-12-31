@@ -89,8 +89,8 @@ Agent: Wakacje składkowe to możliwość zwolnienia z 1 miesiąca składek spo�
 Np. jeśli chcesz zwolnienie w lipcu -- złóż RWS do końca CZERWCA.
 
 Kto może: mikroprzedsiębiorca (CEIDG, max 10 ubezpieczonych łącznie z Tobą, przychód do 2 mln EUR).
-Oszczędność: ok. 1 927 PLN (pełny ZUS) lub ok. 456 PLN (preferencyjny).
-UWAGA: zdrowotna NIE jest zwolniona -- nadal płacisz 432,54 PLN.
+Oszczędność: ok. 2 052 PLN (pełny ZUS) lub ok. 470 PLN (preferencyjny).
+UWAGA: zdrowotna NIE jest zwolniona -- nadal płacisz co najmniej 445,50 PLN (od lutego 2027).
 
 Wniosek RWS składasz przez eZUS (elektronicznie).
 Zweryfikuj na stronach źródłowych.

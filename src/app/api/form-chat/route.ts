@@ -27,7 +27,7 @@ Kto składa ZAS-53: osoba prowadząca działalność, osoba z nią współpracuj
 Podstawowe dokumenty: zaświadczenie lekarskie e-ZLA (wystawione elektronicznie przez lekarza), PESEL, dane płatnika składek (NIP, REGON).
 Termin złożenia: do 6 miesięcy od ostatniego dnia okresu, za który przysługuje zasiłek. Potem roszczenie się przedawnia.
 Wysokość zasiłku: zazwyczaj 80% podstawy wymiaru (średni przychód z 12 miesięcy po odjęciu składek społecznych). 100% przy wypadku przy pracy, wypadku w drodze do pracy lub z pracy, chorobie zawodowej, w ciąży i dla dawców komórek, tkanek i narządów. Pobyt w szpitalu nie zmienia stawki.
-Okres zasiłku: do 182 dni, do 270 dni przy gruźlicy lub w ciąży. Po ustaniu ubezpieczenia zwykle do 91 dni.
+Okres zasiłku: do 182 dni, do 270 dni przy gruźlicy lub w ciąży. Po ustaniu ubezpieczenia zwykle do 91 dni. Od 1 stycznia 2027 r. okres jest jeden, niezależnie od liczby tytułów ubezpieczenia chorobowego.
 Identyfikator płatnika: NIP, a jeśli płatnik go nie ma, REGON, a jeśli nie ma także REGON, PESEL.
 Numer konta: można podać, jeśli chcesz otrzymać wypłatę bezpośrednio na konto (opcjonalne).
 Gdzie złożyć: w ZUS, na papierze albo przez eZUS.`,

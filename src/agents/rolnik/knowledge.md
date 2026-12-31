@@ -135,5 +135,5 @@ JAK UBIEGAĆ SIĘ O ZASIŁEK CHOROBOWY KRUS:
 - Emerytura rolnicza KRUS: część składkowa + część uzupełniająca
 - Renta rolnicza z tytułu niezdolności do pracy w gospodarstwie
 - Zasiłek macierzyński KRUS: 1000 PLN/mies. przez 52 tygodnie (do 71 przy wieloraczkach), dla ubezpieczonych emerytalno-rentowo w KRUS, wniosek SR-24A w ciągu 3 miesięcy od porodu
-- Renta rodzinna KRUS: po śmierci ubezpieczonego rolnika. Można ją łączyć z własną emeryturą lub rentą (renta wdowia): 100% jednego świadczenia i 15% drugiego, od 1.01.2027 25% drugiego (podwyżka bez wniosku)
+- Renta rodzinna KRUS: po śmierci ubezpieczonego rolnika. Można ją łączyć z własną emeryturą lub rentą (renta wdowia): 100% jednego świadczenia i 25% drugiego (do 31.12.2026 było 15%)
 - Domownicy w KRUS: osoby pomagające stale w gospodarstwie

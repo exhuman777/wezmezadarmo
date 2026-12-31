@@ -106,7 +106,7 @@ Częste błędy:
 PDF: NIE na stronie. Druk Z-12 pobierz z zus.pl albo wypełnij w eZUS
 
 === Gmina NSR-5 (Świadczenie pielęgnacyjne) ===
-Cel: 3 386 PLN/mies. (od 1.01.2027: 3 488 PLN/mies.) dla opiekuna dziecka z niepełnosprawnością
+Cel: 3 488 PLN/mies. dla opiekuna dziecka z niepełnosprawnością
 Kto: rodzic, opiekun faktyczny, rodzina zastępcza
 WAŻNE: od 2024 opiekun MOŻE pracować (nowe zasady)! Stare zasady (rezygnacja z pracy) też mogą obowiązywać jeśli pobierasz świadczenie od przed 2024
 Gdzie: urząd gminy (wydział świadczeń) lub MOPS/GOPS
