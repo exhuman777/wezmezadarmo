@@ -3,7 +3,7 @@ import { Benefit } from '../types';
 export const SENIOR: Benefit[] = [
   {
     id: 'opieka-75-plus', nazwa: 'Program Opieka 75+',
-    opis: 'Program Opieka 75+ zapewnia bezpłatne lub częściowo odpłatne usługi opiekuńcze w domu dla seniorów w gminach do 60 000 mieszkańców. Opiekun przychodzi do domu i pomaga w codziennych czynnościach: zakupy, gotowanie, sprzątanie, higiena osobista, pomoc w kontaktach z lekarzem. Koszt godziny usługi ustalany przez gminę (ok. 30-50 PLN/h), a program zaleca gminom, żeby nie pobierały opłat przy dochodzie do 250% kryterium dochodowego (2525 PLN osoba samotnie gospodarująca, 2057,50 PLN/os. w rodzinie). Powyżej tego progu odpłatność ustalana wg uchwały gminy. Procedura: wniosek w GOPS/MOPS, wywiad środowiskowy w domu, decyzja administracyjna o zakresie i odpłatności usług. Częsty błąd: mieszkańcy dużych miast (powyżej 60 000 mieszkańców) szukają tego programu. Duże miasta mają odrębne programy usług opiekuńczych, o które trzeba pytać w miejskim MOPS. Praktyczna rada: nie każda gmina przystąpiła do programu, zadzwoń do GOPS i zapytaj wprost. Edycja 2026 kończy się 31 grudnia 2026, a edycji 2027 do 26 grudnia 2026 nie ogłoszono. Zwykłe usługi opiekuńcze z pomocy społecznej gmina organizuje niezależnie od tego programu.',
+    opis: 'Program Opieka 75+ zapewnia bezpłatne lub częściowo odpłatne usługi opiekuńcze w domu dla seniorów w gminach do 60 000 mieszkańców. Opiekun przychodzi do domu i pomaga w codziennych czynnościach: zakupy, gotowanie, sprzątanie, higiena osobista, pomoc w kontaktach z lekarzem. Koszt godziny usługi ustalany przez gminę (ok. 30-50 PLN/h), a program zaleca gminom, żeby nie pobierały opłat przy dochodzie do 250% kryterium dochodowego (2525 PLN osoba samotnie gospodarująca, 2057,50 PLN/os. w rodzinie). Powyżej tego progu odpłatność ustalana wg uchwały gminy. Procedura: wniosek w GOPS/MOPS, wywiad środowiskowy w domu, decyzja administracyjna o zakresie i odpłatności usług. Częsty błąd: mieszkańcy dużych miast (powyżej 60 000 mieszkańców) szukają tego programu. Duże miasta mają odrębne programy usług opiekuńczych, o które trzeba pytać w miejskim MOPS. Praktyczna rada: nie każda gmina przystąpiła do programu, zadzwoń do GOPS i zapytaj wprost. Edycja 2026 zakończyła się 31 grudnia 2026, a edycji 2027 do 28 grudnia 2026 nie ogłoszono. Zwykłe usługi opiekuńcze z pomocy społecznej gmina organizuje niezależnie od tego programu.',
     kategoria: 'SENIOR',
     kwota: 'bezpłatne lub częściowo odpłatne usługi opiekuńcze (koszt godziny ustala gmina, ok. 30-50 PLN/h)',
     kwotaMin: 0, kwotaMax: 0,
@@ -36,12 +36,12 @@ export const SENIOR: Benefit[] = [
       odwolanie: 'Odwołanie do Samorządowego Kolegium Odwoławczego w ciągu 14 dni od decyzji',
     },
     zrodloUrl: 'https://www.gov.pl/web/rodzina/program-opieka-75-na-rok-2026',
-    zrodloNazwa: 'Ministerstwo Rodziny', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'Ministerstwo Rodziny', dataWeryfikacji: '2027-01-01', dataWaznosci: '2027-01-31',
     warunekDodatkowy: 'Potrzebujesz pomocy w codziennych czynnościach, a Twoja gmina ma do 60 000 mieszkańców i jest w programie',
   },
   {
     id: 'korpus-wsparcia-seniorow', nazwa: 'Korpus Wsparcia Seniorów (Teleopieka)',
-    opis: 'Korpus Wsparcia Seniorów to program zapewniający osobom 60+ bezpłatną opaskę bezpieczeństwa z przyciskiem SOS, czujnikiem upadków i lokalizacją GPS, połączoną 24/7 z centrum interwencyjnym (Moduł II: Teleopieka). Wystarczy nacisnąć przycisk lub opaska wykryje upadek, a operator skontaktuje się głosowo i wezwie pomoc. Moduł I to usługi sąsiedzkie: zorganizowana pomoc sąsiadów w codziennych sprawach. Nie ma kryterium dochodowego, ale program jest dla osób 60+, które ze względu na zdrowie mają problem z samodzielnym funkcjonowaniem i nie mają wystarczającej pomocy bliskich. Opaskę finansuje gmina, z dofinansowaniem do 80% z budżetu państwa. Za usługi sąsiedzkie gmina może pobierać opłatę. Częsty błąd: założenie, że program działa w każdej gminie, gmina musi sama przystąpić, nie wszystkie to zrobiły. Praktyczna rada: zadzwoń do MOPS/GOPS i zapytaj, czy gmina przystąpiła. Jeśli nie, zgłoś zapotrzebowanie, im więcej seniorów pyta, tym większa szansa, że gmina przystąpi w następnym naborze. Edycja 2026 kończy się 31 grudnia 2026, a edycji 2027 do 26 grudnia 2026 nie ogłoszono. Część gmin zbiera już jednak zgłoszenia na 2027 rok, więc zapytaj w MOPS/GOPS.',
+    opis: 'Korpus Wsparcia Seniorów to program zapewniający osobom 60+ bezpłatną opaskę bezpieczeństwa z przyciskiem SOS, czujnikiem upadków i lokalizacją GPS, połączoną 24/7 z centrum interwencyjnym (Moduł II: Teleopieka). Wystarczy nacisnąć przycisk lub opaska wykryje upadek, a operator skontaktuje się głosowo i wezwie pomoc. Moduł I to usługi sąsiedzkie: zorganizowana pomoc sąsiadów w codziennych sprawach. Nie ma kryterium dochodowego, ale program jest dla osób 60+, które ze względu na zdrowie mają problem z samodzielnym funkcjonowaniem i nie mają wystarczającej pomocy bliskich. Opaskę finansuje gmina, z dofinansowaniem do 80% z budżetu państwa. Za usługi sąsiedzkie gmina może pobierać opłatę. Częsty błąd: założenie, że program działa w każdej gminie, gmina musi sama przystąpić, nie wszystkie to zrobiły. Praktyczna rada: zadzwoń do MOPS/GOPS i zapytaj, czy gmina przystąpiła. Jeśli nie, zgłoś zapotrzebowanie, im więcej seniorów pyta, tym większa szansa, że gmina przystąpi w następnym naborze. Edycja 2026 zakończyła się 31 grudnia 2026, a edycji 2027 do 28 grudnia 2026 nie ogłoszono. Część gmin zbiera już jednak zgłoszenia na 2027 rok, więc zapytaj w MOPS/GOPS.',
     kategoria: 'SENIOR',
     kwota: 'bezpłatna opaska bezpieczeństwa + dostęp do centrum interwencyjnego 24/7',
     kwotaMin: 0, kwotaMax: 0,
@@ -72,7 +72,7 @@ export const SENIOR: Benefit[] = [
       odwolanie: 'Usługi sąsiedzkie: odwołanie do Samorządowego Kolegium Odwoławczego w ciągu 14 dni od decyzji. Opaska: zasady ustala gmina, zapytaj w MOPS/GOPS',
     },
     zrodloUrl: 'https://www.gov.pl/web/rodzina/program-korpus-wsparcia-seniorow-na-rok-2026',
-    zrodloNazwa: 'Ministerstwo Rodziny', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'Ministerstwo Rodziny', dataWeryfikacji: '2027-01-01', dataWaznosci: '2027-01-31',
     warunekDodatkowy: 'Zdrowie utrudnia Ci samodzielne życie, bliscy nie mogą wystarczająco pomóc, a Twoja gmina jest w programie',
   },
   {

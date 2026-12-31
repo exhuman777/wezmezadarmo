@@ -1032,7 +1032,7 @@ DOKUMENTY:
 Kryterium dochodowe jest ustawowe: 45% minimalnego wynagrodzenia z 1 stycznia roku poprzedzajacego rok akademicki. 2025/2026: 1908,90 PLN, 2026/2027: 2099,70 PLN netto na osobe w rodzinie. Uczelnia nie moze go podwyzszyc.
 Uczelnia ustala w regulaminie wysokość stypendium, nie próg dochodu.
 
-W szczególnie uzasadnionych przypadkach (np. koszty studiów poza miejscem stałego zamieszkania, choroba lub niepełnosprawność w rodzinie) można dostać stypendium socjalne w zwiększonej wysokości, według regulaminu uczelni. Łącznie ze stypendium rektora najwyżej 3667 PLN miesięcznie.
+W szczególnie uzasadnionych przypadkach (np. koszty studiów poza miejscem stałego zamieszkania, choroba lub niepełnosprawność w rodzinie) można dostać stypendium socjalne w zwiększonej wysokości, według regulaminu uczelni. Łącznie ze stypendium rektora najwyżej 3777,20 PLN miesięcznie (38% wynagrodzenia profesora, od 1.01.2027).
 
 Stypendium moze byc laczone z: stypendium rektora, stypendium ministra, zapomoga.
 NIE MOZE byc laczone z: jednolitym stypendium socjalnym z innej uczelni (nie mozna pobierac z dwoch uczelni jednoczesnie).
@@ -1244,7 +1244,7 @@ Uslugi opiekuncze: pomoc w codziennych czynnosci (sprzatanie, gotowanie, zakupy,
 
 Program zaleca gminom brak opłat przy dochodzie do 250% kryterium dochodowego: 2525 PLN osoba samotnie gospodarująca, 2057,50 PLN na osobę w rodzinie.
 Powyżej tego progu opłatę ustala gmina w swojej uchwale.
-Edycja 2026 trwa do 31 grudnia 2026, edycji 2027 do 26 grudnia 2026 nie ogłoszono.
+Edycja 2026 zakończyła się 31 grudnia 2026, edycji 2027 do 28 grudnia 2026 nie ogłoszono.
 `,
     zrodlo: 'https://www.gov.pl/web/rodzina/program-opieka-75-na-rok-2026 -- pobrano 2026-05-13',
   },

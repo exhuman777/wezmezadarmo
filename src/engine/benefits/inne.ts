@@ -157,7 +157,7 @@ export const INNE: Benefit[] = [
       odwolanie: 'Nie dotyczy, program dobrowolny',
     },
     zrodloUrl: 'https://www.gov.pl/web/sport/we-wrzesniu-ruszaja-regionalne-czeki-turystyczne-wsparcie-dla-turystyki-na-wschodzie-polski',
-    zrodloNazwa: 'Ministerstwo Sportu', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'Ministerstwo Sportu', dataWeryfikacji: '2027-01-01', dataWaznosci: '2027-01-31',
     zakonczony: true,
   },
   {

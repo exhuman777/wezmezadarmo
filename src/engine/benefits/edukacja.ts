@@ -3,7 +3,7 @@ import { Benefit } from '../types';
 export const EDUKACJA: Benefit[] = [
   {
     id: 'stypendium-socjalne', nazwa: 'Stypendium socjalne',
-    opis: 'Stypendium socjalne to comiesięczne wsparcie dla studentów z rodzin o niskich dochodach. Próg w roku akademickim 2026/2027: 2099,70 PLN netto na osobę w rodzinie (45% minimalnego wynagrodzenia z 1.01.2025; w 2025/2026 było 1908,90 PLN). Próg jest ustawowy, uczelnia nie może go podwyższyć. Kwota 1000-2500 PLN/mies. przez 10 miesięcy (zależy od uczelni i poziomu dochodu). Przy dochodzie do 823 PLN/os. wymagane zaświadczenie z ośrodka pomocy społecznej o korzystaniu ze świadczeń z pomocy społecznej, bez niego uczelnia odmówi stypendium. Łączna kwota stypendium socjalnego + rektora nie może przekroczyć 3667 PLN/mies. Nie można pobierać na dwóch kierunkach jednocześnie. Wniosek na początku semestru w dziekanacie lub biurze stypendialnym.',
+    opis: 'Stypendium socjalne to comiesięczne wsparcie dla studentów z rodzin o niskich dochodach. Próg w roku akademickim 2026/2027: 2099,70 PLN netto na osobę w rodzinie (45% minimalnego wynagrodzenia z 1.01.2025; w 2025/2026 było 1908,90 PLN). Próg jest ustawowy, uczelnia nie może go podwyższyć. Kwota 1000-2500 PLN/mies. przez 10 miesięcy (zależy od uczelni i poziomu dochodu). Przy dochodzie do 823 PLN/os. wymagane zaświadczenie z ośrodka pomocy społecznej o korzystaniu ze świadczeń z pomocy społecznej, bez niego uczelnia odmówi stypendium. Łączna kwota stypendium socjalnego + rektora nie może przekroczyć 3777,20 PLN/mies. Nie można pobierać na dwóch kierunkach jednocześnie. Wniosek na początku semestru w dziekanacie lub biurze stypendialnym.',
     kategoria: 'EDUKACJA',
     kwota: '1000-2500 PLN miesięcznie (zależy od uczelni)', kwotaMin: 1000, kwotaMax: 2500,
     czestotliwosc: 'miesięcznie (10 miesięcy w roku akademickim)',
@@ -31,18 +31,18 @@ export const EDUKACJA: Benefit[] = [
       terminRealizacji: '30 dni od złożenia kompletnego wniosku',
       pulapki: [
         'Próg dochodowy 2099,70 PLN netto na osobę w 2026/2027 (45% minimalnego wynagrodzenia z 1.01.2025), uczelnia nie może go podwyższyć',
-        'Łączna kwota stypendium socjalnego i rektora nie może przekroczyć 3667 PLN miesięcznie',
+        'Łączna kwota stypendium socjalnego i rektora nie może przekroczyć 3777,20 PLN miesięcznie',
         'Przy dochodzie do 823 PLN na osobę musisz dołączyć zaświadczenie z ośrodka pomocy społecznej',
         'Termin składania wniosków ustala uczelnia, zwykle początek semestru',
       ],
       odwolanie: 'W ciągu 14 dni od otrzymania decyzji: od decyzji komisji stypendialnej odwołanie do odwoławczej komisji stypendialnej, od decyzji rektora wniosek do rektora o ponowne rozpatrzenie sprawy',
     },
     zrodloUrl: 'https://www.gov.pl/web/nauka/swiadczenia-dla-studentow-w-roku-akademickim-20262027',
-    zrodloNazwa: 'Ministerstwo Nauki i Szkolnictwa Wyższego', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'Ministerstwo Nauki i Szkolnictwa Wyższego', dataWeryfikacji: '2027-01-01', dataWaznosci: '2027-09-30',
   },
   {
     id: 'stypendium-rektora', nazwa: 'Stypendium rektora',
-    opis: 'Stypendium rektora za wyróżniające wyniki w nauce, osiągnięcia naukowe, artystyczne lub sportowe. Kwota 850-1700 PLN/mies. przez 10 miesięcy (zależy od uczelni). Może otrzymać max 10% studentów danego kierunku. Na I roku studiów I stopnia uczelnia musi je przyznać osobie przyjętej w roku matury, która jest laureatem olimpiady międzynarodowej, laureatem lub finalistą olimpiady stopnia centralnego albo medalistą mistrzostw Polski. Pozostałych studentów I roku dotyczy regulamin uczelni. Każda uczelnia ustala własne progi średniej i kryteria. Łączna kwota z socjalnym max 3667 PLN. Urlop dziekański wyklucza z ubiegania się. Wniosek zwykle w październiku.',
+    opis: 'Stypendium rektora za wyróżniające wyniki w nauce, osiągnięcia naukowe, artystyczne lub sportowe. Kwota 850-1700 PLN/mies. przez 10 miesięcy (zależy od uczelni). Może otrzymać max 10% studentów danego kierunku. Na I roku studiów I stopnia uczelnia musi je przyznać osobie przyjętej w roku matury, która jest laureatem olimpiady międzynarodowej, laureatem lub finalistą olimpiady stopnia centralnego albo medalistą mistrzostw Polski. Pozostałych studentów I roku dotyczy regulamin uczelni. Każda uczelnia ustala własne progi średniej i kryteria. Łączna kwota z socjalnym max 3777,20 PLN. Urlop dziekański wyklucza z ubiegania się. Wniosek zwykle w październiku.',
     kategoria: 'EDUKACJA',
     kwota: '850-1700 PLN miesięcznie (zależy od uczelni)', kwotaMin: 850, kwotaMax: 1700,
     czestotliwosc: 'miesięcznie (10 miesięcy w roku akademickim)',
@@ -69,13 +69,13 @@ export const EDUKACJA: Benefit[] = [
       pulapki: [
         'Każda uczelnia ustala własne kwoty i progi, sprawdź regulamin swojej uczelni',
         'Na I roku studiów I stopnia stypendium mają zagwarantowane laureaci i finaliści olimpiad oraz medaliści mistrzostw Polski, pozostali według regulaminu uczelni',
-        'Łączna kwota stypendium rektora i socjalnego nie może przekroczyć 3667 PLN',
+        'Łączna kwota stypendium rektora i socjalnego nie może przekroczyć 3777,20 PLN',
         'Wymagana jest rejestracja na kolejny semestr, urlop dziekański wyklucza',
       ],
       odwolanie: 'W ciągu 14 dni od otrzymania decyzji: od decyzji komisji stypendialnej odwołanie do odwoławczej komisji stypendialnej, od decyzji rektora wniosek do rektora o ponowne rozpatrzenie sprawy',
     },
     zrodloUrl: 'https://www.gov.pl/web/nauka/swiadczenia-dla-studentow-w-roku-akademickim-20262027',
-    zrodloNazwa: 'Ministerstwo Nauki i Szkolnictwa Wyższego', dataWeryfikacji: '2026-12-26', dataWaznosci: '2026-12-31',
+    zrodloNazwa: 'Ministerstwo Nauki i Szkolnictwa Wyższego', dataWeryfikacji: '2027-01-01', dataWaznosci: '2027-09-30',
     warunekDodatkowy: 'Masz wyróżniające wyniki w nauce albo osiągnięcia naukowe, artystyczne lub sportowe. Stypendium dostaje najwyżej 10% studentów kierunku',
   },
   {
